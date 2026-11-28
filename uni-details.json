@@ -5,7 +5,7 @@
       "id": "waseda",
       "name": "早稲田大学",
       "officialUrl": "https://www.waseda.jp/inst/admission/undergraduate/application/",
-      "sourceHash": "1c1028b067764eb58ed4a6649784c81ed9db0a03b11807763f64cfecca6cadc5",
+      "sourceHash": "b0077c29786aded932b3d41b78994188fc7f14b78362a7ea112535e32f7e1f47",
       "programs": [
         {
           "name": "地域探究・貢献入試",
@@ -44,7 +44,7 @@
           "url": "https://www.waseda.jp/fsss/sss/applicants/admission/"
         },
         {
-          "name": "AO入学試験（4月入学）国内選考",
+          "name": "AO入試（4月入学）国内選考",
           "faculties": "国際教養学部",
           "capacity": "95名",
           "schedule": [
@@ -54,7 +54,7 @@
             },
             {
               "label": "筆記審査",
-              "value": "2026年10月25日"
+              "value": "2026年10月25日実施"
             },
             {
               "label": "合格者発表",
@@ -64,14 +64,14 @@
           "url": "https://www.waseda.jp/fire/sils/applicants/admission/"
         },
         {
-          "name": "AO入学試験（4月入学）国外選考",
+          "name": "AO入試（4月入学）国外選考",
           "faculties": "国際教養学部",
           "capacity": "100名",
           "schedule": [],
           "url": "https://www.waseda.jp/fire/sils/applicants/admission/"
         },
         {
-          "name": "AO入学試験（9月入学）",
+          "name": "AO入試（9月入学）",
           "faculties": "国際教養学部",
           "capacity": "150名",
           "schedule": [],
@@ -1004,7 +1004,7 @@
       "id": "gakushuin",
       "name": "学習院大学",
       "officialUrl": "https://www.univ.gakushuin.ac.jp/admissions/faculty-exam/",
-      "sourceHash": "3f23ca32da050d3ba1d1f6e82f0ca6f8ec967eb6ac5fbea0db84219954dd1b2b",
+      "sourceHash": "beff72a2c28a72d80d743c503f5822943a035f8fa84fd90a504e3b125426b46f",
       "programs": [
         {
           "name": "学校推薦型選抜（公募制）",
