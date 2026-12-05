@@ -5,7 +5,7 @@
       "id": "waseda",
       "name": "早稲田大学",
       "officialUrl": "https://www.waseda.jp/inst/admission/undergraduate/application/",
-      "sourceHash": "b0077c29786aded932b3d41b78994188fc7f14b78362a7ea112535e32f7e1f47",
+      "sourceHash": "a3276f64c0485b09d35ec0895761bb0c772635c542b712fc5938d5f20650c092",
       "programs": [
         {
           "name": "地域探究・貢献入試",
@@ -29,7 +29,7 @@
               "value": "2026年9月25日～10月1日"
             },
             {
-              "label": "一次選考合格発表日",
+              "label": "一次選考合格発表",
               "value": "2026年11月13日"
             },
             {
@@ -37,7 +37,7 @@
               "value": "2026年11月22日"
             },
             {
-              "label": "二次選考合格発表日",
+              "label": "二次選考合格発表",
               "value": "2026年12月11日"
             }
           ],
@@ -54,7 +54,7 @@
             },
             {
               "label": "筆記審査",
-              "value": "2026年10月25日実施"
+              "value": "2026年10月25日"
             },
             {
               "label": "合格者発表",
@@ -87,15 +87,15 @@
               "value": "2026年9月1日（火）～9月8日（火）"
             },
             {
-              "label": "1次選考合格者発表日",
+              "label": "一次選考合格発表",
               "value": "2026年9月25日（金）"
             },
             {
-              "label": "2次選考日",
+              "label": "二次選考実施日",
               "value": "2026年10月10日（土）"
             },
             {
-              "label": "最終合格者発表日",
+              "label": "最終合格発表",
               "value": "2026年11月1日（日）"
             }
           ],
@@ -586,7 +586,7 @@
       "id": "chuo",
       "name": "中央大学",
       "officialUrl": "https://www.chuo-u.ac.jp/connect/admission/special/guide/",
-      "sourceHash": "445cbd8f668dd5480b2e6432d7fa3db47f3687e83120ab03773ee91ed3d0587b",
+      "sourceHash": "52a81a5f03ecc00378e86f2ca7f828098f56078ac71aa7bac624fcb5e90434f5",
       "programs": [
         {
           "name": "チャレンジ入学試験",
@@ -598,7 +598,7 @@
               "value": "2026年9月1日(火)10:00～9月7日(月)"
             },
             {
-              "label": "1次選考(書類選考)合格発表",
+              "label": "1次選考(書類選考)合格発表日",
               "value": "2026年10月16日(金)11:00～"
             },
             {
@@ -606,7 +606,7 @@
               "value": "2026年10月24日(土)"
             },
             {
-              "label": "最終合格発表",
+              "label": "合格発表日",
               "value": "2026年11月5日(木)11:00～"
             },
             {
@@ -678,13 +678,6 @@
           "capacity": "",
           "schedule": [],
           "url": "https://www.chuo-u.ac.jp/connect/admission/special/guide/"
-        },
-        {
-          "name": "スポーツ推薦入学試験",
-          "faculties": "法学部、経済学部、商学部、基幹理工学部、社会理工学部、先進理工学部、文学部、総合政策学部、スポーツ情報学部",
-          "capacity": "",
-          "schedule": [],
-          "url": "https://www.chuo-u.ac.jp/connect/admission/special/guide/"
         }
       ]
     },
@@ -692,88 +685,73 @@
       "id": "hosei",
       "name": "法政大学",
       "officialUrl": "https://nyushi.hosei.ac.jp/nyushi/seido/suisen/",
-      "sourceHash": "3770bffdc97a0aeb4f55f65505f78b7ea882c4f44ec2b758eb0e474d2acbd714",
+      "sourceHash": "fe6a2ec1cca71d629d1bc3659a1ccecd4e944564d00bbb0b2a23ac18909a65c1",
       "programs": [
         {
           "name": "英語外部試験利用自己推薦",
           "faculties": "法学部国際政治学科",
           "capacity": "",
-          "schedule": [
-            {
-              "label": "出願期間",
-              "value": "2027年度の詳細情報なし"
-            },
-            {
-              "label": "選考方法",
-              "value": "書類審査、筆記試験、面接"
-            }
-          ],
-          "url": "https://www.guide.52school.com/guidance/net-hosei-tokubetsu/gid/"
+          "schedule": [],
+          "url": "https://nyushi.hosei.ac.jp/nyushi/seido/suisen/"
         },
         {
           "name": "自己推薦",
-          "faculties": "文学部哲学科、日本文学科、地理学科",
+          "faculties": "文学部哲学科、文学部日本文学科、文学部地理学科",
           "capacity": "",
-          "schedule": [
-            {
-              "label": "選考方法",
-              "value": "志望理由書・調査書による書類審査と小論文・面接試験"
-            }
-          ],
+          "schedule": [],
           "url": "https://nyushi.hosei.ac.jp/nyushi/seido/suisen/"
         },
         {
           "name": "英語外部試験利用自己推薦",
           "faculties": "文学部英文学科",
           "capacity": "",
-          "schedule": [
-            {
-              "label": "選考方法",
-              "value": "書類審査、面接"
-            }
-          ],
-          "url": "https://www.guide.52school.com/guidance/net-hosei-tokubetsu/gid/"
-        },
-        {
-          "name": "自己推薦",
-          "faculties": "文学部地理学科",
-          "capacity": "",
-          "schedule": [
-            {
-              "label": "出願資格",
-              "value": "現役生のみ"
-            }
-          ],
+          "schedule": [],
           "url": "https://nyushi.hosei.ac.jp/nyushi/seido/suisen/"
         },
         {
           "name": "グローバル体験公募推薦",
-          "faculties": "経営学部経営戦略学科",
-          "capacity": "若干名",
+          "faculties": "経営学部経営戦略学科、キャリアデザイン学部、現代福祉学部福祉コミュニティ学科、現代福祉学部臨床心理学科",
+          "capacity": "経営学部経営戦略学科：若干名、現代福祉学部福祉コミュニティ学科：2名、現代福祉学部臨床心理学科：2名、キャリアデザイン学部：3名",
           "schedule": [
             {
-              "label": "出願資格",
-              "value": "現役生のみ、連続180日以上の留学経験必須"
-            },
-            {
-              "label": "出願期間",
+              "label": "出願期間（経営学部・現代福祉学部）",
               "value": "2026年9月22日（火）～10月2日（金）"
             },
             {
-              "label": "第1次選考合格発表",
+              "label": "出願期間（キャリアデザイン学部）",
+              "value": "2026年9月29日（火）～10月9日（金）"
+            },
+            {
+              "label": "第1次選考合格発表日（経営学部・現代福祉学部）",
               "value": "2026年10月29日（木）10:00"
             },
             {
-              "label": "第2次選考試験日",
+              "label": "第1次選考合格発表日（キャリアデザイン学部）",
+              "value": "2026年11月6日（金）10:00"
+            },
+            {
+              "label": "第2次選考試験日（経営学部）",
               "value": "2026年11月8日（日）"
             },
             {
-              "label": "第2次選考合格発表",
+              "label": "第2次選考試験日（現代福祉学部・キャリアデザイン学部）",
+              "value": "2026年11月15日（日）"
+            },
+            {
+              "label": "第2次選考合格発表日（経営学部）",
               "value": "2026年11月17日（火）10:00"
             },
             {
-              "label": "入学手続締切",
+              "label": "第2次選考合格発表日（現代福祉学部・キャリアデザイン学部）",
+              "value": "2026年11月24日（火）10:00"
+            },
+            {
+              "label": "入学手続締切日（経営学部）",
               "value": "2026年11月24日（火）"
+            },
+            {
+              "label": "入学手続締切日（現代福祉学部・キャリアデザイン学部）",
+              "value": "2026年12月1日（火）"
             }
           ],
           "url": "https://www.guide.52school.com/export/sites/default/guidance/net-hosei-tokubetsu/gid/pdf/hosei_tokubetsu_global_yoko_2027_20260824.pdf"
@@ -782,196 +760,77 @@
           "name": "SA自己推薦",
           "faculties": "国際文化学部",
           "capacity": "",
-          "schedule": [
-            {
-              "label": "出願資格",
-              "value": "現役生のみ"
-            }
-          ],
+          "schedule": [],
           "url": "https://nyushi.hosei.ac.jp/nyushi/seido/suisen/"
         },
         {
           "name": "分野優秀者",
           "faculties": "国際文化学部",
           "capacity": "",
-          "schedule": [
-            {
-              "label": "選考方法",
-              "value": "書類審査、面接等"
-            }
-          ],
+          "schedule": [],
           "url": "https://nyushi.hosei.ac.jp/nyushi/seido/suisen/"
         },
         {
           "name": "自己推薦",
           "faculties": "人間環境学部",
           "capacity": "",
-          "schedule": [
-            {
-              "label": "出願資格",
-              "value": "現役生のみ"
-            }
-          ],
+          "schedule": [],
           "url": "https://nyushi.hosei.ac.jp/nyushi/seido/suisen/"
         },
         {
           "name": "キャリア体験自己推薦",
           "faculties": "キャリアデザイン学部",
           "capacity": "",
-          "schedule": [
-            {
-              "label": "選考方法",
-              "value": "書類審査、面接"
-            }
-          ],
+          "schedule": [],
           "url": "https://nyushi.hosei.ac.jp/nyushi/seido/suisen/"
         },
         {
           "name": "商業学科等対象公募推薦",
           "faculties": "キャリアデザイン学部",
           "capacity": "",
-          "schedule": [
-            {
-              "label": "出願資格",
-              "value": "現役生のみ"
-            }
-          ],
+          "schedule": [],
           "url": "https://nyushi.hosei.ac.jp/nyushi/seido/suisen/"
-        },
-        {
-          "name": "グローバル体験公募推薦",
-          "faculties": "キャリアデザイン学部",
-          "capacity": "3名",
-          "schedule": [
-            {
-              "label": "出願資格",
-              "value": "現役生のみ、連続180日以上の留学経験必須"
-            },
-            {
-              "label": "出願期間",
-              "value": "2026年9月29日（火）～10月9日（金）"
-            },
-            {
-              "label": "第1次選考合格発表",
-              "value": "2026年11月6日（金）10:00"
-            },
-            {
-              "label": "第2次選考試験日",
-              "value": "2026年11月15日（日）"
-            },
-            {
-              "label": "第2次選考合格発表",
-              "value": "2026年11月24日（火）10:00"
-            },
-            {
-              "label": "入学手続締切",
-              "value": "2026年12月1日（火）"
-            }
-          ],
-          "url": "https://www.guide.52school.com/export/sites/default/guidance/net-hosei-tokubetsu/gid/pdf/hosei_tokubetsu_global_yoko_2027_20260824.pdf"
         },
         {
           "name": "自己推薦（春入学S基準）",
           "faculties": "GIS（グローバル教養学部）",
           "capacity": "",
-          "schedule": [
-            {
-              "label": "選考方法",
-              "value": "書類審査、面接"
-            }
-          ],
+          "schedule": [],
           "url": "https://nyushi.hosei.ac.jp/nyushi/seido/suisen/"
         },
         {
           "name": "自己推薦（春入学A基準）",
           "faculties": "GIS（グローバル教養学部）",
           "capacity": "",
-          "schedule": [
-            {
-              "label": "選考方法",
-              "value": "書類審査、面接"
-            }
-          ],
+          "schedule": [],
           "url": "https://nyushi.hosei.ac.jp/nyushi/seido/suisen/"
         },
         {
           "name": "自己推薦",
           "faculties": "スポーツ健康学部",
           "capacity": "",
-          "schedule": [
-            {
-              "label": "選考方法",
-              "value": "理数系、アスリート・トップアスリート系"
-            }
-          ],
+          "schedule": [],
           "url": "https://nyushi.hosei.ac.jp/nyushi/seido/suisen/"
         },
         {
           "name": "まちづくりチャレンジ自己推薦",
           "faculties": "現代福祉学部福祉コミュニティ学科",
           "capacity": "",
-          "schedule": [
-            {
-              "label": "選考方法",
-              "value": "書類審査、面接"
-            }
-          ],
+          "schedule": [],
           "url": "https://nyushi.hosei.ac.jp/nyushi/seido/suisen/"
-        },
-        {
-          "name": "グローバル体験公募推薦",
-          "faculties": "現代福祉学部福祉コミュニティ学科、臨床心理学科",
-          "capacity": "福祉コミュニティ学科2名、臨床心理学科2名",
-          "schedule": [
-            {
-              "label": "出願資格",
-              "value": "現役生のみ、連続180日以上の留学経験必須"
-            },
-            {
-              "label": "出願期間",
-              "value": "2026年9月22日（火）～10月2日（金）"
-            },
-            {
-              "label": "第1次選考合格発表",
-              "value": "2026年11月6日（金）10:00"
-            },
-            {
-              "label": "第2次選考試験日",
-              "value": "2026年11月15日（日）"
-            },
-            {
-              "label": "第2次選考合格発表",
-              "value": "2026年11月24日（火）10:00"
-            },
-            {
-              "label": "入学手続締切",
-              "value": "2026年12月1日（火）"
-            }
-          ],
-          "url": "https://www.guide.52school.com/export/sites/default/guidance/net-hosei-tokubetsu/gid/pdf/hosei_tokubetsu_global_yoko_2027_20260824.pdf"
         },
         {
           "name": "自己推薦",
           "faculties": "情報科学部",
           "capacity": "",
-          "schedule": [
-            {
-              "label": "出願資格",
-              "value": "現役生のみ"
-            }
-          ],
+          "schedule": [],
           "url": "https://nyushi.hosei.ac.jp/nyushi/seido/suisen/"
         },
         {
           "name": "公募推薦",
-          "faculties": "理工学部電気電子工学科、応用情報工学科、経営システム工学科、創生科学科",
+          "faculties": "理工学部電気電子工学科、理工学部応用情報工学科、理工学部経営システム工学科、理工学部創生科学科",
           "capacity": "",
-          "schedule": [
-            {
-              "label": "出願資格",
-              "value": "現役生のみ"
-            }
-          ],
+          "schedule": [],
           "url": "https://nyushi.hosei.ac.jp/nyushi/seido/suisen/"
         },
         {
@@ -980,23 +839,39 @@
           "capacity": "若干名",
           "schedule": [
             {
-              "label": "出願期間",
-              "value": "人間環境学部・キャリアデザイン学部：2024年10月1日（火）～10月11日（金）、文学部・経済学部：2024年11月5日（火）～11月15日（金）"
+              "label": "出願期間（人間環境学部・キャリアデザイン学部）",
+              "value": "2024年10月1日（火）～10月11日（金）"
             },
             {
-              "label": "試験日",
-              "value": "キャリアデザイン学部・人間環境学部：2024年11月17日（日）、文学部・経済学部：2024年12月1日（日）"
+              "label": "出願期間（文学部・経済学部）",
+              "value": "2024年11月5日（火）～11月15日（金）"
             },
             {
-              "label": "合格発表",
-              "value": "キャリアデザイン学部・人間環境学部：2024年11月26日（火）10:00、文学部・経済学部：2024年12月17日（火）10:00"
+              "label": "試験日（キャリアデザイン学部・人間環境学部）",
+              "value": "2024年11月17日（日）"
             },
             {
-              "label": "入学手続締切",
-              "value": "キャリアデザイン学部・人間環境学部：2024年12月3日（火）、文学部・経済学部：2024年12月24日（火）"
+              "label": "試験日（文学部・経済学部）",
+              "value": "2024年12月1日（日）"
+            },
+            {
+              "label": "合格発表日（キャリアデザイン学部・人間環境学部）",
+              "value": "2024年11月26日（火）10:00"
+            },
+            {
+              "label": "合格発表日（文学部・経済学部）",
+              "value": "2024年12月17日（火）10:00"
+            },
+            {
+              "label": "入学手続締切日（キャリアデザイン学部・人間環境学部）",
+              "value": "2024年12月3日（火）"
+            },
+            {
+              "label": "入学手続締切日（文学部・経済学部）",
+              "value": "2024年12月24日（火）"
             }
           ],
-          "url": "https://www.guide.52school.com/guidance/net-hosei-tokubetsu/gid/"
+          "url": "https://www.guide.52school.com/guidance/net-hosei-tokubetsu/gid/pdf/hosei_tokubetsu_IB-jiko_yoko_2025.pdf"
         }
       ]
     },
