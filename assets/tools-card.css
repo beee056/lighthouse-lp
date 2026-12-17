@@ -8,7 +8,7 @@
   /* university-portal */
   --primary:var(--ora);--primary-dark:var(--pur);--bg-light:var(--cream);--text-main:var(--gray);--text-muted:var(--gray2);--border-color:rgba(71,20,148,.18);--white:var(--cardbg)}
 body{background:var(--cream);color:var(--gray);font-family:var(--goth);letter-spacing:.03em;line-break:strict;word-break:auto-phrase;overflow-wrap:anywhere}
-h1,h2,h3,h4{font-family:var(--min);font-weight:600;color:var(--pur);letter-spacing:.04em;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,h4{font-family:var(--min);font-weight:600;color:var(--pur);letter-spacing:.04em;word-break:keep-all;word-break:auto-phrase;overflow-wrap:anywhere;text-wrap:balance}
 p,li,dd,label{text-wrap:pretty}
 
 /* header: ブランドは灯台マーク+明朝 */
@@ -21,6 +21,7 @@ p,li,dd,label{text-wrap:pretty}
 /* 角を小さく(名刺に合わせて2〜4px) */
 .card,.wyg-item,.name-block,.tier-card,.option,.gate-option,.gate-preview,.result-msg,.advice-box,.note-banner,.result-cta,.cross-diag,.retry-box,.email-sent-banner,.chart-wrap{border-radius:4px}
 .card{background:var(--cardbg);box-shadow:var(--shadow)}
+.wyg-item,.tier-card,.option,.gate-option{background:var(--cardbg)}
 .name-input,.email-input{border-radius:2px;background:#fffdf7}
 .name-input:focus,.email-input:focus{border-color:var(--pur)}
 .btn{border-radius:2px;letter-spacing:.06em;font-weight:500}
@@ -72,7 +73,7 @@ body.portal>header h1{color:var(--pur);font-size:clamp(22px,6vw,34px);line-heigh
 body.portal>header p{color:var(--gray2)}
 body.portal .header-top-link{color:var(--pur)}
 body.portal .lp-banner{border-radius:4px;background:var(--cardbg);border:1px solid var(--line);box-shadow:none}
-body.portal .lp-banner h2{color:var(--pur)}
+body.portal .lp-banner h2{color:var(--pur);font-size:clamp(20px,5.2vw,28px)}
 body.portal .lp-banner p{color:var(--gray2)}
 body.portal .lp-btn{border-radius:2px;box-shadow:none}
 body.portal .controls,body.portal .card,body.portal .modal-content,body.portal .cluster-card{border-radius:4px}
