@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+<title>地図で大学を探す</title>
+<link rel="stylesheet" href="/universities/portal.css?v=20261215g"><link rel="stylesheet" href="/universities/map.css?v=20261215i">
+<script src="/universities/map-orientation.js?v=20261215" defer></script><script src="/universities/map-basemap.js?v=20261215b" defer></script><script src="/universities/map-nearby.js?v=20261215f" defer></script><script src="/universities/map-rail.js?v=20261215f" defer></script><script src="/universities/map.js?v=20261215h" defer></script>
+<link rel="stylesheet" href="/site-nav.css?v=20261215g"><link rel="stylesheet" href="/lighthouse.css?v=20261215g"><link rel="stylesheet" href="/site-type.css?v=20261215g"><script src="/shortlist.js?v=20261215g" defer></script><script src="/site-nav.js" defer></script><!-- lighthouse-share-meta --><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="大学を探す"><meta property="og:title" content="地図で大学を探す"><meta property="og:description" content="大学や駅、線路を地図で確認し、選んだキャンパスから近い順に比べられます。"><meta property="og:url" content="https://lp.p-quest.com/universities/map.html"><meta property="og:image" content="https://lp.p-quest.com/lighthouse-og.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="キャンパスと駅がある地図のイラスト"><meta name="twitter:card" content="summary_large_image"><!-- /lighthouse-share-meta --></head>
+<body>
+<!-- shared-site-nav --><a class="global-skip" href="#main-content">本文へ移動</a><header class="global-head">
+<div class="global-frame"><a class="global-brand" href="/" aria-label="LIGHTHOUSE トップ"><img src="/assets/card/lighthouse.svg" alt="" width="28" height="28"><span>LIGHTHOUSE</span></a>
+<nav class="global-primary" aria-label="主要メニュー"><a href="/universities/index.html">大学一覧</a><a href="/universities/map.html">地図</a><a href="/universities/match.html" class="global-match" aria-label="入試・学びの診断">診断</a></nav>
+<a class="saved-nav" href="/universities/saved.html" aria-label="保存した大学"><span>保存</span><span data-saved-count hidden></span></a><details class="global-menu"><summary><span class="global-menu-icon" aria-hidden="true">☰</span> メニュー</summary>
+<nav class="global-panel" aria-label="全体メニュー">
+<div class="global-search" hidden><label for="global-school">大学名で直接開く</label><div class="global-field"></div><p class="global-hint" role="status"></p><ul class="global-matches"></ul></div>
+<div class="global-sections"><section><h2>探す</h2><ul><li><a href="/universities/index.html">大学一覧</a></li><li><a href="/universities/map.html">地図で探す</a></li><li><a href="/universities/match.html">入試・学びの診断</a></li></ul></section><section><h2>比べる</h2><ul><li><a href="/universities/saved.html">保存した大学</a></li><li><a href="/universities/calendar.html">受験カレンダー</a></li><li><a href="/universities/learning.html">学びの図</a></li><li><a href="/universities/all.html">全大学の一覧</a></li></ul></section></div></nav></details></div></header><!-- /shared-site-nav -->
+<main id="main-content" tabindex="-1" class="wrap campus-explorer">
+<h1>通える大学を探す</h1>
+
+<nav class="search-views" aria-label="大学の探し方"><a href="/universities/index.html">名前・地域から</a><a href="/universities/map.html" aria-current="page">最寄り駅・地図から</a></nav><section class="map-search" aria-label="大学地図の検索"><div class="map-search-summary"><span id="origin-brief"></span><div class="map-summary-actions"><button type="button" id="edit-trip-origin" aria-controls="map-origin-settings">半径・出発地点</button><button type="button" id="edit-origin" aria-expanded="false" aria-controls="map-search-controls">検索条件</button></div></div><div id="map-search-controls">
+<div class="map-search-grid">
+  <div class="station-ui" id="station-ui">
+    <label for="station-search">最寄り駅から探す</label>
+    <input class="field" type="search" id="station-search" placeholder="例：藤沢駅" maxlength="50" autocomplete="off" aria-controls="station-results" aria-describedby="station-note">
+    <div class="station-dropdown"><p id="station-note" class="map-helper" role="status"></p><div id="station-results" aria-label="駅の候補"></div></div>
+  </div>
+  <div><label for="campus-keyword">大学名・地名から探す</label><input class="field" id="campus-keyword" type="search" maxlength="80" placeholder="例：慶應、藤沢" autocomplete="off"></div>
+  <div class="map-region-control"><label for="campus-region" class="visually-hidden">都道府県</label><select class="field" id="campus-region"><option value="">都道府県</option></select></div>
+</div>
+</div></section>
+<div class="campus-view-switch" aria-label="地図と一覧の切り替え">
+  <button type="button" id="view-map" aria-controls="map-column" aria-pressed="true">地図を見る</button>
+  <button type="button" id="view-results" aria-controls="campus-results" aria-pressed="false">候補一覧</button>
+</div>
+<div class="campus-layout" id="campus-layout" data-pane="map">
+<section aria-label="地図" class="map-column" id="map-column">
+<div class="map-location-bar"><div><span class="map-center-tag">地図の中心</span><strong id="map-center-name" aria-live="polite" aria-atomic="true">全国</strong></div><div class="map-location-actions">
+<details class="other-origin" id="map-origin-settings"><summary>出発地点</summary><div>
+  <button type="button" id="pick-origin" class="map-chip" aria-pressed="false">地図で地点を選ぶ</button>
+  <label class="map-select" for="radius" id="radius-label" hidden>半径 <select id="radius" disabled><option value="">指定なし</option><option value="5">5km</option><option value="15">15km</option><option value="30">30km</option><option value="60">60km</option></select></label>
+  <button type="button" id="clear-origin" class="map-chip" hidden>出発地点を解除</button>
+</div></details>
+<button type="button" id="map-national">全国に戻る</button>
+</div></div>
+<div class="map-tool-row"><div class="map-basemap-controls" role="group" aria-label="背景地図の種類" aria-describedby="map-basemap-note">
+<button type="button" data-map-layer="simple" aria-pressed="true">簡易</button>
+<button type="button" data-map-layer="street" aria-pressed="false">道路・河川</button>
+<button type="button" data-map-layer="photo" aria-pressed="false">航空・衛星写真</button>
+</div>
+<div class="map-explore-actions" role="group" aria-label="ピンの操作"><button type="button" id="map-pin-selected" disabled>ピンを立てる</button><button type="button" id="map-clear-pins" disabled>ピンを一括削除<span id="map-pin-count" aria-hidden="true"></span></button></div></div>
+<p class="map-basemap-note" id="map-basemap-note">道路・河川と写真は、国土地理院から表示範囲の画像を読み込みます。</p>
+<div class="map-window">
+<svg id="campus-map" viewBox="0 0 720 560" role="group" tabindex="0" aria-label="キャンパス地図。マウスホイールやプラス・マイナスキーで拡大縮小、矢印キーで移動。出発地点選択中はEnterで地図の中央に設定。"><g id="map-ground"></g><g id="map-admin" aria-hidden="true"></g><g id="map-raster" aria-hidden="true"></g><g id="map-railways" aria-hidden="true"><path id="map-rail-local" class="rail-track rail-local"></path><path id="map-rail-fast" class="rail-track rail-fast"></path></g><g id="map-labels" aria-hidden="true"></g><g id="map-stations" aria-label="表示範囲の鉄道駅"></g><g id="map-pins"></g></svg>
+<div class="map-zoom"><button type="button" id="geo-origin" disabled aria-label="現在地を地図に表示" title="現在地を地図に表示"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M12 22c-2.7-3.2-7-7.4-7-12a7 7 0 1 1 14 0c0 4.6-4.3 8.8-7 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></svg></button><button type="button" id="map-plus" aria-label="地図を拡大">＋</button><button type="button" id="map-minus" aria-label="地図を縮小">−</button><button type="button" id="map-reset" aria-label="条件クリア" title="条件クリア"><span aria-hidden="true">↺</span></button></div>
+<div class="map-cross" aria-hidden="true" hidden>＋</div>
+<div class="map-overview" aria-hidden="true"><span>日本全体</span><svg id="map-overview" preserveAspectRatio="xMidYMid meet"><g id="map-overview-land"></g><rect id="map-overview-window"></rect><circle id="map-overview-center"></circle></svg></div>
+<div class="map-scale" id="map-scale" aria-hidden="true" hidden><span id="map-scale-label"></span><i id="map-scale-bar"></i></div>
+</div>
+<p id="origin-status" class="map-origin-message" role="status"></p>
+<p class="map-location-status" id="geo-status" role="status" hidden></p>
+<p class="map-raster-state" id="map-raster-state" role="status" hidden></p>
+<div class="map-attribution" id="map-attribution" hidden><a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">背景地図：国土地理院</a><span id="map-attribution-extra"></span></div>
+<div class="map-legend" aria-label="凡例"><span class="legend-rail"><i aria-hidden="true"></i>線路</span><span class="legend-verified"><i aria-hidden="true"></i>要項あり</span><span class="legend-pending"><i aria-hidden="true"></i>未確認</span><span class="legend-origin"><i aria-hidden="true"></i>出発地点</span><span class="legend-manual"><i aria-hidden="true"></i>立てたピン</span><span><i class="station-symbol" aria-hidden="true"></i>駅</span></div>
+<p id="map-station-status" class="map-layer-status" role="status">拡大すると駅名が出ます。</p><span id="map-pin-status" class="map-announcement" role="status"></span>
+<section class="map-place" id="map-place" aria-label="選択したキャンパス" hidden></section>
+<p class="geo-coverage" id="geo-coverage"></p><p class="map-helper">学部・学年で通学先が異なることがあります。</p>
+</section>
+<section aria-labelledby="campus-results-heading" class="campus-results" id="campus-results">
+<div class="campus-results-head"><h2 id="campus-results-heading">キャンパス</h2><label class="admissions-toggle"><input type="checkbox" id="official-campus-only">2027年4月の公式要項あり</label></div>
+<div id="campus-near" class="campus-near" hidden><strong id="campus-near-name"></strong><button type="button" id="campus-near-clear" aria-label="キャンパスから近い順を解除">解除</button></div>
+<p id="campus-results-state" role="status">地図データを読み込み中…</p>
+<ol id="campus-list"></ol>
+<button type="button" id="campus-more" class="map-more" hidden>さらに表示</button>
+</section>
+</div>
+<noscript>地図にはJavaScriptが必要です。<a href="/universities/index.html">大学一覧</a>でも探せます。</noscript>
+</main>
+<footer class="foot"><div class="wrap">所在地：<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html">国土交通省「国土数値情報（学校データ）2023年度」</a>を学校コードで突合・加工。不一致の18校は大学公式案内で再照合し、補足の座標は同一所在地の学校データまたは<a href="https://maps.gsi.go.jp/">地理院地図</a>の住所検索を使用。学校名：<a href="https://www.mext.go.jp/b_menu/toukei/mext_01087.html">文部科学省「学校コード」</a>。地図：<a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a>を加工。市区町村：<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html">国土交通省「国土数値情報（行政区域）2026年版」</a>（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）を<a href="https://github.com/ricewin/simplify-japan-geojson">ricewin</a>の軽量版から表示用に再加工。境界は目安。駅・線路：<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html">国土交通省「国土数値情報（鉄道データ）2025年度」</a>（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）を基に駅を集約し、線路を縮尺に合わせて簡略化して表示。<br>交通案内を押すとGoogle マップで目的地のみを開きます。実際の通学時間は最寄り駅と普段使う時刻で確認してください。</div></footer>
+</body></html>

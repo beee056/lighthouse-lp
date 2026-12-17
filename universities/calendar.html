@@ -1,0 +1,32 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>受験カレンダー｜大学を探す</title><link rel="stylesheet" href="/universities/portal.css?v=20261215g"><link rel="stylesheet" href="/universities/calendar.css"><script type="module" src="/universities/calendar-page.mjs"></script><link rel="stylesheet" href="/site-nav.css?v=20261215g"><link rel="stylesheet" href="/lighthouse.css?v=20261215g"><link rel="stylesheet" href="/site-type.css?v=20261215g"><script src="/shortlist.js?v=20261215g" defer></script><script src="/site-nav.js" defer></script></head><body>
+<!-- shared-site-nav --><a class="global-skip" href="#main-content">本文へ移動</a><header class="global-head">
+<div class="global-frame"><a class="global-brand" href="/" aria-label="LIGHTHOUSE トップ"><img src="/assets/card/lighthouse.svg" alt="" width="28" height="28"><span>LIGHTHOUSE</span></a>
+<nav class="global-primary" aria-label="主要メニュー"><a href="/universities/index.html">大学一覧</a><a href="/universities/map.html">地図</a><a href="/universities/match.html" class="global-match" aria-label="入試・学びの診断">診断</a></nav>
+<a class="saved-nav" href="/universities/saved.html" aria-label="保存した大学"><span>保存</span><span data-saved-count hidden></span></a><details class="global-menu"><summary><span class="global-menu-icon" aria-hidden="true">☰</span> メニュー</summary>
+<nav class="global-panel" aria-label="全体メニュー">
+<div class="global-search" hidden><label for="global-school">大学名で直接開く</label><div class="global-field"></div><p class="global-hint" role="status"></p><ul class="global-matches"></ul></div>
+<div class="global-sections"><section><h2>探す</h2><ul><li><a href="/universities/index.html">大学一覧</a></li><li><a href="/universities/map.html">地図で探す</a></li><li><a href="/universities/match.html">入試・学びの診断</a></li></ul></section><section><h2>比べる</h2><ul><li><a href="/universities/saved.html">保存した大学</a></li><li><a href="/universities/calendar.html">受験カレンダー</a></li><li><a href="/universities/learning.html">学びの図</a></li><li><a href="/universities/all.html">全大学の一覧</a></li></ul></section></div></nav></details></div></header><!-- /shared-site-nav -->
+<main id="main-content" tabindex="-1" class="wrap cal-wrap">
+  <p class="cal-eyebrow">2027年4月入学</p>
+  <h1>受験カレンダー</h1>
+  <p class="cal-intro">受ける方式を選ぶと、出願から入学手続までの日程がひとつにまとまります。</p>
+  <p id="cal-status" role="status">日程を読み込み中…</p>
+  <div id="cal-layout" class="cal-grid" hidden>
+    <section class="cal-picker" id="cal-picker" aria-labelledby="pick-heading">
+      <h2 id="pick-heading">受ける方式を選ぶ</h2>
+      <p class="cal-muted">1アカウントにつき1回。5方式まで無料。</p>
+      <label for="cal-school">大学</label>
+      <select id="cal-school"></select>
+      <div id="cal-options"></div>
+      <div id="cal-selection" aria-label="選んだ方式"></div>
+    </section>
+    <section class="cal-preview" id="cal-preview" aria-labelledby="cal-heading">
+      <h2 id="cal-heading">日程</h2>
+      <p id="cal-progress" class="cal-muted"></p>
+      <div id="cal-events"></div>
+      <div id="cal-actions" class="cal-actions"></div>
+    </section>
+  </div>
+  <noscript>受験カレンダーにはJavaScriptが必要です。</noscript>
+</main><footer class="foot"><div class="wrap">日程・時刻は日本時間。出願前に大学の最新版と受験票を確認してください。</div></footer>
+</body></html>
