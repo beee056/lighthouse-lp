@@ -36,6 +36,11 @@ p,li,dd,label{text-wrap:pretty}
 .tier-card.selected{background:var(--pur2)}
 .progress-bg,.progress-fill,.gate-bar-bg,.gate-bar-fill{border-radius:0}
 
+/* 各ページ固有のカード・帯も角を小さく */
+.axis-prev-item,.gate-teaser,.gate-teaser-label,.thank-banner,.result-type-badge,.axis-bars-card,.type-desc-card,.vak-card,.ao-advice-card,.study-tips,.cross-diag-card,.path-card,.path-tag,.actions-card,.gate-teaser-pill,.question-theme,.score-bar-bg,.score-bar-yours,.teaser-bar-bg,.teaser-bar-fill,.axis-bar-bg,.axis-bar-fill{border-radius:3px}
+.axis-prev-item,.path-card,.actions-card,.axis-bars-card,.type-desc-card,.vak-card,.ao-advice-card,.study-tips,.cross-diag-card{background:var(--cardbg)}
+.question-theme{background:transparent;border:1px solid var(--line);color:var(--pur);font-weight:500}
+
 /* 見出しまわり */
 .intro-hero h1,.gate-hero h2,.result-title{font-weight:600;line-height:1.5}
 .question-text{font-family:var(--min);font-weight:600;color:var(--pur);line-height:1.7}
