@@ -90,3 +90,11 @@ body.portal .floating-cta{left:auto;right:16px;bottom:16px;transform:none;width:
 body.portal .floating-cta .btn-line{min-height:44px;padding:0 16px;font-size:13px;font-weight:500;border-radius:2px;box-shadow:0 6px 18px rgba(0,0,0,.16)}
 body.portal footer.footer{margin-top:60px;padding-bottom:96px;text-align:left;border-top:0}
 @media (min-width:900px){body.portal footer.footer{padding-bottom:96px}}
+
+/* 学習スタイル: 結果のタイプ説明カード(背景を明るくしたので文字色も合わせる)・スコアの折り返し防止 */
+.type-desc-card{color:var(--gray);border:1px solid var(--line)}
+.type-desc-card .type-desc-lbl{color:var(--ora)}
+.type-desc-card h3{color:var(--pur)}
+.type-desc-card p{color:var(--gray)}
+.axis-bar-val{white-space:nowrap;width:auto;min-width:44px}
+.axis-bar-label{width:auto;white-space:nowrap;letter-spacing:0;font-size:12px}
