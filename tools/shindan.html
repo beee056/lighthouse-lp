@@ -18,7 +18,7 @@
     "@context": "https://schema.org",
     "@type": "Quiz",
     "name": "合格可能性診断 — 総合型選抜 準備度チャート",
-    "description": "10の質問に答えるだけで、総合型選抜（旧AO入試）の準備度を5つの軸で可視化する無料診断ツール。志望校合格ラインとの比較レーダーチャート出力に対応。",
+    "description": "10の質問に答えるだけで、総合型選抜（旧AO入試）の準備度を5つの軸で可視化する無料診断ツール。志望校レベルごとの目安との比較レーダーチャート出力に対応。",
     "learningResourceType": "Self-Assessment",
     "educationalUse": "Assessment",
     "about": {
@@ -35,7 +35,7 @@
   }
   </script>
   <title>合格可能性診断 — 総合型選抜 準備度チャート | LIGHTHOUSE</title>
-  <meta name="description" content="10の質問に答えるだけ。志望校合格ラインとの比較レーダーチャートで現状を可視化。PDF保存対応。LIGHTHOUSE（ライトハウス）">
+  <meta name="description" content="10の質問に答えるだけ。志望校レベルごとの目安との比較レーダーチャートで現状を可視化。PDF保存対応。LIGHTHOUSE（ライトハウス）">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <script src="diag-common.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -444,7 +444,7 @@
           <div class="intro-hero">
             <div class="intro-badge">✦ 無料・約5分</div>
             <h1>あなたの「合格可能性」を<br>チャートで見る。</h1>
-            <p class="lead">10問に答えるだけで、志望校合格ラインとの差をレーダーチャートで可視化。PDF保存してそのまま相談に持ってこられます。</p>
+            <p class="lead">10問に答えるだけで、志望校レベルごとの目安との差をレーダーチャートで可視化。PDF保存してそのまま相談に持ってこられます。</p>
             <div class="intro-meta">
               <span>10問・約5分</span>
               <span>志望校との比較つき</span>
@@ -454,7 +454,7 @@
 
           <div class="wyg-grid">
             <div class="wyg-item"><p>5軸×2問で精度の高いレーダーチャートを生成</p></div>
-            <div class="wyg-item"><p>志望校合格ラインとの差が一目でわかる</p></div>
+            <div class="wyg-item"><p>志望校レベルごとの目安との差が一目でわかる</p></div>
             <div class="wyg-item"><p>PDF保存して親御さんや相談時に持参できる</p></div>
           </div>
 
@@ -465,7 +465,7 @@
             </div>
 
             <div class="tier-block">
-              <span class="tier-label">志望校のレベルを選んでください<span class="sub">合格ラインの参考値として使用します</span></span>
+              <span class="tier-label">志望校のレベルを選んでください<span class="sub">比べる目安を選ぶために使います</span></span>
               <div class="tier-grid" id="tierGrid">
                 <div class="tier-card" data-tier="sfc" onclick="selectTier('sfc',this)">
                   <div class="tier-name">慶應SFC・早稲田</div>
