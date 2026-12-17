@@ -97,16 +97,17 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Jost:wght@300;400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/lp.css">
+  <link rel="stylesheet" href="assets/card.css">
 </head>
 <body>
   <a class="skip-link" href="#main">本文へ移動</a>
   <div class="page">
     <header class="header">
-      <a class="brand" href="index.html" aria-label="LIGHTHOUSE トップ"><img src="assets/lp/ui01.webp" alt="LIGHTHOUSE" width="500" height="53"></a>
+      <a class="brand" href="index.html" aria-label="LIGHTHOUSE トップ"><img src="assets/card/lighthouse.svg" alt="" width="40" height="40"><span>LIGHTHOUSE</span></a>
       <details class="navigation">
-        <summary aria-label="メニュー"><img src="assets/lp/ui02.webp" alt="" width="404" height="276"><span class="sr-only">メニュー</span></summary>
+        <summary aria-label="メニュー"><span class="bars" aria-hidden="true"></span><span class="sr-only">メニュー</span></summary>
         <nav aria-label="メインメニュー">
           <a href="ao-sogo-taisaku.html">総合型選抜とは</a>
           <a href="shop.html">サービス・料金</a>
@@ -120,100 +121,84 @@
     </header>
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
-        <img class="deco hero-circle" src="assets/lp/shape01.webp" alt="" width="482" height="482">
-        <img class="deco hero-ring" src="assets/lp/shape06.webp" alt="" width="490" height="490">
-        <img class="deco hero-bar" src="assets/lp/shape12.webp" alt="" width="450" height="184">
         <img class="hero-art" src="assets/lp/hero.webp" alt="生徒の話を聞き、一緒に考える指導者のイラスト" fetchpriority="high" width="1000" height="667">
         <div class="content hero-copy">
           <p class="hero-label">総合型選抜専門オンライン塾</p>
           <h1 id="hero-title">あなたの経験を、<br>大学で学ぶ理由に。</h1>
           <p class="hero-description">実績の大きさではなく、そこから何を考え、<br class="wide-only">何を学びたいと思ったか。経験を問いへ変え、<br class="wide-only">大学で深める学びにつなげます。</p>
-          <a class="cta" href="https://lin.ee/brTdUGs" target="_blank" rel="noopener noreferrer"><img src="assets/lp/ui03.webp" alt="" width="534" height="534">LINEで無料受験相談</a>
+          <a class="cta" href="https://lin.ee/brTdUGs" target="_blank" rel="noopener noreferrer">LINEで無料受験相談</a>
           <p class="cta-note">志望校未定でも、実績に自信がなくても相談できます。</p>
         </div>
       </section>
       <section class="section results" aria-labelledby="results-title">
-        <img class="deco results-circle" src="assets/lp/shape03.webp" alt="" loading="lazy" width="378" height="378">
-        <img class="deco results-corner" src="assets/lp/shape10.webp" alt="" loading="lazy" width="514" height="514">
-        <div class="content"><p class="eyebrow">RESULTS</p><h2 id="results-title">一人ひとりの進路と、<br>本気で向き合ってきました。</h2>
+        <div class="content"><h2 id="results-title">一人ひとりの進路と、<br>本気で向き合ってきました。</h2>
           <dl class="metrics"><div><dt>合格</dt><dd>84/94件</dd></div><div><dt>慶應義塾大学 合格</dt><dd>6年連続</dd></div><div><dt>から慶應SFC合格</dt><dd>偏差値36</dd></div><div><dt>口コミ83件</dt><dd>4.93 / 5.0</dd></div></dl>
           <p class="small results-note">合格件数：2022〜2026年の実績</p>
         </div>
       </section>
       <section class="section concerns" aria-labelledby="concerns-title">
-        <img class="deco concerns-ring" src="assets/lp/shape05.webp" alt="" loading="lazy" width="530" height="530"><img class="deco concerns-bar" src="assets/lp/shape13.webp" alt="" loading="lazy" width="482" height="256">
         <div class="content"><img class="concerns-art art" src="assets/lp/student.webp" alt="志望理由書を前に考える高校生のイラスト" loading="lazy" width="1000" height="667">
-          <p class="eyebrow">YOUR CONCERNS</p><h2 id="concerns-title">志望理由書を前に、<br>こんなところで<br>止まっていませんか？</h2>
+          <h2 id="concerns-title">志望理由書を前に、<br>こんなところで<br>止まっていませんか？</h2>
           <ul class="checks"><li>自分には書けるような実績がない</li><li>興味と大学の学びがつながらない</li><li>添削されるほど自分の言葉ではなくなる</li><li>面接で深掘りされると答えられない</li></ul>
         </div>
       </section>
       <section class="section why" aria-labelledby="why-title">
-        <img class="deco why-corner" src="assets/lp/shape10.webp" alt="" loading="lazy" width="514" height="514"><img class="deco why-ring" src="assets/lp/shape07.webp" alt="" loading="lazy" width="390" height="390">
-        <div class="content"><p class="eyebrow">WHY</p><h2 id="why-title">書けないのは、<br>経験が足りないからではない。</h2>
+        <div class="content"><h2 id="why-title">書けないのは、<br>経験が足りないからではない。</h2>
           <p>経験から生まれた関心と、大学で深めたい学び。その間にある一本の線が、まだ整理されていないだけかもしれません。</p>
           <p>LIGHTHOUSEは完成した文章を直すのではなく、本人の経験を振り返るところから始めます。</p>
           <img class="why-art art" src="assets/lp/dialogue.webp" alt="資料を囲んで対話する生徒と指導者のイラスト" loading="lazy" width="1000" height="667">
         </div>
       </section>
       <section class="section policy" aria-labelledby="policy-title">
-        <img class="deco policy-rings" src="assets/lp/shape19.webp" alt="" loading="lazy" width="514" height="514"><img class="deco policy-bar" src="assets/lp/shape14.webp" alt="" loading="lazy" width="502" height="214"><img class="deco policy-beam" src="assets/lp/shape17.webp" alt="" loading="lazy" width="622" height="106">
-        <div class="content"><p class="eyebrow">OUR POLICY</p><h2 id="policy-title">受かるための<br>言葉ではなく、<br>自分で選ぶための<br>言葉を。</h2><p>問いを立て、調べ、考え、選んだ理由を自分の言葉で。<br>その力を育てます。</p></div>
+        <div class="content"><h2 id="policy-title">受かるための<br>言葉ではなく、<br>自分で選ぶための<br>言葉を。</h2><p>問いを立て、調べ、考え、選んだ理由を自分の言葉で。<br>その力を育てます。</p></div>
       </section>
       <section class="section connection" aria-labelledby="connection-title">
-        <img class="deco connection-ring" src="assets/lp/shape07.webp" alt="" loading="lazy" width="390" height="390"><img class="deco connection-triangle" src="assets/lp/shape09.webp" alt="" loading="lazy" width="489" height="466">
-        <div class="content"><p class="eyebrow">CONNECTION</p><h2 id="connection-title">経験が、問いと学問に<br>つながる。</h2><p>特別な実績をつくるのではなく、<br>すでにある経験の意味を掘り下げます。</p>
+        <div class="content"><h2 id="connection-title">経験が、問いと学問に<br>つながる。</h2><p>特別な実績をつくるのではなく、<br>すでにある経験の意味を掘り下げます。</p>
           <ol class="chain"><li>不登校で感じた孤立</li><li>人が安心できる居場所は、<br>どう設計できるのか？</li><li>社会学・都市科学</li><li>地域の居場所づくり</li></ol>
           <p class="small">過去の生徒の探究テーマをもとにした接続の例です。</p>
         </div>
       </section>
       <section class="section process" aria-labelledby="process-title">
-        <img class="deco process-circle" src="assets/lp/shape20.webp" alt="" loading="lazy" width="500" height="500"><img class="deco process-bar" src="assets/lp/shape16.webp" alt="" loading="lazy" width="520" height="214">
-        <div class="content"><p class="eyebrow">PROCESS</p><h2 id="process-title">あなたの経験が、<br>志望理由になるまで。</h2>
+        <div class="content"><h2 id="process-title">あなたの経験が、<br>志望理由になるまで。</h2>
           <ol class="steps">
-            <li><img src="assets/lp/ui07.webp" alt="" loading="lazy" width="488" height="488"><div><h3>経験を振り返る</h3><p>出来事、選択、感情を対話によって整理します。</p></div></li>
-            <li><img src="assets/lp/ui08.webp" alt="" loading="lazy" width="488" height="488"><div><h3>問いを見つける</h3><p>経験の中の違和感を、大学で深める問いへ変えます。</p></div></li>
-            <li><img src="assets/lp/ui09.webp" alt="" loading="lazy" width="488" height="488"><div><h3>学問とつなぐ</h3><p>大学、研究室、先行研究、社会課題まで調べます。</p></div></li>
-            <li><img src="assets/lp/ui10.webp" alt="" loading="lazy" width="488" height="488"><div><h3>言葉にする</h3><p>志望理由書、小論文、面接を同じ軸でつなげます。</p></div></li>
-            <li><img src="assets/lp/ui11.webp" alt="" loading="lazy" width="488" height="488"><div><h3>行動に移す</h3><p>調査、探究、制作、発信など合格後にも続く行動へ。</p></div></li>
+            <li><span class="num" aria-hidden="true"></span><div><h3>経験を振り返る</h3><p>出来事、選択、感情を対話によって整理します。</p></div></li>
+            <li><span class="num" aria-hidden="true"></span><div><h3>問いを見つける</h3><p>経験の中の違和感を、大学で深める問いへ変えます。</p></div></li>
+            <li><span class="num" aria-hidden="true"></span><div><h3>学問とつなぐ</h3><p>大学、研究室、先行研究、社会課題まで調べます。</p></div></li>
+            <li><span class="num" aria-hidden="true"></span><div><h3>言葉にする</h3><p>志望理由書、小論文、面接を同じ軸でつなげます。</p></div></li>
+            <li><span class="num" aria-hidden="true"></span><div><h3>行動に移す</h3><p>調査、探究、制作、発信など合格後にも続く行動へ。</p></div></li>
           </ol>
         </div>
       </section>
       <section class="section mid-cta" aria-labelledby="mid-title">
-        <img class="deco mid-corner" src="assets/lp/shape10.webp" alt="" loading="lazy" width="514" height="514"><img class="deco mid-ring" src="assets/lp/shape08.webp" alt="" loading="lazy" width="428" height="428">
-        <div class="content"><h2 id="mid-title">その経験が、<br>進路を変える。</h2><p>まずは現在地を一緒に整理します。</p><a class="cta cta-light" href="https://lin.ee/brTdUGs" target="_blank" rel="noopener noreferrer"><img src="assets/lp/ui03.webp" alt="" loading="lazy" width="534" height="534">LINEで無料受験相談</a></div>
+        <div class="content"><h2 id="mid-title">その経験が、<br>進路を変える。</h2><p>まずは現在地を一緒に整理します。</p><a class="cta cta-light" href="https://lin.ee/brTdUGs" target="_blank" rel="noopener noreferrer">LINEで無料受験相談</a></div>
       </section>
       <section class="section reasons" aria-labelledby="reasons-title">
-        <img class="deco reasons-bar" src="assets/lp/shape15.webp" alt="" loading="lazy" width="472" height="215"><img class="deco reasons-rings" src="assets/lp/shape20.webp" alt="" loading="lazy" width="500" height="500">
-        <div class="content"><p class="eyebrow">WHY LIGHTHOUSE</p><h2 id="reasons-title">LIGHTHOUSEが<br>選ばれる理由</h2><img class="research-art art" src="assets/lp/research.webp" alt="書籍、論文、PCをつなぐ学問研究のイラスト" loading="lazy" width="1000" height="667">
-          <article class="reason"><p class="eyebrow">REASON 01</p><h3>対話から始める個別設計</h3><p>定型文に当てはめず、経験と関心から指導を組み立てます。</p></article>
-          <article class="reason"><p class="eyebrow">REASON 02</p><h3>志望理由書から面接まで一貫指導</h3><p>書類、小論文、面接、任意資料を同じ進路の軸でつなぎます。</p></article>
-          <article class="reason"><p class="eyebrow">REASON 03</p><h3>学問・研究まで調べる</h3><p>自己分析で終わらず、大学の研究と社会課題まで調査します。</p></article>
-          <article class="reason"><p class="eyebrow">REASON 04</p><h3>合格後にも残る力を育てる</h3><p>問いを立て、調べ、考え、伝える力を大学での学びへ。</p></article>
+        <div class="content"><h2 id="reasons-title">LIGHTHOUSEが<br>選ばれる理由</h2><img class="research-art art" src="assets/lp/research.webp" alt="書籍、論文、PCをつなぐ学問研究のイラスト" loading="lazy" width="1000" height="667">
+          <article class="reason"><h3>対話から始める個別設計</h3><p>定型文に当てはめず、経験と関心から指導を組み立てます。</p></article>
+          <article class="reason"><h3>志望理由書から面接まで一貫指導</h3><p>書類、小論文、面接、任意資料を同じ進路の軸でつなぎます。</p></article>
+          <article class="reason"><h3>学問・研究まで調べる</h3><p>自己分析で終わらず、大学の研究と社会課題まで調査します。</p></article>
+          <article class="reason"><h3>合格後にも残る力を育てる</h3><p>問いを立て、調べ、考え、伝える力を大学での学びへ。</p></article>
         </div>
       </section>
       <section class="section stories" aria-labelledby="stories-title">
-        <img class="deco stories-rings" src="assets/lp/shape21.webp" alt="" loading="lazy" width="500" height="500"><img class="deco stories-triangle" src="assets/lp/shape09.webp" alt="" loading="lazy" width="489" height="466">
-        <div class="content"><p class="eyebrow">STORIES</p><h2 id="stories-title">合格者の声</h2>
-          <article class="case"><img class="case-art art" src="assets/lp/case1.webp" alt="生徒のイメージイラスト" loading="lazy" width="667" height="1000"><p class="eyebrow">CASE 01</p><h3>偏差値36<br>→ 慶應SFC合格</h3><dl class="transform"><div><dt>BEFORE</dt><dd>自分の経験に価値があると思えなかった</dd></div><div><dt>FOUND</dt><dd>自分の人生を貫いていた問題意識</dd></div><div><dt>AFTER</dt><dd>自分の言葉で志望理由を語れるようになった</dd></div></dl><blockquote>「合格した時より、8万字書ききったことの方が誇らしかった。」</blockquote><a class="more" href="story.html" aria-label="慶應SFC合格のストーリーを読む">詳しく読む →</a></article>
-          <article class="case"><img class="case-art art" src="assets/lp/case2.webp" alt="生徒のイメージイラスト" loading="lazy" width="667" height="1000"><p class="eyebrow">CASE 02</p><h3>不登校・通信制<br>→ 立教・同志社合格</h3><dl class="transform"><div><dt>BEFORE</dt><dd>学校に通えなかった経験を弱みだと思っていた</dd></div><div><dt>FOUND</dt><dd>「正直者がバカを見ない社会」という問い</dd></div><div><dt>AFTER</dt><dd>経験を社会への問いとして説明できた</dd></div></dl><blockquote>「結局、父の仕事を丸ごと書いたことで、面接官の目が変わった。」</blockquote><a class="more" href="story.html" aria-label="立教・同志社合格のストーリーを読む">詳しく読む →</a></article>
-          <article class="case"><img class="case-art art" src="assets/lp/case3.webp" alt="建築を学ぶ生徒のイメージイラスト" loading="lazy" width="667" height="1000"><p class="eyebrow">CASE 03</p><h3>第一志望不合格<br>→ 建築を学ぶ進路へ</h3><dl class="transform"><div><dt>BEFORE</dt><dd>不合格をただの失敗だと思っていた</dd></div><div><dt>FOUND</dt><dd>人の心と空間をつなぐ建築への関心</dd></div><div><dt>AFTER</dt><dd>本当に取り組みたい進路を選び直した</dd></div></dl><blockquote>「ラグビーで得た学びも挫折も、受験で取り組んだ自己探究も、全部繋がっているんですね。」</blockquote><a class="more" href="story.html" aria-label="建築を学ぶ進路のストーリーを読む">詳しく読む →</a></article>
+        <div class="content"><h2 id="stories-title">合格者の声</h2>
+          <article class="case"><img class="case-art art" src="assets/lp/case1.webp" alt="生徒のイメージイラスト" loading="lazy" width="667" height="1000"><h3>偏差値36<br>→ 慶應SFC合格</h3><dl class="transform"><div><dd>自分の経験に価値があると思えなかった</dd></div><div><dd>自分の人生を貫いていた問題意識</dd></div><div><dd>自分の言葉で志望理由を語れるようになった</dd></div></dl><blockquote>「合格した時より、8万字書ききったことの方が誇らしかった。」</blockquote><a class="more" href="story.html" aria-label="慶應SFC合格のストーリーを読む">詳しく読む →</a></article>
+          <article class="case"><img class="case-art art" src="assets/lp/case2.webp" alt="生徒のイメージイラスト" loading="lazy" width="667" height="1000"><h3>不登校・通信制<br>→ 立教・同志社合格</h3><dl class="transform"><div><dd>学校に通えなかった経験を弱みだと思っていた</dd></div><div><dd>「正直者がバカを見ない社会」という問い</dd></div><div><dd>経験を社会への問いとして説明できた</dd></div></dl><blockquote>「結局、父の仕事を丸ごと書いたことで、面接官の目が変わった。」</blockquote><a class="more" href="story.html" aria-label="立教・同志社合格のストーリーを読む">詳しく読む →</a></article>
+          <article class="case"><img class="case-art art" src="assets/lp/case3.webp" alt="建築を学ぶ生徒のイメージイラスト" loading="lazy" width="667" height="1000"><h3>第一志望不合格<br>→ 建築を学ぶ進路へ</h3><dl class="transform"><div><dd>不合格をただの失敗だと思っていた</dd></div><div><dd>人の心と空間をつなぐ建築への関心</dd></div><div><dd>本当に取り組みたい進路を選び直した</dd></div></dl><blockquote>「ラグビーで得た学びも挫折も、受験で取り組んだ自己探究も、全部繋がっているんですね。」</blockquote><a class="more" href="story.html" aria-label="建築を学ぶ進路のストーリーを読む">詳しく読む →</a></article>
           <p class="small">人物画像はイメージイラストです。体験談は代表ストーリーより抜粋。</p>
         </div>
       </section>
       <section class="section mentor" aria-labelledby="mentor-title">
-        <img class="deco mentor-circle" src="assets/lp/shape02.webp" alt="" loading="lazy" width="354" height="354"><img class="deco mentor-triangle" src="assets/lp/shape09.webp" alt="" loading="lazy" width="489" height="466">
-        <div class="content"><p class="eyebrow">MENTOR</p><h2 id="mentor-title">問いを一緒に深める<br>指導者</h2><div class="mentor-card"><img class="art" src="assets/lp/mentor.webp" alt="対話する指導者のイメージイラスト" loading="lazy" width="962" height="1000"><p>「答え」を<br>教えるのではなく、<br>一緒に問いを<br>深めていく。</p></div><h3>田邊勇人</h3><p>一人ひとりの経験や価値観を大切にし、<br>「何を学びたいか」を一緒に掘り下げます。</p><ul class="credentials"><li>慶應義塾大学を含む大学合格支援</li><li>私立中高での探究授業の企画・実施</li><li>株式会社PIVOT&amp;QUEST 代表</li></ul><a class="more" href="https://note.com/veintiuno" target="_blank" rel="noopener noreferrer">探究と進路についての発信を読む →</a></div>
+        <div class="content"><h2 id="mentor-title">問いを一緒に深める<br>指導者</h2><div class="mentor-card"><img class="art" src="assets/lp/mentor.webp" alt="対話する指導者のイメージイラスト" loading="lazy" width="962" height="1000"><p>「答え」を<br>教えるのではなく、<br>一緒に問いを<br>深めていく。</p></div><h3>田邊勇人</h3><p>一人ひとりの経験や価値観を大切にし、<br>「何を学びたいか」を一緒に掘り下げます。</p><ul class="credentials"><li>慶應義塾大学を含む大学合格支援</li><li>私立中高での探究授業の企画・実施</li><li>株式会社PIVOT&amp;QUEST 代表</li></ul><a class="more" href="https://note.com/veintiuno" target="_blank" rel="noopener noreferrer">探究と進路についての発信を読む →</a></div>
       </section>
       <section class="section consult" aria-labelledby="consult-title">
-        <img class="deco consult-ring" src="assets/lp/shape06.webp" alt="" loading="lazy" width="490" height="490"><img class="deco consult-bar" src="assets/lp/shape16.webp" alt="" loading="lazy" width="520" height="214">
-        <div class="content"><p class="eyebrow">FREE CONSULTATION</p><h2 id="consult-title">無料相談で、<br>いま必要な対策が<br>分かります。</h2><p>入塾を決める場ではなく、<br>現在地と次の一歩を整理します。</p><ol class="consult-list"><li><img src="assets/lp/ui12.webp" alt="" loading="lazy" width="488" height="488">現在地と、書けない理由</li><li><img src="assets/lp/ui13.webp" alt="" loading="lazy" width="488" height="488">最初に取り組むべき課題</li><li><img src="assets/lp/ui14.webp" alt="" loading="lazy" width="488" height="488">出願までのおおまかな進め方</li></ol></div>
+        <div class="content"><h2 id="consult-title">無料相談で、<br>いま必要な対策が<br>分かります。</h2><p>入塾を決める場ではなく、<br>現在地と次の一歩を整理します。</p><ol class="consult-list"><li><span class="num" aria-hidden="true"></span>現在地と、書けない理由</li><li><span class="num" aria-hidden="true"></span>最初に取り組むべき課題</li><li><span class="num" aria-hidden="true"></span>出願までのおおまかな進め方</li></ol></div>
       </section>
       <section class="section final-cta" aria-labelledby="final-title">
-        <img class="deco final-rings" src="assets/lp/shape19.webp" alt="" loading="lazy" width="514" height="514"><img class="deco final-corner" src="assets/lp/shape11.webp" alt="" loading="lazy" width="338" height="242">
-        <div class="content"><p class="eyebrow">START FROM HERE</p><h2 id="final-title">あなたの経験から、<br>進路を一緒に<br>考えませんか。</h2><p>入塾前提ではありません。<br>志望校が決まっていない段階でも相談できます。</p><a class="cta cta-light" href="https://lin.ee/brTdUGs" target="_blank" rel="noopener noreferrer"><img src="assets/lp/ui03.webp" alt="" loading="lazy" width="534" height="534">無料受験相談を予約する</a><p class="final-signature">総合型選抜専門オンライン塾　LIGHTHOUSE</p></div>
+        <div class="content"><h2 id="final-title">あなたの経験から、<br>進路を一緒に<br>考えませんか。</h2><p>入塾前提ではありません。<br>志望校が決まっていない段階でも相談できます。</p><a class="cta cta-light" href="https://lin.ee/brTdUGs" target="_blank" rel="noopener noreferrer">無料受験相談を予約する</a><p class="final-signature">総合型選抜専門オンライン塾　LIGHTHOUSE</p></div>
       </section>
-      <section class="section resources" aria-labelledby="resources-title"><div class="content"><p class="eyebrow">FIND YOUR NEXT STEP</p><h2 id="resources-title">まずは、自分の現在地から。</h2><p>相談前の整理に使える、志望理由書のガイドと無料診断です。</p><a class="resource-link" href="shibou-riyusho.html"><span>志望理由書ガイド<small>経験を、大学で学びたいことにつなげる</small></span><span aria-hidden="true">→</span></a><a class="resource-link" href="tools/shindan.html"><span>合格可能性診断<small>5分で現在地と対策の準備度を確認</small></span><span aria-hidden="true">→</span></a><a class="resource-link" href="tools/shinro.html"><span>進路発見チャート</span><span aria-hidden="true">→</span></a><a class="resource-link" href="tools/learning-style.html"><span>学習スタイル診断</span><span aria-hidden="true">→</span></a><a class="resource-link" href="shop.html"><span>サービス・料金を見る</span><span aria-hidden="true">→</span></a></div></section>
-      <section class="section faq-section" aria-labelledby="faq-title"><div class="content"><p class="eyebrow">FAQ</p><h2 id="faq-title">よくある質問</h2>
+      <section class="section resources" aria-labelledby="resources-title"><div class="content"><h2 id="resources-title">まずは、自分の現在地から。</h2><p>相談前の整理に使える、志望理由書のガイドと無料診断です。</p><a class="resource-link" href="shibou-riyusho.html"><span>志望理由書ガイド<small>経験を、大学で学びたいことにつなげる</small></span><span aria-hidden="true">→</span></a><a class="resource-link" href="tools/shindan.html"><span>合格可能性診断<small>5分で現在地と対策の準備度を確認</small></span><span aria-hidden="true">→</span></a><a class="resource-link" href="tools/shinro.html"><span>進路発見チャート</span><span aria-hidden="true">→</span></a><a class="resource-link" href="tools/learning-style.html"><span>学習スタイル診断</span><span aria-hidden="true">→</span></a><a class="resource-link" href="shop.html"><span>サービス・料金を見る</span><span aria-hidden="true">→</span></a></div></section>
+      <section class="section faq-section" aria-labelledby="faq-title"><div class="content"><h2 id="faq-title">よくある質問</h2>
         <!-- FAQ entries are retained from the current website. -->
         <details class="faq-item"><summary>実績がほとんどなくても大丈夫ですか？</summary><p>はい。ただし「実績がないから何もしなくていい」わけではありません。問われるのは実績の大きさではなく、何かにのめり込み、壁にぶつかった経験と、そこから生まれた問いです。まだ無ければ、これから一緒に作ります。実績を盛るのではなく、あなたの経験を学問へつながる問いへと鍛えます。</p></details>
 <details class="faq-item"><summary>一般受験との両立は可能ですか？</summary><p>可能です。実際に一般対策と並行しながら合格した事例が多数あります。英語・現代文・生物など教科面の伴走も行っています。</p></details>
