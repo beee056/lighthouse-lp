@@ -1,0 +1,86 @@
+/* 診断・ツールページ(tools/)を名刺の世界観にそろえる上書き。
+   各ページの <style> の後に読み込む。色・書体は card.css と同じ値。 */
+:root{--cream:#f6f2e5;--cream2:#efe9d8;--cardbg:#fbf8ef;--pur:#471494;--pur2:#e3dcee;--ora:#f35814;--gray:#3d3b38;--gray2:#5c5850;
+  --min:'Shippori Mincho B1',serif;--goth:'Zen Kaku Gothic New',sans-serif;--geo:'Jost',sans-serif;
+  --bg:var(--cream);--card:var(--cardbg);--ink:var(--gray);--muted:var(--gray2);--line:rgba(71,20,148,.18);--soft:var(--cream2);
+  --accent:var(--ora);--accent-soft:#fbe9dc;--accent-line:rgba(243,88,20,.35);--navy:var(--pur);--blue:var(--pur);
+  --shadow:0 6px 24px rgba(71,20,148,.07);
+  /* university-portal */
+  --primary:var(--ora);--primary-dark:var(--pur);--bg-light:var(--cream);--text-main:var(--gray);--text-muted:var(--gray2);--border-color:rgba(71,20,148,.18);--white:var(--cardbg)}
+body{background:var(--cream);color:var(--gray);font-family:var(--goth);letter-spacing:.03em;line-break:strict;word-break:auto-phrase;overflow-wrap:anywhere}
+h1,h2,h3,h4{font-family:var(--min);font-weight:600;color:var(--pur);letter-spacing:.04em;word-break:keep-all;overflow-wrap:anywhere}
+p,li,dd,label{text-wrap:pretty}
+
+/* header: ブランドは灯台マーク+明朝 */
+.site-header{background:var(--cream);border-bottom:1px solid var(--line);backdrop-filter:none}
+.site-header .brand{display:flex;align-items:center;gap:8px;text-decoration:none}
+.site-header .brand img{width:30px;height:30px}
+.site-header .brand span{font-family:var(--min);font-weight:600;color:var(--pur);font-size:16px;letter-spacing:.08em}
+.header-badge,.intro-badge,.gate-badge,.question-axis,.result-tier-chip{border-radius:2px;background:transparent;border:1px solid var(--line);color:var(--pur);font-weight:500}
+
+/* 角を小さく(名刺に合わせて2〜4px) */
+.card,.wyg-item,.name-block,.tier-card,.option,.gate-option,.gate-preview,.result-msg,.advice-box,.note-banner,.result-cta,.cross-diag,.retry-box,.email-sent-banner,.chart-wrap{border-radius:4px}
+.card{background:var(--cardbg);box-shadow:var(--shadow)}
+.name-input,.email-input{border-radius:2px;background:#fffdf7}
+.name-input:focus,.email-input:focus{border-color:var(--pur)}
+.btn{border-radius:2px;letter-spacing:.06em;font-weight:500}
+.btn-primary{background:var(--ora);box-shadow:none}
+.btn-primary:hover{background:#dd4c0d;box-shadow:0 10px 26px rgba(243,88,20,.28)}
+.btn-navy{background:var(--pur);box-shadow:none}
+.btn-gold{background:var(--pur);box-shadow:none}
+.btn-outline{background:transparent;color:var(--pur);border:1px solid var(--pur)}
+.btn-line{box-shadow:none}
+.gate-preview-label{border-radius:2px;background:var(--pur)}
+.opt-letter{border-radius:2px;font-family:var(--geo)}
+.tier-card.selected{background:var(--pur2)}
+.progress-bg,.progress-fill,.gate-bar-bg,.gate-bar-fill{border-radius:0}
+
+/* 見出しまわり */
+.intro-hero h1,.gate-hero h2,.result-title{font-weight:600;line-height:1.5}
+.question-text{font-family:var(--min);font-weight:600;color:var(--pur);line-height:1.7}
+.eyebrow{color:var(--ora)}
+.wyg-item p{font-weight:500}
+.tier-card .tier-name{font-family:var(--min);font-weight:600}
+.tier-block .tier-label .sub{display:block;font-weight:400;color:var(--gray2);font-size:12px;margin-top:2px}
+
+/* 緑のチェックを名刺のオレンジのひし形に */
+.intro-meta span{font-weight:500}
+.intro-meta span::before{content:"";width:7px;height:7px;border:1.5px solid var(--ora);transform:rotate(45deg);margin-right:4px;flex-shrink:0}
+
+/* footer: コーポレートサイトと同じ紫 */
+.footer{background:var(--pur);color:var(--cream);padding:34px 28px 24px}
+.footer a{text-decoration:none}
+.footer-brand{display:block;text-align:center;font-family:var(--min);font-weight:600;color:var(--cream);font-size:17px;letter-spacing:.1em;margin-bottom:32px}
+.footer-links{display:grid;grid-template-columns:1fr 1fr;gap:28px 17px}
+.footer-links h2{font-family:var(--goth);color:var(--cream);font-size:11px;font-weight:700;margin-bottom:12px;letter-spacing:0}
+.footer-links a{display:block;color:rgba(246,242,229,.72);font-size:11px;line-height:1.7;padding:7px 0}
+.footer-links a:hover{text-decoration:underline}
+.copyright{font-size:10px;text-align:center;margin-top:35px;color:rgba(246,242,229,.6);font-family:var(--goth)}
+@media (min-width:900px){
+  .footer{padding:80px max(40px,calc(50% - 560px)) 40px}
+  .footer-brand{text-align:left;font-size:22px}
+  .footer-links{grid-template-columns:repeat(4,1fr);gap:40px}
+  .footer-links h2{font-size:13px;margin-bottom:16px}
+  .footer-links a{font-size:13px}
+  .copyright{text-align:left;font-size:12px;border-top:1px solid rgba(246,242,229,.2);padding-top:22px}
+}
+@media print{.footer{display:none!important}}
+
+/* ── 受験情報ポータル ── */
+body.portal>header{background:var(--cream);color:var(--gray);border-bottom:1px solid var(--line);padding:58px 20px 28px}
+body.portal>header h1{color:var(--pur);font-size:clamp(22px,6vw,34px);line-height:1.5}
+body.portal>header p{color:var(--gray2)}
+body.portal .header-top-link{color:var(--pur)}
+body.portal .lp-banner{border-radius:4px;background:var(--cardbg);border:1px solid var(--line);box-shadow:none}
+body.portal .lp-banner h2{color:var(--pur)}
+body.portal .lp-banner p{color:var(--gray2)}
+body.portal .lp-btn{border-radius:2px;box-shadow:none}
+body.portal .controls,body.portal .card,body.portal .modal-content,body.portal .cluster-card{border-radius:4px}
+body.portal .btn{border-radius:2px}
+body.portal .badge{border-radius:2px}
+body.portal .compare-tray{border-radius:2px;bottom:76px;right:16px}
+/* 追従のLINEボタン: 画面下いっぱいの帯をやめ、右下の小さなボタンにして本文に重ねない */
+body.portal .floating-cta{left:auto;right:16px;bottom:16px;transform:none;width:auto;max-width:none;background:none;border:0;box-shadow:none;padding:0;backdrop-filter:none}
+body.portal .floating-cta .btn-line{min-height:44px;padding:0 16px;font-size:13px;font-weight:500;border-radius:2px;box-shadow:0 6px 18px rgba(0,0,0,.16)}
+body.portal footer.footer{margin-top:60px;padding-bottom:96px;text-align:left;border-top:0}
+@media (min-width:900px){body.portal footer.footer{padding-bottom:96px}}
