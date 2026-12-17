@@ -37,6 +37,7 @@
   <title>合格可能性診断 — 総合型選抜 準備度チャート | LIGHTHOUSE</title>
   <meta name="description" content="10の質問に答えるだけ。志望校合格ラインとの比較レーダーチャートで現状を可視化。PDF保存対応。LIGHTHOUSE（ライトハウス）">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="diag-common.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -486,7 +487,7 @@
             </div>
 
             <button class="btn btn-primary btn-full btn-lg" onclick="startQuiz()" id="startBtn">診断スタート →</button>
-            <p class="hint" style="text-align:center; margin-top:12px;">回答は外部に送信されません。登録なしでも結果を確認できます。</p>
+            <p class="hint" style="text-align:center; margin-top:12px;">登録なしで結果を確認できます。回答は、結果画面で送信ボタンを押したときだけ送られます。</p>
           </div>
         </div>
 
@@ -510,74 +511,8 @@
           </div>
         </div>
 
-        <!-- ════════ GATE ════════ -->
-        <div id="screen-gate">
-          <div class="gate-hero">
-            <div class="gate-badge">✦ 診断完了</div>
-            <h2>あなたの結果が出ました。<br>受け取り方を選んでください。</h2>
-            <p>結果は無料です。メールアドレスを登録するか、<br>無料面談で田邊から直接受け取ることができます。</p>
-          </div>
-
-          <!-- Preview (blurred) -->
-          <div class="gate-preview">
-            <div class="gate-preview-inner">
-              <div class="gate-preview-bars">
-                <div class="gate-bar-row"><span class="gate-bar-name">志望の明確さ</span><div class="gate-bar-bg"><div class="gate-bar-fill" style="width:60%;background:#EE6223;"></div></div></div>
-                <div class="gate-bar-row"><span class="gate-bar-name">問いの接続度</span><div class="gate-bar-bg"><div class="gate-bar-fill" style="width:45%;background:#4D227F;"></div></div></div>
-                <div class="gate-bar-row"><span class="gate-bar-name">経験の言語化</span><div class="gate-bar-bg"><div class="gate-bar-fill" style="width:75%;background:#7c3aed;"></div></div></div>
-                <div class="gate-bar-row"><span class="gate-bar-name">準備の進捗</span><div class="gate-bar-bg"><div class="gate-bar-fill" style="width:30%;background:#059669;"></div></div></div>
-                <div class="gate-bar-row"><span class="gate-bar-name">表現への自信</span><div class="gate-bar-bg"><div class="gate-bar-fill" style="width:55%;background:#d97706;"></div></div></div>
-              </div>
-            </div>
-            <div class="gate-preview-label">🔒 受け取り方を選ぶと表示されます</div>
-          </div>
-
-          <div class="card">
-            <!-- Option A: Email -->
-            <div class="gate-option highlighted">
-              <h3>📩 メールアドレスで受け取る</h3>
-              <p>診断結果を今すぐ確認できます。Lighthouseからの情報もお届けします（配信停止はいつでも可能）。</p>
-              <div class="email-row">
-                <input type="email" id="gateEmail" class="email-input" placeholder="メールアドレスを入力" autocomplete="email">
-                <button class="btn btn-primary" onclick="proceedWithEmail()" style="min-width:80px;min-height:48px;font-size:14px;">確認する</button>
-              </div>
-              <p class="hint" style="margin-top:8px;">個人情報は適切に管理します。第三者への提供は行いません。</p>
-            </div>
-
-            <div class="gate-divider"><span>または</span></div>
-
-            <!-- Option B: Free consultation -->
-            <div class="gate-option">
-              <h3>📅 無料面談で田邊から受け取る</h3>
-              <p>30分の無料面談で、チャートを見ながら田邊が直接結果を解説します。自分の弱点と次のステップを一緒に整理できます。</p>
-              <a class="btn btn-line btn-full" href="https://lin.ee/brTdUGs" target="_blank" rel="noopener noreferrer" style="justify-content:center;gap:8px;">
-                <svg style="width:18px;height:18px;" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.02 2 11c0 2.88 1.39 5.44 3.56 7.12L4.5 22l3.94-1.97C9.55 20.65 10.76 21 12 21c5.52 0 10-4.02 10-9S17.52 2 12 2z"/></svg>
-                LINEで無料面談を予約する
-              </a>
-              <p class="hint" style="margin-top:8px;">無理な勧誘は一切ありません。合格実績 97/117件・合格率82.9%。</p>
-            </div>
-          </div>
-
-        </div>
-
         <!-- ════════ RESULT ════════ -->
         <div id="screen-result">
-
-          <!-- Email sent banner (shown after email gate) -->
-          <div id="email-sent-banner" class="email-sent-banner" style="display:none;">
-            <div class="esb-icon">✉️</div>
-            <div class="esb-body">
-              <p class="esb-title">ご確認ありがとうございます</p>
-              <p class="esb-sub">メールアドレス（<span id="email-sent-addr"></span>）を受け取りました。そのまま結果をご確認ください。田邊への相談もお気軽にどうぞ。</p>
-              <div class="esb-cta-row">
-                <a href="https://lin.ee/brTdUGs" target="_blank" rel="noopener noreferrer" class="btn btn-line" style="font-size:13px;min-height:42px;padding:0 16px;">
-                  <svg style="width:15px;height:15px;margin-right:6px;" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.02 2 11c0 2.88 1.39 5.44 3.56 7.12L4.5 22l3.94-1.97C9.55 20.65 10.76 21 12 21c5.52 0 10-4.02 10-9S17.52 2 12 2z"/></svg>
-                  LINEで相談する
-                </a>
-                <a href="https://calendar.app.google/4nqSFe7uQXyPCTrd6" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="font-size:13px;min-height:42px;padding:0 16px;">無料面談を予約</a>
-              </div>
-            </div>
-          </div>
 
           <div class="result-header">
             <div class="result-name" id="rName"></div>
@@ -590,8 +525,9 @@
           <div class="chart-wrap">
             <div class="chart-legend">
               <div class="legend-item"><div class="legend-dot" style="background:#EE6223;"></div>あなたのスコア</div>
-              <div class="legend-item"><div class="legend-dot" style="background:#4D227F; opacity:0.6;"></div>合格者の傾向ライン（参考）</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#4D227F; opacity:0.6;"></div>目安ライン</div>
             </div>
+            <p class="hint" style="text-align:center;margin:6px 0 0;">目安ラインは、準備の進み具合をみるための目安です。合格者のデータから作ったものではありません。</p>
             <div class="chart-canvas-wrap">
               <canvas id="radarChart"></canvas>
             </div>
@@ -612,13 +548,16 @@
               診断レポートをPDF保存・印刷する
             </button>
             <p class="hint">「PDFとして保存」を選ぶとファイルで保存できます</p>
+            <div class="dg-actions"><button type="button" class="btn btn-outline" onclick="saveResultImage()">結果を画像で保存</button></div>
           </div>
+
+          <div id="sendCard"></div>
 
           <div class="result-cta">
             <h3>診断の先に、本当の変化がある。</h3>
             <p>弱点を把握したら、次は一緒に動きましょう。<br>30分の無料相談でチャートを見ながら具体的なプランを作ります。</p>
             <div class="cta-buttons">
-              <a class="btn btn-line" href="https://lin.ee/brTdUGs" target="_blank" rel="noopener noreferrer">
+              <a class="btn btn-line" href="https://lin.ee/brTdUGs" data-line-consult target="_blank" rel="noopener noreferrer">
                 <svg style="width:20px;height:20px;margin-right:8px;" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.02 2 11c0 2.88 1.39 5.44 3.56 7.12L4.5 22l3.94-1.97C9.55 20.65 10.76 21 12 21c5.52 0 10-4.02 10-9S17.52 2 12 2z"/></svg>
                 LINEで無料相談を予約する
               </a>
@@ -683,7 +622,7 @@
     <div class="pv-body">
       <div class="pv-chart">
         <img id="pv-chart-img" src="" alt="レーダーチャート" style="width:70mm;height:70mm;">
-        <div style="font-size:8pt;color:#6b7280;margin-top:2mm;text-align:center;">■ オレンジ：あなた　■ ネイビー(点線)：合格者傾向ライン</div>
+        <div style="font-size:8pt;color:#6b7280;margin-top:2mm;text-align:center;">■ オレンジ：あなた　■ ネイビー(点線)：目安ライン</div>
       </div>
       <div class="pv-scores" id="pv-scores"></div>
     </div>
@@ -800,29 +739,29 @@ const TYPES = [
     title:"「語れる自分」はこれから作る。<br>そこからが、本当のスタート。",
     msg:"今はまだ「自分の話」が言葉になっていない段階です。でも、これは能力の問題でも経験の少なさの問題でもありません。多くの場合、「正しい問いを立てたことがない」ことが原因です。逆に言えば、問いさえ変えれば誰でもここから動き始められる——多くの合格者が、最初はまったく同じ状態でした。",
     adv:"まず「いつ、何に感情が動いたか」を書き出すことから始めましょう。正解を探すのではなく、感情の跡を追う。それがLighthouseの出発点です。無料相談では、ゼロから一緒に掘り起こします。",
-    noteUrl:"https://note.com/veintiuno",
-    noteTitle:"「『実績がない』と悩む受験生へ。自己探究を始めるための3つのステップ」" },
+    noteUrl:"https://note.com/veintiuno/n/n4ca48b14bcdc",
+    noteTitle:"【総合型選抜】「何から始めればいいか分からない」を確信に変える、初回面談の裏側" },
   { min:9.1, max:13, badge:"💡 言語化途中タイプ", badgeColor:"#4D227F", badgeBg:"#eff6ff",
     name:"言語化途中タイプ",
     title:"素材は持っている。<br>「筋の通った言葉」に変える段階。",
     msg:"経験や想いの素材はあるのに、うまく言葉にならない——「書いたら当たり前のことしか出ない」「他の人と同じになる」という感覚を持つなら、素材ではなく整理の方法に問題があります。素材を変えなくても、整理の軸を変えるだけで、まったく違う志望理由になります。",
     adv:"「なぜその経験が大切だったのか」を徹底的に深掘りすることが次のステップです。表面の出来事ではなく、そのとき感じた「違和感・驚き・悔しさ」を掘り下げてください。そこから共通するテーマが見えてきます。",
-    noteUrl:"https://note.com/veintiuno",
-    noteTitle:"「素材を『面接官に伝わる志望理由』に変換する文章構成の秘訣」" },
+    noteUrl:"https://note.com/veintiuno/n/nae066735dd86",
+    noteTitle:"なぜAIで書いた志望理由書は落ちるのか" },
   { min:13.1, max:17, badge:"⚡ 最後の一押しタイプ", badgeColor:"#7c3aed", badgeBg:"#f5f3ff",
     name:"最後の一押しタイプ",
     title:"形はできている。<br>「あなたにしかない必然性」を磨く段階。",
     msg:"書類の骨格は整っています。でも「深掘りされると詰まる」「どこか他人の言葉を使っている気がする」——その感覚は正確です。仕上げの段階は、言葉の「解像度」を上げることが仕事です。「なぜあなたが、この問いを持ち続けているのか」という一本の線をもう一段掘り下げる。そこに、審査員が「この人だ」と感じる必然性があります。",
     adv:"面接での模擬深掘りと、志望理由の「必然性の確認」が最優先です。「第三者が聞いて、あなたにしか言えない言葉かどうか」——それが判断基準です。一緒に確認しましょう。",
-    noteUrl:"https://note.com/veintiuno",
-    noteTitle:"「第三者が納得する『あなたにしかない必然性』の磨き方」" },
+    noteUrl:"https://note.com/veintiuno/n/nae066735dd86",
+    noteTitle:"なぜAIで書いた志望理由書は落ちるのか" },
   { min:17.1, max:20, badge:"🏆 仕上げ段階タイプ", badgeColor:"#059669", badgeBg:"#ecfdf5",
     name:"仕上げ段階タイプ",
     title:"問いと学問の接続は整っている。<br>あとは「審査員に届く設計」をする段階。",
     msg:"自己分析と準備が高い水準で進んでいます。ここからの差は「伝え方の設計」にあります。同じ内容でも、書類の構成・話す順番・深掘りへの返し方によって、審査員の印象は大きく変わります。あなたの言葉が「必然的に見える」状態まで仕上げることが、最後の仕事です。",
     adv:"出願書類全体の「ストーリー設計」と、模擬面接による最終調整がカギです。一つひとつの書類を単体で完成させるのではなく、全体が一つの物語として読めているか——そこを一緒に確認しましょう。",
-    noteUrl:"https://note.com/veintiuno",
-    noteTitle:"「面接で絶対に崩れないストーリー設計と模擬深掘り対策」" },
+    noteUrl:"https://note.com/veintiuno/n/na2d283a5c70f",
+    noteTitle:"総合型選抜を、学力から逃げるために使わない。" },
 ];
 
 const AXIS_ADVICE = {
@@ -904,43 +843,11 @@ function showResult() {
   });
   totalScore = axisScores.reduce((a,b) => a+b, 0);
 
-  // Show gate instead of result directly
   document.getElementById("screen-quiz").style.display = "none";
-  document.getElementById("screen-gate").style.display = "block";
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function proceedWithEmail() {
-  const emailInput = document.getElementById("gateEmail");
-  const email = emailInput.value.trim();
-  if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
-    emailInput.focus();
-    emailInput.style.borderColor = "var(--accent)";
-    emailInput.placeholder = "正しいメールアドレスを入力してください";
-    return;
-  }
-
-  // Button loading state
-  const submitBtn = document.querySelector('#screen-gate .gate-option.highlighted .btn-primary');
-  if (submitBtn) { submitBtn.textContent = "送信中…"; submitBtn.disabled = true; }
-
-  const type = TYPES.find(t => totalScore >= t.min && totalScore <= t.max) || TYPES[TYPES.length-1];
-  const bench = BENCHMARKS[selectedTier];
-
-  // --- スプレッドシート通知 ---
-  const scoreDetail = `${bench.name} | ` + AXES.map((a,i) => `${a}:${axisScores[i].toFixed(1)}`).join(" / ");
-  notifyAdmin(userName, email, "合格可能性診断", type.name, scoreDetail);
-
-  // Show result immediately (don't block on email response)
-  document.getElementById("screen-gate").style.display = "none";
   document.getElementById("screen-result").style.display = "block";
-  const banner = document.getElementById("email-sent-banner");
-  banner.style.display = "flex";
-  document.getElementById("email-sent-addr").textContent = email;
   renderResultUI();
   window.scrollTo({top:0,behavior:"smooth"});
 }
-
 
 // ─────────────────────────────────────
 // RESULT RENDER
@@ -984,7 +891,7 @@ function renderResultUI() {
     tbl.appendChild(row);
   });
   const note = document.createElement("p"); note.style.cssText="font-size:11px;color:var(--muted);margin-top:8px;";
-  note.textContent = "縦線 = 合格者傾向ライン（参考値）　差 = あなたのスコア − 傾向ライン";
+  note.textContent = "縦線 = 目安ライン　差 = あなたのスコア − 目安ライン";
   tbl.appendChild(note);
 
   // Type message
@@ -1009,6 +916,20 @@ function renderResultUI() {
   }
   document.getElementById("rAdvice").innerHTML = adviceHtml;
 
+  // 送信カード（押したときだけ送る）
+  const scoreDetail = `${bench.name} | ` + AXES.map((a,i) => `${a}:${axisScores[i].toFixed(1)}`).join(" / ");
+  Diag.renderSendCard(document.getElementById("sendCard"), {
+    name: userName === "あなた" ? "" : userName,
+    items: [["志望ライン", bench.name], ["タイプ", type.name], ["5軸スコア", AXES.map((a,i) => `${a} ${axisScores[i].toFixed(1)}`).join("、")]],
+    onSend: email => notifyAdmin(userName, email, "合格可能性診断", type.name, scoreDetail)
+  });
+
+  // LINE相談：結果入りの下書き
+  Diag.setLineLinks("[data-line-consult]",
+    `【合格可能性診断の結果】\n志望ライン：${bench.name}\nタイプ：${type.name}\n` +
+    AXES.map((a,i) => `${a}：${axisScores[i].toFixed(1)}`).join("\n") +
+    `\n\nこの結果について相談したいです。`);
+
   // Radar chart
   if (chartInstance) chartInstance.destroy();
   const ctx = document.getElementById("radarChart").getContext("2d");
@@ -1020,7 +941,7 @@ function renderResultUI() {
         { label:`${userName}さん`, data: axisScores.map(s => +s.toFixed(2)),
           backgroundColor:"rgba(229,95,58,0.12)", borderColor:"#EE6223", borderWidth:2.5,
           pointBackgroundColor: AXIS_COLORS, pointBorderColor:"#fff", pointBorderWidth:2, pointRadius:5 },
-        { label:"合格者傾向ライン", data: bench.values,
+        { label:"目安ライン", data: bench.values,
           backgroundColor:"rgba(77,34,127,0.06)", borderColor:"#4D227F", borderWidth:2,
           borderDash:[6,4], pointBackgroundColor:"#4D227F", pointBorderColor:"#fff",
           pointBorderWidth:2, pointRadius:4, pointStyle:"triangle" },
@@ -1091,7 +1012,7 @@ function printResult() {
     pvScores.appendChild(row);
   });
   const legend = document.createElement("p"); legend.style.cssText="font-size:7pt;color:#6b7280;margin-top:2mm;";
-  legend.textContent = "縦線=傾向ライン　差=あなた−傾向ライン";
+  legend.textContent = "縦線=目安ライン　差=あなた−目安ライン";
   pvScores.appendChild(legend);
 
   // Message & Advice
@@ -1103,6 +1024,19 @@ function printResult() {
   window.print();
 }
 
+function saveResultImage() {
+  const bench = BENCHMARKS[selectedTier];
+  const type = TYPES.find(t => totalScore >= t.min && totalScore <= t.max) || TYPES[TYPES.length-1];
+  Diag.saveImage({
+    kicker: "合格可能性診断",
+    name: userName === "あなた" ? "" : userName,
+    title: type.name,
+    sub: `志望ライン：${bench.name}`,
+    bars: axisScores.map((sc,i) => ({ label: AXES[i], value: sc, max: 4, text: sc.toFixed(1), color: AXIS_COLORS[i] })),
+    file: "lighthouse-shindan"
+  });
+}
+
 // ─────────────────────────────────────
 // RESET
 // ─────────────────────────────────────
@@ -1111,7 +1045,6 @@ function resetQuiz() {
   selectedTier = null; axisScores = []; totalScore = 0;
   document.querySelectorAll('.tier-card').forEach(c => c.classList.remove('selected'));
   document.getElementById("screen-result").style.display = "none";
-  document.getElementById("screen-gate").style.display = "none";
   document.getElementById("screen-intro").style.display = "block";
   window.scrollTo({top:0,behavior:"smooth"});
 }

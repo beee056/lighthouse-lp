@@ -344,7 +344,7 @@
               <input type="text" id="userName" class="name-input" placeholder="例：田中 / Yuto" maxlength="20">
             </div>
             <button class="btn btn-primary btn-full btn-lg" onclick="startQuiz()">診断スタート →</button>
-            <p class="hint" style="text-align:center;margin-top:12px;">回答は外部に送信されません。登録なしでも結果を確認できます。</p>
+            <p class="hint" style="text-align:center;margin-top:12px;">登録なしで結果を確認できます。回答は、結果画面で送信ボタンを押したときだけ送られます。</p>
           </div>
         </div>
 
@@ -368,59 +368,8 @@
           </div>
         </div>
 
-        <!-- ════════ GATE ════════ -->
-        <div id="screen-gate">
-          <div class="gate-hero">
-            <div class="gate-badge">✦ 診断完了</div>
-            <h2>あなたの学習スタイルが<br>明らかになりました。</h2>
-            <p>メールアドレスを登録して結果を確認するか、<br>登録なしでそのまま見ることもできます。</p>
-          </div>
-
-          <div class="gate-teaser">
-            <div class="gate-teaser-inner">
-              <div class="teaser-bars">
-                <div class="teaser-bar-row"><span class="teaser-bar-lbl">学習効率</span><div class="teaser-bar-bg"><div class="teaser-bar-fill" style="width:70%;background:#EE6223;"></div></div></div>
-                <div class="teaser-bar-row"><span class="teaser-bar-lbl">コミュニケーション</span><div class="teaser-bar-bg"><div class="teaser-bar-fill" style="width:45%;background:#4D227F;"></div></div></div>
-                <div class="teaser-bar-row"><span class="teaser-bar-lbl">問題解決</span><div class="teaser-bar-bg"><div class="teaser-bar-fill" style="width:80%;background:#7c3aed;"></div></div></div>
-              </div>
-            </div>
-            <div class="gate-teaser-label">🔒 下記から結果を受け取る</div>
-          </div>
-
-          <div class="card">
-            <div class="gate-option highlighted">
-              <h3>📩 メールアドレスを登録して結果を見る</h3>
-              <p>登録いただいたメールアドレスは、田邊からのLighthouse情報のお届けに使用します（配信停止はいつでも可能）。</p>
-              <div class="email-row">
-                <input type="email" id="gateEmail" class="email-input" placeholder="メールアドレスを入力" autocomplete="email">
-                <button class="btn btn-primary" id="submitBtn" onclick="proceedWithEmail()" style="min-width:80px;min-height:48px;font-size:14px;">確認する</button>
-              </div>
-              <p class="hint" style="margin-top:8px;">個人情報は適切に管理します。第三者への提供は行いません。</p>
-            </div>
-            <div class="gate-skip">
-              <button class="btn btn-ghost" onclick="proceedWithoutEmail()">登録せずに結果を見る</button>
-            </div>
-          </div>
-        </div>
-
         <!-- ════════ RESULT ════════ -->
         <div id="screen-result">
-
-          <!-- Thank you banner (shown when email submitted) -->
-          <div id="thank-banner" class="thank-banner" style="display:none;">
-            <div class="tb-icon">✅</div>
-            <div class="tb-body">
-              <p class="tb-title">ご確認ありがとうございます</p>
-              <p class="tb-sub">そのまま結果をご確認ください。診断を踏まえた具体的な次のステップは、無料相談でお伝えします。</p>
-              <div class="tb-cta-row">
-                <a href="https://lin.ee/brTdUGs" target="_blank" rel="noopener noreferrer" class="btn btn-line" style="font-size:13px;min-height:42px;padding:0 16px;">
-                  <svg style="width:15px;height:15px;margin-right:6px;" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.02 2 11c0 2.88 1.39 5.44 3.56 7.12L4.5 22l3.94-1.97C9.55 20.65 10.76 21 12 21c5.52 0 10-4.02 10-9S17.52 2 12 2z"/></svg>
-                  LINEで相談する
-                </a>
-                <a href="https://calendar.app.google/4nqSFe7uQXyPCTrd6" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="font-size:13px;min-height:42px;padding:0 16px;">無料面談を予約</a>
-              </div>
-            </div>
-          </div>
 
           <div class="result-header">
             <div class="result-name" id="rName"></div>
@@ -450,7 +399,7 @@
               <span class="axis-bar-val" id="valC"></span>
               <span class="axis-level" id="levelC"></span>
             </div>
-            <p style="font-size:11px;color:var(--muted);margin-top:12px;">各軸 4〜16点　高 ≥ 10 / 低 ＜ 10</p>
+            <p style="font-size:11px;color:var(--muted);margin-top:12px;">各軸16点満点　高 ≥ 11 / 低 ＜ 11</p>
           </div>
 
           <div class="type-desc-card" id="typeDescCard"></div>
@@ -458,11 +407,14 @@
           <div class="ao-advice-card" id="aoAdviceCard"></div>
           <div class="study-tips" id="studyTips"></div>
 
+          <div class="dg-actions"><button type="button" class="btn btn-outline" onclick="saveResultImage()">結果を画像で保存</button></div>
+          <div id="sendCard"></div>
+
           <div class="result-cta">
             <h3>「自分の学び方」がわかったら、<br>次は「自分の必然性」を見つけよう。</h3>
             <p>学習スタイルを知るだけでは、総合型選抜は通過しません。<br>田邊との30分の無料相談で、あなたの「なぜ」を言葉にしましょう。</p>
             <div class="cta-buttons">
-              <a class="btn btn-line" href="https://lin.ee/brTdUGs" target="_blank" rel="noopener noreferrer">
+              <a class="btn btn-line" href="https://lin.ee/brTdUGs" data-line-consult target="_blank" rel="noopener noreferrer">
                 <svg style="width:20px;height:20px;margin-right:8px;" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.02 2 11c0 2.88 1.39 5.44 3.56 7.12L4.5 22l3.94-1.97C9.55 20.65 10.76 21 12 21c5.52 0 10-4.02 10-9S17.52 2 12 2z"/></svg>
                 LINEで無料相談を予約する
               </a>
@@ -508,6 +460,7 @@
       <p class="copyright">総合型選抜専門オンライン塾<br>© PIVOT&amp;QUEST</p>
     </footer>
 
+<script src="diag-common.js"></script>
 <script>
 // ─────────────────────────────────────
 // GOOGLE APPS SCRIPT 通知設定 (スプレッドシート連携)
@@ -540,18 +493,18 @@ const QUESTIONS = [
   { axis: "A", label: "学習効率",
     text: "最も集中して学習できるのはいつですか？",
     opts: [
-      { t: "朝〜午前中（6〜12時）。早いうちに取り組むのが一番はかどる", s: 4 },
+      { t: "朝〜午前中（6〜12時）。早いうちに取り組むのが一番はかどる", s: 3 },
       { t: "午後（12〜17時）。昼食後に落ち着いて取り組める", s: 3 },
       { t: "夕方〜夜（17〜22時）。一日の後半に調子が上がる", s: 3 },
-      { t: "深夜（22時以降）か、時間帯によって大きく変わる", s: 2 },
+      { t: "深夜（22時以降）か、時間帯によって大きく変わる", s: 3 },
     ]
   },
   { axis: "A", label: "学習効率",
     text: "新しいことを学ぶとき、どの方法が最も頭に入りやすいですか？",
     opts: [
-      { t: "図・表・マインドマップなど視覚的な資料を使って整理する", s: 4 },
+      { t: "図・表・マインドマップなど視覚的な資料を使って整理する", s: 3 },
       { t: "音声・授業・誰かの説明を聞いて学ぶ", s: 3 },
-      { t: "実際に手を動かして体験・実践しながら学ぶ", s: 4 },
+      { t: "実際に手を動かして体験・実践しながら学ぶ", s: 3 },
       { t: "文章を読んだり、ノートに書いて整理する", s: 3 },
     ]
   },
@@ -595,9 +548,9 @@ const QUESTIONS = [
   { axis: "B", label: "コミュニケーション",
     text: "勉強でわからないことが出たとき、どう対処することが多いですか？",
     opts: [
-      { t: "まずしっかり自分で考え、整理してから人に聞く", s: 4 },
-      { t: "すぐに先生や友人に質問する", s: 3 },
-      { t: "ネットや参考書で自分で調べて解決する", s: 3 },
+      { t: "まずしっかり自分で考え、整理してから人に聞く", s: 3 },
+      { t: "すぐに先生や友人に質問する", s: 4 },
+      { t: "ネットや参考書で自分で調べて解決する", s: 2 },
       { t: "そのまま放置してしまうことが多い", s: 1 },
     ]
   },
@@ -666,7 +619,7 @@ const VAK_TYPES = [
 // ─────────────────────────────────────
 // LEARNING TYPES
 // key = "HHH" / "HHL" / etc.  (A,B,C それぞれ High/Low)
-// High = スコア ≥ 10 (最大16)
+// High = スコア ≥ HIGH_LINE (最大16)。高低がほぼ半々に分かれる点に設定
 // ─────────────────────────────────────
 const TYPES = {
   "HHH": {
@@ -808,8 +761,9 @@ function calcScores() {
   });
 }
 
+const HIGH_LINE = 11;
 function getTypeKey() {
-  return (scoreA >= 10 ? "H" : "L") + (scoreB >= 10 ? "H" : "L") + (scoreC >= 10 ? "H" : "L");
+  return (scoreA >= HIGH_LINE ? "H" : "L") + (scoreB >= HIGH_LINE ? "H" : "L") + (scoreC >= HIGH_LINE ? "H" : "L");
 }
 
 // ─────────────────────────────────────
@@ -818,41 +772,8 @@ function getTypeKey() {
 function showGate() {
   calcScores();
   document.getElementById("screen-quiz").style.display = "none";
-  document.getElementById("screen-gate").style.display = "block";
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function proceedWithEmail() {
-  const emailInput = document.getElementById("gateEmail");
-  const email = emailInput.value.trim();
-  if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
-    emailInput.focus();
-    emailInput.style.borderColor = "var(--accent)";
-    emailInput.placeholder = "正しいメールアドレスを入力してください";
-    return;
-  }
-  const submitBtn = document.getElementById("submitBtn");
-  submitBtn.textContent = "登録中…"; submitBtn.disabled = true;
-
-  const typeKey = getTypeKey();
-  const type = TYPES[typeKey];
-  const scoreDetail = `A:${scoreA} B:${scoreB} C:${scoreC} (${typeKey})`;
-  notifyAdmin(userName, email, type.badge, scoreDetail);
-
-  document.getElementById("screen-gate").style.display = "none";
   document.getElementById("screen-result").style.display = "block";
-  document.getElementById("thank-banner").style.display = "flex";
-  renderResult(type);
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function proceedWithoutEmail() {
-  const typeKey = getTypeKey();
-  const type = TYPES[typeKey];
-  notifyAdmin(userName, "", type.badge, `A:${scoreA} B:${scoreB} C:${scoreC} (${typeKey})`);
-  document.getElementById("screen-gate").style.display = "none";
-  document.getElementById("screen-result").style.display = "block";
-  renderResult(type);
+  renderResult(TYPES[getTypeKey()]);
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -876,7 +797,7 @@ function renderResult(type) {
   document.getElementById("valC").textContent = scoreC + " / 16";
   function levelEl(id, score) {
     const el = document.getElementById(id);
-    if (score >= 10) { el.textContent = "高"; el.className = "axis-level hi"; }
+    if (score >= HIGH_LINE) { el.textContent = "高"; el.className = "axis-level hi"; }
     else { el.textContent = "低"; el.className = "axis-level lo"; }
   }
   levelEl("levelA", scoreA); levelEl("levelB", scoreB); levelEl("levelC", scoreC);
@@ -911,8 +832,8 @@ function renderResult(type) {
     </div>
   `).join("");
 
-  const noteTitle = "「合格者が実践する、自分の強みを活かした『自律学習スタイル』の作り方」";
-  const noteUrl = "https://note.com/veintiuno";
+  const noteTitle = "総合型選抜を、学力から逃げるために使わない。";
+  const noteUrl = "https://note.com/veintiuno/n/na2d283a5c70f";
 
   document.getElementById("studyTips").innerHTML = `
     <div class="study-tips-lbl">今日からできる3つのアクション</div>
@@ -926,6 +847,36 @@ function renderResult(type) {
       <div class="note-banner-arrow">→</div>
     </a>
   `;
+
+  // 送信カード（押したときだけ送る）
+  const typeKey = getTypeKey();
+  const scoreDetail = `A:${scoreA} B:${scoreB} C:${scoreC} (${typeKey})`;
+  Diag.renderSendCard(document.getElementById("sendCard"), {
+    name: userName === "あなた" ? "" : userName,
+    items: [["タイプ", type.badge], ["3軸スコア", `学習効率 ${scoreA}、コミュニケーション ${scoreB}、問題解決 ${scoreC}（各16点満点）`], ["インプットタイプ", vakType.name]],
+    onSend: email => notifyAdmin(userName, email, type.badge, scoreDetail)
+  });
+
+  // LINE相談：結果入りの下書き
+  Diag.setLineLinks("[data-line-consult]",
+    `【学習スタイル診断の結果】\nタイプ：${type.badge}\n学習効率：${scoreA}/16\nコミュニケーション：${scoreB}/16\n問題解決：${scoreC}/16\nインプットタイプ：${vakType.name}\n\nこの結果について相談したいです。`);
+}
+
+function saveResultImage() {
+  const type = TYPES[getTypeKey()];
+  const vakType = VAK_TYPES[answers[1]] ?? VAK_TYPES[0];
+  Diag.saveImage({
+    kicker: "学習スタイル診断",
+    name: userName === "あなた" ? "" : userName,
+    title: type.badge,
+    sub: `インプットタイプ：${vakType.name}`,
+    bars: [
+      { label: "学習効率", value: scoreA, max: 16, text: `${scoreA}/16`, color: "#EE6223" },
+      { label: "コミュニケーション", value: scoreB, max: 16, text: `${scoreB}/16`, color: "#4D227F" },
+      { label: "問題解決", value: scoreC, max: 16, text: `${scoreC}/16`, color: "#7c3aed" }
+    ],
+    file: "lighthouse-learning-style"
+  });
 }
 
 // ─────────────────────────────────────
@@ -934,9 +885,7 @@ function renderResult(type) {
 function resetQuiz() {
   currentQ = 0; answers = new Array(12).fill(null); scoreA = scoreB = scoreC = 0;
   document.getElementById("screen-result").style.display = "none";
-  document.getElementById("screen-gate").style.display = "none";
   document.getElementById("screen-intro").style.display = "block";
-  document.getElementById("thank-banner").style.display = "none";
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 </script>

@@ -337,7 +337,7 @@
               <input type="text" id="userName" class="name-input" placeholder="例：田中 / Yuto" maxlength="20">
             </div>
             <button class="btn btn-primary btn-full btn-lg" onclick="startQuiz()">診断スタート →</button>
-            <p class="hint" style="text-align:center; margin-top:12px;">回答は外部に送信されません。登録なしでも結果を確認できます。</p>
+            <p class="hint" style="text-align:center; margin-top:12px;">登録なしで結果を確認できます。回答は、結果画面で送信ボタンを押したときだけ送られます。</p>
           </div>
         </div>
 
@@ -361,78 +361,8 @@
           </div>
         </div>
 
-        <!-- ════════ GATE ════════ -->
-        <div id="screen-gate">
-          <div class="gate-hero">
-            <div class="gate-badge">✦ 診断完了</div>
-            <h2>あなたに向いている進路が<br>見えてきました。</h2>
-            <p>結果は無料です。メールアドレスを登録するか、<br>無料面談で田邊から直接受け取ることができます。</p>
-          </div>
-
-          <!-- Blurred teaser -->
-          <div class="gate-preview">
-            <div class="gate-preview-inner">
-              <div class="gate-teaser">
-                <div class="gate-teaser-pill">●●●学部</div>
-                <div class="gate-teaser-pill">●●●学部</div>
-                <div class="gate-teaser-pill">●●●系専門</div>
-                <div class="gate-teaser-pill">向いている活動タイプ</div>
-                <div class="gate-teaser-pill">おすすめコース</div>
-              </div>
-            </div>
-            <div class="gate-preview-label">🔒 受け取り方を選ぶと表示されます</div>
-          </div>
-
-          <div class="card">
-            <!-- Option A: Email -->
-            <div class="gate-option highlighted">
-              <h3>📩 メールアドレスで受け取る</h3>
-              <p>診断結果を今すぐ確認できます。Lighthouseからの情報もお届けします（配信停止はいつでも可能）。</p>
-              <div class="email-row">
-                <input type="email" id="gateEmail" class="email-input" placeholder="メールアドレスを入力" autocomplete="email">
-                <button class="btn btn-primary" onclick="proceedWithEmail()" id="submitBtn" style="min-width:80px;min-height:48px;font-size:14px;">確認する</button>
-              </div>
-              <p class="hint" style="margin-top:8px;">個人情報は適切に管理します。第三者への提供は行いません。</p>
-            </div>
-
-            <div class="gate-divider"><span>または</span></div>
-
-            <!-- Option B: LINE -->
-            <div class="gate-option">
-              <h3>📅 無料面談で田邊から受け取る</h3>
-              <p>30分の無料面談で、診断結果を見ながら田邊が直接解説します。「この結果、自分に当てはまるのか」を一緒に確認できます。</p>
-              <a class="btn btn-line btn-full" href="https://lin.ee/brTdUGs" target="_blank" rel="noopener noreferrer" style="justify-content:center;gap:8px;">
-                <svg style="width:18px;height:18px;" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.02 2 11c0 2.88 1.39 5.44 3.56 7.12L4.5 22l3.94-1.97C9.55 20.65 10.76 21 12 21c5.52 0 10-4.02 10-9S17.52 2 12 2z"/></svg>
-                LINEで無料面談を予約する
-              </a>
-              <p class="hint" style="margin-top:8px;">無理な勧誘は一切ありません。合格実績 97/117件・合格率82.9%。</p>
-            </div>
-
-            <div class="gate-divider"><span>または</span></div>
-            <div style="text-align:center;padding:4px 0 8px;">
-              <span onclick="proceedWithoutEmail()" style="font-size:13px;color:var(--muted);cursor:pointer;text-decoration:underline;">登録せずに結果だけ見る</span>
-            </div>
-          </div>
-        </div>
-
         <!-- ════════ RESULT ════════ -->
         <div id="screen-result">
-
-          <!-- Email sent banner -->
-          <div id="email-sent-banner" class="email-sent-banner" style="display:none;">
-            <div class="esb-icon">✉️</div>
-            <div class="esb-body">
-              <p class="esb-title">ご確認ありがとうございます</p>
-              <p class="esb-sub">メールアドレス（<span id="email-sent-addr"></span>）を受け取りました。そのまま結果をご確認ください。田邊への相談もお気軽にどうぞ。</p>
-              <div class="esb-cta-row">
-                <a href="https://lin.ee/brTdUGs" target="_blank" rel="noopener noreferrer" class="btn btn-line" style="font-size:13px;min-height:42px;padding:0 16px;">
-                  <svg style="width:15px;height:15px;margin-right:6px;" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.02 2 11c0 2.88 1.39 5.44 3.56 7.12L4.5 22l3.94-1.97C9.55 20.65 10.76 21 12 21c5.52 0 10-4.02 10-9S17.52 2 12 2z"/></svg>
-                  LINEで相談する
-                </a>
-                <a href="https://calendar.app.google/4nqSFe7uQXyPCTrd6" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="font-size:13px;min-height:42px;padding:0 16px;">無料面談を予約</a>
-              </div>
-            </div>
-          </div>
 
           <div class="result-header">
             <div class="result-name" id="rName"></div>
@@ -453,12 +383,15 @@
           <!-- Actions -->
           <div class="actions-card" id="rActions"></div>
 
+          <div class="dg-actions"><button type="button" class="btn btn-outline" onclick="saveResultImage()">結果を画像で保存</button></div>
+          <div id="sendCard"></div>
+
           <!-- CTA -->
           <div class="result-cta">
             <h3>診断の先に、本当の自分軸がある。</h3>
             <p>「これかも」という感覚を見つけたら、次は一緒に深掘りしましょう。<br>30分の無料相談で、あなたの「なぜ」を言葉にします。</p>
             <div class="cta-buttons">
-              <a class="btn btn-line" href="https://lin.ee/brTdUGs" target="_blank" rel="noopener noreferrer">
+              <a class="btn btn-line" href="https://lin.ee/brTdUGs" data-line-consult target="_blank" rel="noopener noreferrer">
                 <svg style="width:20px;height:20px;margin-right:8px;" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.02 2 11c0 2.88 1.39 5.44 3.56 7.12L4.5 22l3.94-1.97C9.55 20.65 10.76 21 12 21c5.52 0 10-4.02 10-9S17.52 2 12 2z"/></svg>
                 LINEで無料相談を予約する
               </a>
@@ -516,6 +449,7 @@
       <p class="copyright">総合型選抜専門オンライン塾<br>© PIVOT&amp;QUEST</p>
     </footer>
 
+<script src="diag-common.js"></script>
 <script>
 // ─────────────────────────────────────
 // GOOGLE APPS SCRIPT 通知設定 (スプレッドシート連携)
@@ -847,50 +781,26 @@ function calcTagCounts() {
   });
 }
 
+// 選択肢によって出やすさが偏らないよう、各タイプの「取りうる最大点」で割って比べる
+function maxPossible(p) {
+  return QUESTIONS.reduce((sum, q) => sum + Math.max(...q.opts.map(o =>
+    o.tags.reduce((s, tag, pos) => s + (p.keys.includes(tag) ? Math.max(4 - pos, 1) : 0), 0))), 0);
+}
+
 function findProfiles() {
   calcTagCounts();
-  const scored = PROFILES.map(p => ({
+  const scored = PROFILES.map((p, idx) => ({
     profile: p,
-    score: p.keys.reduce((s, k) => s + (tagCounts[k] || 0), 0)
-  })).sort((a, b) => b.score - a.score);
+    score: p.keys.reduce((s, k) => s + (tagCounts[k] || 0), 0) / maxPossible(p),
+    primary: tagCounts[p.keys[0]] || 0,
+    idx
+  })).sort((a, b) => b.score - a.score || b.primary - a.primary || a.idx - b.idx);
   return { top: scored[0].profile, runner: scored[1]?.profile || null, scores: scored };
 }
 
 function showGate() {
+  const { top, runner } = findProfiles();
   document.getElementById("screen-quiz").style.display = "none";
-  document.getElementById("screen-gate").style.display = "block";
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function proceedWithEmail() {
-  const emailInput = document.getElementById("gateEmail");
-  const email = emailInput.value.trim();
-  if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
-    emailInput.focus();
-    emailInput.style.borderColor = "var(--accent)";
-    emailInput.placeholder = "正しいメールアドレスを入力してください";
-    return;
-  }
-
-  const submitBtn = document.getElementById("submitBtn");
-  submitBtn.textContent = "送信中…"; submitBtn.disabled = true;
-
-  const { top, runner } = findProfiles();
-  notifyAdmin(userName, email, "進路発見チャート", top.badge, top.paths.map(p => p.name).join(" / "));
-
-  document.getElementById("screen-gate").style.display = "none";
-  document.getElementById("screen-result").style.display = "block";
-  const banner = document.getElementById("email-sent-banner");
-  banner.style.display = "flex";
-  document.getElementById("email-sent-addr").textContent = email;
-  renderResult(top, runner);
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function proceedWithoutEmail() {
-  const { top, runner } = findProfiles();
-  notifyAdmin(userName, "", "進路発見チャート", top.badge, top.paths.map(p => p.name).join(" / "));
-  document.getElementById("screen-gate").style.display = "none";
   document.getElementById("screen-result").style.display = "block";
   renderResult(top, runner);
   window.scrollTo({top:0,behavior:"smooth"});
@@ -960,18 +870,9 @@ function renderResult(profile, runner) {
     </div>
   `).join("");
 
-  // profile.idに応じた推奨note記事の紐付け
-  const noteMapping = {
-    human: "「『誰かを救いたい』という想いを志望理由の必然性に変える方法」",
-    science: "「理系AO・総合型選抜で『自分の研究テーマ』を武器にするアプローチ」",
-    business: "「『なんとなく起業したい』から『このビジネスで変える』への解像度の上げ方」",
-    creative: "「芸術・デザイン系推薦で差がつく『作品制作の動機』言語化ステップ」",
-    social: "「社会課題への『違和感』を法律・政策の論理的解決策へつなげる方法」",
-    environment: "「『環境を守りたい』を単なる理想論で終わらせない出願書類の書き方」",
-    literature: "「文学・メディア系で評価される『自分にしか書けない独自の物語』の紡ぎ方」"
-  };
-  const noteTitle = noteMapping[profile.id] || "「推薦入試・総合型選抜で合格するための自己探究メソッド」";
-  const noteUrl = "https://note.com/veintiuno";
+  // 推奨note記事
+  const noteTitle = "【総合型選抜】「何から始めればいいか分からない」を確信に変える、初回面談の裏側";
+  const noteUrl = "https://note.com/veintiuno/n/n4ca48b14bcdc";
 
   document.getElementById("rActions").innerHTML = `
     <div class="actions-lbl">今日からできる3つのアクション</div>
@@ -985,6 +886,32 @@ function renderResult(profile, runner) {
       <div class="note-banner-arrow">→</div>
     </a>
   `;
+
+  // 送信カード（押したときだけ送る）
+  const pathNames = profile.paths.map(p => p.name).join(" / ");
+  Diag.renderSendCard(document.getElementById("sendCard"), {
+    name: userName === "あなた" ? "" : userName,
+    items: [["タイプ", profile.badge + (runner && runner.id !== profile.id ? `（次点：${runner.badge}）` : "")], ["おすすめの進路", pathNames]],
+    onSend: email => notifyAdmin(userName, email, "進路発見チャート", profile.badge, pathNames)
+  });
+
+  // LINE相談：結果入りの下書き
+  Diag.setLineLinks("[data-line-consult]",
+    `【進路発見チャートの結果】\nタイプ：${profile.badge}\n` +
+    (runner && runner.id !== profile.id ? `次点：${runner.badge}\n` : "") +
+    `おすすめの進路：${profile.paths.map(p => p.name).join("、")}\n\nこの結果について相談したいです。`);
+}
+
+function saveResultImage() {
+  const { top, runner } = findProfiles();
+  Diag.saveImage({
+    kicker: "進路発見チャート",
+    name: userName === "あなた" ? "" : userName,
+    title: top.badge,
+    sub: "おすすめ：" + top.paths.map(p => p.name).join("、") + (runner && runner.id !== top.id ? `\n次点：${runner.badge}` : ""),
+    bars: [],
+    file: "lighthouse-shinro"
+  });
 }
 
 // ─────────────────────────────────────
@@ -993,9 +920,7 @@ function renderResult(profile, runner) {
 function resetQuiz() {
   currentQ = 0; answers = new Array(8).fill(null); tagCounts = {};
   document.getElementById("screen-result").style.display = "none";
-  document.getElementById("screen-gate").style.display = "none";
   document.getElementById("screen-intro").style.display = "block";
-  document.getElementById("email-sent-banner").style.display = "none";
   window.scrollTo({top:0,behavior:"smooth"});
 }
 </script>
