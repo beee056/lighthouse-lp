@@ -15,7 +15,7 @@ const copy=()=>[...picks].map(([id,days])=>({id,days:[...days]}));
 function stash(){
   try{localStorage.setItem('admissions-calendar-draft',JSON.stringify({picks:copy(),school:select.value}))}catch{}
 }
-function download(name,text,type){
+function download(name,text,type){try{if(typeof window.gtag==='function')window.gtag('event',name.endsWith('.ics')?'export_ics':'export_csv',{page_path:location.pathname})}catch{}
   const bom=type==='text/csv'?'\ufeff':'';
   const url=URL.createObjectURL(new Blob([bom+text],{type:type+';charset=utf-8'}));
   const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();

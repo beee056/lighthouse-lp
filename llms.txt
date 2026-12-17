@@ -1,0 +1,31 @@
+# LIGHTHOUSE
+
+> 総合型選抜（旧AO入試）専門の個別コーチング塾。合格率82.9%・97/117件の実績。経験や関心を学問・研究・社会との接点へ接続し、志望理由書・面接まで伴走します。
+
+運営：株式会社PIVOT&QUEST（https://p-quest.com/）
+
+## ページ
+- [LIGHTHOUSE | 問いを学問・社会につなぐ総合型選抜コーチング](https://lp.p-quest.com/): 総合型選抜（旧AO入試）専門の個別コーチング塾。合格率82.9%・97/117件の実績。経験や関心を学問・研究・社会との接点へ接続し、志望理由書・面接まで伴走します。
+- [サービス・料金 | LIGHTHOUSE](https://lp.p-quest.com/shop): 総合型選抜を通じて、自分の想いを言葉にし、納得して進路を選び取る。月額制の個別コーチング。合格実績97/117件。
+- [迷走の先に、問いがあった | LIGHTHOUSE](https://lp.p-quest.com/story): 偏差値や常識に苦しむあなたが、少人数の教室で「自分」を取り戻すまで。LIGHTHOUSEを創った田邊勇人の原体験と、3名の合格者の物語。
+- [総合型選抜の準備、保護者はいつから何をすれば良いのか | LIGHTHOUSE](https://lp.p-quest.com/for-parents): 高3の5月から始めて11月に合格した事例が複数あります。ただし、何をいつやるかの設計が必要です。保護者向けに総合型選抜の準備タイムラインと、LIGHTHOUSEの初回面談で起きる変化をご説明します。
+- [【解決】AO入試の志望理由書が書けない！3つの原因と合格テンプレート｜LIGHTHOUSE](https://lp.p-quest.com/shibou-riyusho): 総合型選抜（旧AO入試）の志望理由書が書けなくて悩んでいる受験生向けの完全ガイド。書けない3つの根本原因と解決策、合格率82.9%の塾LIGHTHOUSEが実践する問いの設計ステップ、そのまま使える構成テンプレートを解説します。
+- [総合型選抜対策塾のおすすめ徹底比較｜料金・口コミ・落ちる確率も解説](https://lp.p-quest.com/ao-sogo-taisaku): 総合型選抜（旧AO入試）対策におすすめの塾を徹底比較。一括・月額の料金体系の違いやリアルな口コミ、不登校や実績なしからの合格の可能性について解説します。
+
+## 診断
+- [合格可能性診断 — 総合型選抜 準備度チャート | LIGHTHOUSE](https://lp.p-quest.com/tools/shindan): 10の質問に答えるだけ。志望校レベルごとの目安との比較レーダーチャートで現状を可視化。PDF保存対応。LIGHTHOUSE（ライトハウス）
+- [進路発見チャート — あなたに向いている学部・進路を探す | LIGHTHOUSE](https://lp.p-quest.com/tools/shinro): 8つの質問に答えるだけ。興味・強み・価値観から、あなたに向いている大学学部・進路タイプを診断します。LIGHTHOUSE（ライトハウス）
+- [学習スタイル診断 — 自分の「学び方」を知る | LIGHTHOUSE](https://lp.p-quest.com/tools/learning-style): 12問に答えるだけ。学習効率・コミュニケーション・問題解決の3軸で、あなたの学習スタイルタイプを診断。総合型選抜の自己分析にも直結します。LIGHTHOUSE
+
+## 受験情報ポータル
+- [大学を探す｜入試方式・公式要項・キャンパス地図｜LIGHTHOUSE](https://lp.p-quest.com/universities): 条件や地域から大学を絞り、入試方式・学び・進路を比べられます。
+- [地図で大学を探す｜最寄り駅から通える大学｜LIGHTHOUSE](https://lp.p-quest.com/universities/map): 大学や駅、線路を地図で確認し、選んだキャンパスから近い順に比べられます。
+- [受験カレンダー｜出願から入学手続までの日程｜LIGHTHOUSE](https://lp.p-quest.com/universities/calendar): 受ける方式を選ぶと、出願から入学手続までの日程がひとつにまとまります。
+- [入試と学びの相性を調べる｜LIGHTHOUSE](https://lp.p-quest.com/universities/match): 公式募集要項と学部の方針を照らし合わせ、候補を探せます。
+- [学びの図から大学を探す｜LIGHTHOUSE](https://lp.p-quest.com/universities/learning): 大学の入試情報とキャンパスの所在地を確認できます。
+- [全大学の一覧｜LIGHTHOUSE](https://lp.p-quest.com/universities/all): 大学の入試情報とキャンパスの所在地を確認できます。
+- 大学ごとのページ: https://lp.p-quest.com/universities/{学校コード}（例: https://lp.p-quest.com/universities/F113310102984）
+- 学校名の出典は文部科学省の学校コード。入試方式は大学の公式募集要項で確認できたものだけを載せ、各ページから公式要項へリンクしています。
+
+## サイトマップ
+- https://lp.p-quest.com/sitemap.xml
