@@ -46,7 +46,7 @@
     var id = "dgEmail" + Math.random().toString(36).slice(2, 7);
     el.innerHTML =
       '<div class="dg-send">' +
-      '<h3>この結果を田邊に送る（任意）</h3>' +
+      '<h3>この結果をもとに相談を開始する</h3>' +
       '<p class="dg-lead">送るのは、下のボタンを押したときだけです。送る内容は次のとおりです。</p>' +
       "<dl>" +
       rows.map(function (r) { return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("") +
