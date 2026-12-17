@@ -19,7 +19,7 @@
     },
     {
       "source": "/university-portal",
-      "destination": "/tools/university-portal",
+      "destination": "/universities",
       "permanent": true
     },
     {
@@ -39,20 +39,21 @@
     },
     {
       "source": "/university-portal.html",
-      "destination": "/tools/university-portal",
+      "destination": "/universities",
+      "permanent": true
+    },
+    {
+      "source": "/tools/university-portal",
+      "destination": "/universities",
+      "permanent": true
+    },
+    {
+      "source": "/tools/university-portal.html",
+      "destination": "/universities",
       "permanent": true
     }
   ],
   "headers": [
-    {
-      "source": "/universities/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
-    },
     {
       "source": "/(university-master|university-index|admissions-reviewed).json",
       "headers": [
