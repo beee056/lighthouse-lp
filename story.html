@@ -46,12 +46,12 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       /* PIVOT&QUEST ブランドカラー(名刺基準) */
-      --paper: #F7F3E5;
+      --paper: #f6f2e5;
       --white: #FFFFFF;
       --ink: #2B2723;
-      --purple: #4D227F;
+      --purple: #471494;
       --purple-soft: #F0EAF6;
-      --orange: #EE6223;
+      --orange: #f35814;
       --orange-soft: #FDEDE4;
       --gray: #7C786F;
       --line: rgba(43, 39, 35, 0.12);
@@ -59,8 +59,8 @@
       --line-green: #06C755;
       --radius-xl: 22px;
       --radius-lg: 18px;
-      --shadow-card: 0 6px 24px rgba(77, 34, 127, 0.07);
-      --shadow-sm: 0 3px 12px rgba(77, 34, 127, 0.06);
+      --shadow-card: 0 6px 24px rgba(71,20,148, 0.07);
+      --shadow-sm: 0 3px 12px rgba(71,20,148, 0.06);
       /* story.html 内部エイリアス(旧変数名を新トークンにマップ) */
       --bg: var(--paper);
       --muted: var(--gray);
@@ -95,7 +95,7 @@
     .top-nav-links a { font-size: 13px; font-weight: 500; color: var(--ink); transition: color 0.18s; }
     .top-nav-links a:hover { color: var(--purple); }
     .top-nav-links a.nav-cta {
-      background: var(--orange); color: #fff; border-radius: 999px;
+      background: var(--orange); color: #fff; border-radius: 2px;
       padding: 9px 20px; font-weight: 700; font-size: 13px;
       transition: background 0.18s, transform 0.18s;
     }
@@ -192,7 +192,7 @@
     /* ── Dark quote ── */
     .dark-quote {
       background: var(--purple);
-      border-radius: 18px;
+      border-radius: 4px;
       padding: 28px 32px;
       margin: 32px 0;
     }
@@ -239,8 +239,8 @@
     .value-num {
       font-family: 'Jost', sans-serif;
       font-size: 12px; font-weight: 700; color: #fff;
-      background: rgba(238,98,35,0.28); border: 1px solid rgba(238,98,35,0.5);
-      border-radius: 6px; padding: 4px 8px; flex-shrink: 0;
+      background: rgba(243,88,20,0.28); border: 1px solid rgba(243,88,20,0.5);
+      border-radius: 4px; padding: 4px 8px; flex-shrink: 0;
       letter-spacing: 0.05em;
     }
     .value-text h5 { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 5px; }
@@ -268,7 +268,7 @@
     .stat-strip {
       display: flex; gap: 0; margin-bottom: 20px;
       background: var(--paper); border: 1px solid var(--line);
-      border-radius: 14px; overflow: hidden;
+      border-radius: 4px; overflow: hidden;
     }
     .stat-item { flex: 1; padding: 20px 16px; text-align: center; border-right: 1px solid var(--line); }
     .stat-item:last-child { border-right: none; }
@@ -280,7 +280,7 @@
     .method-step {
       display: flex; gap: 16px; align-items: flex-start;
       background: var(--white); border: 1px solid var(--line);
-      border-radius: 14px; padding: 18px 20px;
+      border-radius: 4px; padding: 18px 20px;
     }
     .method-num {
       font-family: 'Jost', sans-serif;
@@ -303,7 +303,7 @@
 
     /* ── FAQ ── */
     .faq-list { margin: 16px 0; display: grid; gap: 8px; }
-    .faq-item { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+    .faq-item { background: var(--white); border: 1px solid var(--line); border-radius: 4px; padding: 18px 20px; }
     .faq-q { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
     .faq-a { font-size: 14px; color: var(--gray); line-height: 1.8; }
 
@@ -317,12 +317,12 @@
     .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center;
-      min-height: 50px; padding: 0 26px; border-radius: 12px;
+      min-height: 50px; padding: 0 26px; border-radius: 4px;
       font-weight: 700; font-size: 14px; cursor: pointer;
       transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
     }
     .btn:hover { transform: translateY(-1px); }
-    .btn-primary { background: var(--orange); color: #fff; box-shadow: 0 8px 22px rgba(238,98,35,0.24); }
+    .btn-primary { background: var(--orange); color: #fff; box-shadow: 0 8px 22px rgba(243,88,20,0.24); }
     .btn-primary:hover { background: #fff; color: var(--purple); }
     .btn-ghost { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
 

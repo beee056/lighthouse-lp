@@ -90,12 +90,12 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       /* PIVOT&QUEST ブランドカラー(名刺基準) */
-      --paper: #F7F3E5;
+      --paper: #f6f2e5;
       --white: #FFFFFF;
       --ink: #2B2723;
-      --purple: #4D227F;
+      --purple: #471494;
       --purple-soft: #F0EAF6;
-      --orange: #EE6223;
+      --orange: #f35814;
       --orange-soft: #FDEDE4;
       --gray: #7C786F;
       --line: rgba(43, 39, 35, 0.12);
@@ -103,8 +103,8 @@
       --line-green: #06C755;
       --radius-xl: 22px;
       --radius-lg: 18px;
-      --shadow-card: 0 6px 24px rgba(77, 34, 127, 0.07);
-      --shadow-sm: 0 3px 12px rgba(77, 34, 127, 0.06);
+      --shadow-card: 0 6px 24px rgba(71,20,148, 0.07);
+      --shadow-sm: 0 3px 12px rgba(71,20,148, 0.06);
       /* 後方互換エイリアス(旧セレクタ用) */
       --bg: var(--paper);
       --card: var(--white);
@@ -112,7 +112,7 @@
       --soft: var(--purple-soft);
       --accent: var(--orange);
       --accent-soft: var(--orange-soft);
-      --accent-line: rgba(238,98,35,0.3);
+      --accent-line: rgba(243,88,20,0.3);
       --blue: var(--purple);
     }
     html { scroll-behavior: smooth; }
@@ -127,7 +127,7 @@
       padding-bottom: 100px;
     }
     a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; border-radius: 8px; }
+    img { max-width: 100%; display: block; border-radius: 4px; }
     ::selection { background: var(--orange); color: #fff; }
     .slab { font-family: 'Jost', sans-serif; }
 
@@ -188,7 +188,7 @@
     .top-nav-links a:hover { color: var(--purple); }
     .top-nav-links a.nav-diag { color: var(--orange); font-weight: 700; }
     .top-nav-links a.nav-cta {
-      background: var(--orange); color: #fff; border-radius: 999px;
+      background: var(--orange); color: #fff; border-radius: 2px;
       padding: 9px 20px; font-weight: 700; font-size: 13px;
       transition: background 0.18s, transform 0.18s;
     }
@@ -209,7 +209,7 @@
     .hero { padding: 40px 0; text-align: center; background: var(--white); border-bottom: 1px solid var(--line); }
     .hero-badge {
       display: inline-block; background: var(--purple); color: #fff;
-      padding: 6px 16px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      padding: 6px 16px; border-radius: 2px; font-size: 12px; font-weight: 700;
       margin-bottom: 16px;
     }
 
@@ -229,7 +229,7 @@
     .table-wrapper {
       overflow-x: auto;
       margin: 32px 0;
-      border-radius: 12px;
+      border-radius: 4px;
       box-shadow: var(--shadow-sm);
       border: 1px solid var(--line);
       background: var(--white);
@@ -259,19 +259,19 @@
     .compare-badge {
       position: absolute; top: -14px; left: 24px;
       background: var(--purple); color: #fff;
-      padding: 6px 16px; border-radius: 8px; font-size: 13px; font-weight: 700;
+      padding: 6px 16px; border-radius: 4px; font-size: 13px; font-weight: 700;
     }
     .compare-box.recommend .compare-badge { background: var(--orange); }
     .compare-title { font-size: 22px; font-weight: 900; margin-bottom: 16px; margin-top: 4px; color: var(--ink);}
     .ad-banner { display: flex; flex-direction: column; align-items: center; margin-bottom: 24px; }
     .ad-banner::before { content: "広告・PR"; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #7C786F; background: rgba(43,39,35,0.08); border-radius: 4px; padding: 2px 8px; margin-bottom: 8px; }
 
-    .data-grid { display: grid; grid-template-columns: 120px 1fr; gap: 8px 16px; margin-bottom: 16px; font-size: 14px; background: var(--purple-soft); padding: 16px; border-radius: 8px;}
+    .data-grid { display: grid; grid-template-columns: 120px 1fr; gap: 8px 16px; margin-bottom: 16px; font-size: 14px; background: var(--purple-soft); padding: 16px; border-radius: 4px;}
     .data-grid dt { font-weight: 700; color: var(--gray); }
     .data-grid dd { font-weight: 700; color: var(--ink); }
 
     .review-box {
-      background: var(--white); border: 1px solid var(--line); border-radius: 8px;
+      background: var(--white); border: 1px solid var(--line); border-radius: 4px;
       padding: 16px; margin-top: 16px; font-size: 14px;
     }
     .review-box p { margin-bottom: 8px; font-size: 14px; }
@@ -282,18 +282,18 @@
     /* ── Buttons ── */
     .btn {
       display: inline-flex; align-items: center; justify-content: center;
-      min-height: 52px; padding: 0 24px; border-radius: 999px;
+      min-height: 52px; padding: 0 24px; border-radius: 2px;
       font-weight: 700; font-size: 15px; transition: transform 0.18s, box-shadow 0.18s, background 0.18s, color 0.18s;
       cursor: pointer; white-space: normal; text-align: center; line-height: 1.4;
     }
     .btn:hover { transform: translateY(-1px); }
-    .btn-primary { background: var(--orange); color: #fff; box-shadow: 0 8px 22px rgba(238, 98, 35, 0.24); }
-    .btn-primary:hover { background: var(--purple); box-shadow: 0 12px 28px rgba(77,34,127,0.24); }
+    .btn-primary { background: var(--orange); color: #fff; box-shadow: 0 8px 22px rgba(243,88,20, 0.24); }
+    .btn-primary:hover { background: var(--purple); box-shadow: 0 12px 28px rgba(71,20,148,0.24); }
     .btn-line { background: var(--line-green); color: #fff; box-shadow: 0 8px 22px rgba(6,199,85,0.22); }
     .btn-line:hover { box-shadow: 0 12px 28px rgba(6,199,85,0.3); }
 
     /* ── Lists / FAQ ── */
-    .check-list { list-style: none; margin: 20px 0; background: var(--white); padding: 24px; border: 1px solid var(--line); border-radius: 12px; }
+    .check-list { list-style: none; margin: 20px 0; background: var(--white); padding: 24px; border: 1px solid var(--line); border-radius: 4px; }
     .check-list li { padding-left: 28px; position: relative; margin-bottom: 12px; font-weight: 700; color: var(--ink); font-size: 15px;}
     .check-list li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--orange); font-weight: 900; font-size: 18px;}
 
@@ -315,12 +315,12 @@
       z-index: 100; width: 90%; max-width: 400px;
       display: flex; justify-content: center;
       background: rgba(255, 255, 255, 0.92);
-      padding: 12px; border-radius: 999px;
-      box-shadow: 0 12px 36px rgba(77,34,127,0.16);
+      padding: 12px; border-radius: 2px;
+      box-shadow: 0 12px 36px rgba(71,20,148,0.16);
       backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.5);
     }
     .floating-cta .btn {
-      width: 100%; min-height: 48px; font-size: 15px; box-shadow: none; border-radius: 999px;
+      width: 100%; min-height: 48px; font-size: 15px; box-shadow: none; border-radius: 2px;
     }
 
     /* ── Cluster Tour (回遊) ── */
@@ -479,7 +479,7 @@
       </table>
     </div>
 
-    <div style="background:var(--orange-soft); border:1px solid var(--accent-line); border-radius:12px; padding:20px 24px; margin-bottom:32px;">
+    <div style="background:var(--orange-soft); border:1px solid var(--accent-line); border-radius:4px; padding:20px 24px; margin-bottom:32px;">
       <p style="font-size:14px; color:var(--ink); margin-bottom:0;"><strong>📌 ポイント：</strong>総合型選抜は「早く始めるほど有利」な入試です。志望理由の核となる問いの設計は、1〜2年生から始めることで質が大きく変わります。「活動実績がない」「偏差値が低い」という状況でも、問いの深さと学問への接続で逆転合格した事例が多数あります。</p>
     </div>
 
@@ -602,7 +602,7 @@
     <div style="display:flex; flex-direction:column; gap:16px; margin-bottom: 32px;">
 
       <!-- スタディコーチ -->
-      <div style="background:#fff; padding:24px; border:1px solid var(--line); border-radius:12px;">
+      <div style="background:#fff; padding:24px; border:1px solid var(--line); border-radius:4px;">
         <h4 style="margin-top:0; color:var(--ink);">難関大・難関高校への個別指導：スタディコーチ</h4>
         <div class="ad-banner">
           <a href="https://px.a8.net/svt/ejp?a8mat=3T2K8U+CGWWG2+4RUO+BXYE9" rel="nofollow">
@@ -613,7 +613,7 @@
       </div>
 
       <!-- トウコベ -->
-      <div style="background:#fff; padding:24px; border:1px solid var(--line); border-radius:12px;">
+      <div style="background:#fff; padding:24px; border:1px solid var(--line); border-radius:4px;">
         <h4 style="margin-top:0; color:var(--ink);">東大生によるオンライン個別指導：トウコベ</h4>
         <div class="ad-banner">
           <a href="https://px.a8.net/svt/ejp?a8mat=3T2K8U+C212BM+4UQK+64C3L" rel="nofollow">
@@ -624,7 +624,7 @@
       </div>
 
       <!-- 名門会オンライン -->
-      <div style="background:#fff; padding:24px; border:1px solid var(--line); border-radius:12px;">
+      <div style="background:#fff; padding:24px; border:1px solid var(--line); border-radius:4px;">
         <h4 style="margin-top:0; color:var(--ink);">難関校・帰国生受験にも対応：名門会オンライン</h4>
         <div class="ad-banner">
           <a href="https://px.a8.net/svt/ejp?a8mat=3T2K8U+C2MHXE+51WC+60OXD" rel="nofollow">
@@ -635,7 +635,7 @@
       </div>
 
       <!-- スタディサプリENGLISH (TOEIC) -->
-      <div style="background:#fff; padding:24px; border:1px solid var(--line); border-radius:12px;">
+      <div style="background:#fff; padding:24px; border:1px solid var(--line); border-radius:4px;">
         <h4 style="margin-top:0; color:var(--ink);">英語力・TOEICスコアを出願要件に：スタディサプリENGLISH</h4>
         <div class="ad-banner" style="display:flex; gap:16px; flex-wrap:wrap; justify-content:center;">
           <div>
@@ -656,7 +656,7 @@
       <span class="compare-badge">保護者の負担感なし・月額制で「自分だけの必然性」を作る</span>
       <h3 class="compare-title">問いを学問と社会に接続する総合型選抜支援 LIGHTHOUSE (Pivot & Quest)</h3>
       <a href="https://lp.p-quest.com/shop" style="display:block; margin-bottom:20px;">
-        <img src="assets/lighthouse-service-banner.svg" alt="総合型選抜専門塾LIGHTHOUSE サービス概要" style="width:100%; border-radius:12px; border:none;">
+        <img src="assets/lighthouse-service-banner.svg" alt="総合型選抜専門塾LIGHTHOUSE サービス概要" style="width:100%; border-radius:4px; border:none;">
       </a>
       <div class="data-grid" style="background: #fff;">
         <dt>指導形式</dt><dd>完全オンライン・プロ講師による徹底伴走</dd>
@@ -689,7 +689,7 @@
       <h3 style="color: #fff; margin-top: 0; border: none; font-size: 24px;">いきなり塾に申し込むのが不安な方へ</h3>
       <p style="color: rgba(255,255,255,0.8);">「問いを立てろと言われても、一人では難しそう…」<br>まずは、経験から問いを考える手順を無料ガイドで確認できます。</p>
       
-      <div style="background: rgba(255,255,255,0.1); padding: 24px; border-radius: 16px; margin: 24px 0; text-align: left;">
+      <div style="background: rgba(255,255,255,0.1); padding: 24px; border-radius: 4px; margin: 24px 0; text-align: left;">
         <h4 style="color: #fff; margin-top: 0;">志望理由書ガイド</h4>
         <p style="color: rgba(255,255,255,0.9); font-size: 15px;">何から書けばいいか分からないときに。書けない原因を整理して、経験・問い・大学で学びたいことをつなぐ手順を紹介します。</p>
       </div>

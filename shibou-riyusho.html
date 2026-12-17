@@ -66,12 +66,12 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       /* PIVOT&QUEST ブランドカラー(名刺基準) */
-      --paper: #F7F3E5;
+      --paper: #f6f2e5;
       --white: #FFFFFF;
       --ink: #2B2723;
-      --purple: #4D227F;
+      --purple: #471494;
       --purple-soft: #F0EAF6;
-      --orange: #EE6223;
+      --orange: #f35814;
       --orange-soft: #FDEDE4;
       --gray: #7C786F;
       --line: rgba(43, 39, 35, 0.12);
@@ -79,8 +79,8 @@
       --line-green: #06C755;
       --radius-xl: 22px;
       --radius-lg: 18px;
-      --shadow-card: 0 6px 24px rgba(77, 34, 127, 0.07);
-      --shadow-sm: 0 3px 12px rgba(77, 34, 127, 0.06);
+      --shadow-card: 0 6px 24px rgba(71,20,148, 0.07);
+      --shadow-sm: 0 3px 12px rgba(71,20,148, 0.06);
     }
     html { scroll-behavior: smooth; }
     body {
@@ -146,7 +146,7 @@
     .hero { padding: 40px 0 8px; text-align: center; }
     .hero-badge {
       display: inline-block; background: var(--purple); color: #fff;
-      padding: 7px 18px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      padding: 7px 18px; border-radius: 2px; font-size: 12px; font-weight: 700;
       letter-spacing: 0.06em;
       margin-bottom: 18px;
     }
@@ -197,13 +197,13 @@
 
     /* ── Template Section ── */
     .template-box {
-      background: var(--orange-soft); border: 1px solid rgba(238,98,35,0.2);
+      background: var(--orange-soft); border: 1px solid rgba(243,88,20,0.2);
       border-radius: var(--radius-xl); padding: 28px; margin: 32px 0;
     }
     .template-box h3 { border: none; margin-top: 0; color: var(--orange); }
     .template-box > p { color: #4b4640; }
     .template-structure {
-      background: var(--white); border: 1px solid rgba(238,98,35,0.2);
+      background: var(--white); border: 1px solid rgba(243,88,20,0.2);
       border-radius: var(--radius-lg); padding: 20px; margin-top: 16px;
     }
     .template-structure h4 { margin-top: 0; }
@@ -211,16 +211,16 @@
     /* ── Buttons ── */
     .btn {
       display: inline-flex; align-items: center; justify-content: center;
-      min-height: 54px; padding: 0 28px; border-radius: 12px;
+      min-height: 54px; padding: 0 28px; border-radius: 4px;
       font-weight: 700; font-size: 15px; letter-spacing: 0.04em;
       transition: transform 0.18s, box-shadow 0.18s, background 0.18s, color 0.18s;
       cursor: pointer; white-space: nowrap;
     }
     .btn-primary {
       background: var(--orange); color: #fff;
-      box-shadow: 0 8px 22px rgba(238, 98, 35, 0.24);
+      box-shadow: 0 8px 22px rgba(243,88,20, 0.24);
     }
-    .btn-primary:hover { background: var(--purple); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(77,34,127,0.24); }
+    .btn-primary:hover { background: var(--purple); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(71,20,148,0.24); }
     .btn-secondary { background: #fff; color: var(--ink); border: 1.5px solid var(--line-strong); }
     .btn-secondary:hover { border-color: var(--purple); color: var(--purple); transform: translateY(-2px); }
     .btn-line {
@@ -252,7 +252,7 @@
     .top-nav-links a:hover { color: var(--purple); }
     .top-nav-links a.nav-diag { color: var(--orange); font-weight: 700; }
     .top-nav-links a.nav-cta {
-      background: var(--orange); color: #fff; border-radius: 999px;
+      background: var(--orange); color: #fff; border-radius: 2px;
       padding: 9px 20px; font-weight: 700; font-size: 13px;
       transition: background 0.18s, transform 0.18s;
     }
@@ -294,7 +294,7 @@
     /* ── PIVOT&QUEST 接続文 ── */
     .brand-link {
       margin-top: 30px; padding: 20px 24px; background: var(--purple-soft);
-      border: 1px solid rgba(77,34,127,0.14); border-radius: var(--radius-lg);
+      border: 1px solid rgba(71,20,148,0.14); border-radius: var(--radius-lg);
       font-size: 14px; color: #4b4640; line-height: 1.9;
     }
     .brand-link a { color: var(--purple); font-weight: 700; text-decoration: underline; }
@@ -303,12 +303,12 @@
     .sticky-bar {
       position: fixed; left: 12px; right: 12px; bottom: 12px;
       background: rgba(255,255,255,0.96); border: 1px solid var(--line);
-      border-radius: 18px; box-shadow: 0 12px 36px rgba(77,34,127,0.16);
+      border-radius: 4px; box-shadow: 0 12px 36px rgba(71,20,148,0.16);
       backdrop-filter: blur(12px); padding: 10px 16px;
       display: flex; align-items: center; justify-content: center; gap: 12px;
       z-index: 100;
     }
-    .sticky-bar .btn { min-height: 46px; padding: 0 20px; font-size: 13px; border-radius: 10px; }
+    .sticky-bar .btn { min-height: 46px; padding: 0 20px; font-size: 13px; border-radius: 4px; }
 
     /* ── Site footer ── */
     .site-footer { padding: 44px 0 40px; border-top: 1px solid var(--line); margin-top: 72px; }
@@ -329,7 +329,7 @@
       .hero { padding: 24px 0 4px; }
       .cta-row { flex-direction: column; }
       .cta-row .btn { width: 100%; }
-      .sticky-bar { flex-wrap: nowrap; border-radius: 16px; gap: 8px; padding: 8px 10px; }
+      .sticky-bar { flex-wrap: nowrap; border-radius: 4px; gap: 8px; padding: 8px 10px; }
       .sticky-bar .btn { flex: 1 1 0; min-width: 0; white-space: normal; line-height: 1.25; padding: 0 10px; font-size: 12px; text-align: center; }
       .site-footer .inner { flex-direction: column; }
     }
@@ -473,7 +473,7 @@
     <h2 id="counseling">4. 一人で悩まず、プロと「必然性」を形にしよう</h2>
     <p>どれだけテンプレートを眺めても、自分の「過去の棚卸し」を一人で客観的に行うのは非常に難しいものです。なぜなら、自分にとって「当たり前の日常」の中にこそ、最も価値のある原体験が眠っているからです。他者との深い対話によって初めて、その原石は光り出します。</p>
 
-    <div class="card" style="text-align: center; background: var(--orange-soft); border-color: rgba(238,98,35,0.2); padding: 32px;">
+    <div class="card" style="text-align: center; background: var(--orange-soft); border-color: rgba(243,88,20,0.2); padding: 32px;">
       <h3 style="font-size: 18px; color: var(--ink); margin-bottom: 8px;">まずはあなたの現在地を診断してみませんか？</h3>
       <p style="font-size: 14px; color: var(--gray); margin-bottom: 20px;">あなたの志望の明確さや経験の言語化など、5つの軸から志望理由書の準備度を判定します。</p>
       <a class="btn btn-primary" href="tools/shindan.html">5分でできる合格可能性診断を受ける（無料）</a>
