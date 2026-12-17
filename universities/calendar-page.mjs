@@ -1,4 +1,4 @@
-import {LIMIT,KINDS,visibleDate,makePlan,toGoogle,calendarRevision} from './calendar-core.mjs';
+import {LIMIT,KINDS,visibleDate,makePlan,toGoogle,toIcs,calendarRevision} from './calendar-core.mjs';
 const api='/api/admission-calendar', $=sel=>document.querySelector(sel);
 const params=new URL(location.href).searchParams;
 const layout=$('#cal-layout'),picker=$('#cal-picker'),select=$('#cal-school'),options=$('#cal-options'),
@@ -13,7 +13,19 @@ function button(label,fn,cls='cal-action'){const b=el('button',label,cls);b.type
 const short=(r)=>r.school+' '+r.scope+' '+r.route;
 const copy=()=>[...picks].map(([id,days])=>({id,days:[...days]}));
 function stash(){
-  try{sessionStorage.setItem('admissions-calendar-draft',JSON.stringify({picks:copy(),school:select.value}))}catch{}
+  try{localStorage.setItem('admissions-calendar-draft',JSON.stringify({picks:copy(),school:select.value}))}catch{}
+}
+function download(name,text,type){
+  const bom=type==='text/csv'?'\ufeff':'';
+  const url=URL.createObjectURL(new Blob([bom+text],{type:type+';charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function toCsv(events){
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const rows=[['日付','種類','大学','内容','学部・学科','メモ','公式資料']];
+  for(const e of events)rows.push([visibleDate(e.when),KINDS[e.kind],e.school,e.label,e.scopes.join('／'),e.note||'',e.source]);
+  return rows.map(r=>r.map(q).join(',')).join('\r\n')+'\r\n';
 }
 function setStatus(t){status.textContent=t||'';}
 function displayEvents(plan){
@@ -35,7 +47,7 @@ function displayEvents(plan){
     body.append(title,el('p',e.scopes.join('／')));
     if(e.note)body.append(el('p',e.note));
     const links=el('div','','cal-links');links.append(link('公式資料',e.source,true));
-    if(saved)links.append(link('Googleカレンダーに追加',toGoogle(e),true));
+    if(saved||!available)links.append(link('Googleカレンダーに追加',toGoogle(e),true));
     body.append(links);li.append(date,body);group.get(mon).append(li);
   }
 }
@@ -46,7 +58,7 @@ async function save(){
     const value=await res.json();
     if(value.plan&&(res.status===201||res.status===409)){
       saved=value.plan;confirming=false;setStatus(res.status===201?'カレンダーを保存しました。':'すでに保存したカレンダーを表示しています。');
-      try{sessionStorage.removeItem('admissions-calendar-draft')}catch{}
+      try{localStorage.removeItem('admissions-calendar-draft')}catch{}
     }else if(value.error==='data_changed'){confirming=false;setStatus('日程データが更新されました。ページを開き直して確認してください。');}
     else if(res.status===401){auth=false;confirming=false;stash();setStatus('ログイン後に保存できます。');}
     else{setStatus(value.message||'保存できませんでした。選んだ方式は残しています。');}
@@ -71,7 +83,14 @@ function render({pickers=true}={}){
   try{plan=makePlan(copy(),catalog);}catch{pane.append(el('p',picks.size?'候補日から受験日を選んでください。':'入試方式を選ぶと日程がここに出ます。','cal-muted'));}
   if(!plan||confirming&&!available)return;
   displayEvents(plan);
-  if(!available){return;}
+  if(!available){
+    const out={...plan,createdAt:plan.createdAt||Date.now()};
+    action.append(button('カレンダーに取り込む（.ics）',()=>download('受験カレンダー.ics',toIcs(out),'text/calendar'),'cal-action primary'),
+      button('一覧をCSVで保存',()=>download('受験カレンダー.csv',toCsv(out.events),'text/csv'),'cal-action'),
+      button('印刷・PDF保存',()=>window.print()),
+      el('p','選んだ方式はこの端末のブラウザに残ります。.ics はGoogleカレンダーやiPhoneのカレンダーに取り込めます。'));
+    return;
+  }
   if(!auth){const a=link('初回の保存に進む','/signin-with-chatgpt?return_to=%2Funiversities%2Fcalendar.html');a.target='_top';a.className='cal-action primary';a.addEventListener('click',stash);action.append(a,el('p','無料のChatGPTアカウントでログイン。支払いはありません。'));return;}
   if(!confirming){action.append(button('この日程で保存する',()=>{confirming=true;render({pickers:false});action.querySelector('button')?.focus();},'cal-action primary'));return;}
   action.append(el('p','この内容で無料の1回分を使います。保存した日程は何度でも開けますが、方式は変更できません。'));
@@ -123,7 +142,7 @@ try{
   for(const [code,label] of list){const o=el('option',label);o.value=code;select.append(o);}
   const byId=new Map(catalog.schedules.map(r=>[r.id,r]));
   try{
-    const local=JSON.parse(sessionStorage.getItem('admissions-calendar-draft')||'null');
+    const local=JSON.parse(localStorage.getItem('admissions-calendar-draft')||'null');
     if(local){
       for(const p of local.picks.slice(0,LIMIT)){
         const r=byId.get(p.id);

@@ -15,9 +15,13 @@ button,input,select,textarea,option{font-family:var(--site-font)}
  --ink:#2b2433;--muted:#5e5668;--line:#ddd5c4;--ground:#f6f2e5;--paper:#fffdf7;--deep:#471494;--green:#471494;--light:#e3dcee;
 }
 body{background:#f6f2e5}
-h1,h2{font-family:"Shippori Mincho B1",serif;color:#471494;letter-spacing:.02em}
+h1,h2,h3{font-family:"Shippori Mincho B1",serif;color:#471494;letter-spacing:.02em}
+:root{--lh-serif:"Shippori Mincho B1",serif}
 .global-head{background:#f6f2e5;color:#471494;border-bottom:1px solid #ddd5c4}
 .global-brand{display:flex;align-items:center;gap:8px;flex:none;margin-right:auto;font-family:"Shippori Mincho B1",serif;font-weight:700;letter-spacing:.08em;font-size:17px;text-decoration:none;color:#471494}
 .global-brand img{display:block}
 @media(max-width:620px){.global-brand span{display:none}}
 .match-form button,#match-more{background:#471494;border-color:#471494}
+.saved-export{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.saved-export-btn{min-height:44px;padding:.5rem 1rem;border:1px solid #471494;border-radius:999px;background:#fffdf7;color:#471494;font:700 .92rem/1.3 var(--site-font);cursor:pointer}
+@media print{.global-head,.global-skip,.saved-export,.saved-action,.save-school,.compare-choice,.foot{display:none!important}body{background:#fff}}

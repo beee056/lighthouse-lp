@@ -33,7 +33,23 @@
    label.append(input,el("span","比較する"));const save=el("button","候補に保存","save-school");save.type="button";save.dataset.saveSchool=id;
    const b=el("h2");b.append(link(school.name,"/universities/"+id+".html"));li.append(el("p",school.prefecture+"・"+school.operator,"subtle"),b,label,save);grid.append(li);
   }
+  const tools=el("div",undefined,"saved-export");
+  const csv=el("button","保存した大学をCSVで保存","saved-export-btn");csv.type="button";csv.addEventListener("click",exportCsv);
+  const pr=el("button","印刷・PDF保存","saved-export-btn");pr.type="button";pr.addEventListener("click",()=>window.print());
+  tools.append(csv,pr);pane.append(tools);
   compare();paint();
+ }
+ function exportCsv(){
+  const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+  const rows=[["大学","都道府県","設置","キャンパス・所在地","確認済みの方式（"+(db.cohort||"")+"年4月入学）","公式要項","詳細ページ"]];
+  for(const id of ids){
+   const s=db.schools.get(id);if(!s)continue;
+   const main=[...new Set(db.points.filter(p=>p.school===id).map(p=>p.campus||p.address).filter(Boolean))];
+   const cur=(db.bySchool.get(id)||[]).filter(r=>r.entryYear===db.cohort&&r.entryMonths.includes(4));
+   rows.push([s.name,s.prefecture,s.operator,main.join(" / "),[...new Set(cur.map(r=>r.scope+" "+r.route))].join(" / "),[...new Set(cur.map(r=>r.officialGuidelines).filter(Boolean))].join(" "),location.origin+"/universities/"+id+".html"]);
+  }
+  const url=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(q).join(",")).join("\r\n")+"\r\n"],{type:"text/csv;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;a.download="保存した大学.csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
  }
  function compare(){
   const host=pane.querySelector(".compare-panel");host.replaceChildren();
