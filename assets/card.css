@@ -215,3 +215,9 @@ h1{color:var(--pur);font-size:30px;line-height:1.55;letter-spacing:.04em;margin:
   .policy::before{height:60px}
   .mentor-card img{height:236px;margin-top:44px}
 }
+
+/* トップの上のほうに置く診断への入口 */
+.cta-sub{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;margin-top:14px;border:1px solid var(--pur);border-radius:2px;color:var(--pur);background:transparent;font-size:15px;font-weight:500;letter-spacing:.06em;text-decoration:none;transition:background .15s}
+.cta-sub span{color:var(--ora)}
+.cta-sub:hover{background:var(--pur2)}
+@media(min-width:900px){.cta-sub{display:inline-flex;padding:0 32px;margin-top:18px;min-height:54px}}
