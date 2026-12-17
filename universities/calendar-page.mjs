@@ -65,7 +65,7 @@ function render({pickers=true}={}){
     return;
   }
   if(pickers)renderPicks();
-  progress.textContent=picks.size+' / '+LIMIT+'方式。日程の確認だけでは無料枠を使いません。';
+  progress.textContent=picks.size+' / '+LIMIT+'方式';
   pane.replaceChildren();
   let plan;
   try{plan=makePlan(copy(),catalog);}catch{pane.append(el('p',picks.size?'候補日から受験日を選んでください。':'入試方式を選ぶと日程がここに出ます。','cal-muted'));}
