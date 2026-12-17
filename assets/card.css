@@ -6,6 +6,8 @@
 body{background:var(--cream);color:var(--gray);font-family:var(--goth);letter-spacing:.03em;line-break:strict}
 h1,h2,h3{word-break:keep-all;overflow-wrap:anywhere}
 p,li,dd,blockquote{text-wrap:pretty}
+body{word-break:auto-phrase;overflow-wrap:anywhere}
+h1,h2,h3{word-break:keep-all}
 a{color:var(--pur)}
 a:focus-visible,summary:focus-visible{outline:2px solid var(--ora)}
 h1,h2,h3{font-family:var(--min);font-weight:600;color:var(--pur);letter-spacing:.04em}
