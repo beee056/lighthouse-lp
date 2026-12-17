@@ -20,3 +20,4 @@ h1,h2{font-family:"Shippori Mincho B1",serif;color:#471494;letter-spacing:.02em}
 .global-brand{display:flex;align-items:center;gap:8px;flex:none;margin-right:auto;font-family:"Shippori Mincho B1",serif;font-weight:700;letter-spacing:.08em;font-size:17px;text-decoration:none;color:#471494}
 .global-brand img{display:block}
 @media(max-width:620px){.global-brand span{display:none}}
+.match-form button,#match-more{background:#471494;border-color:#471494}
