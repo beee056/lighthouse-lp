@@ -15,7 +15,7 @@
     ".dg-send .dg-lead{font-size:13px;color:var(--muted,#6b7280);line-height:1.8;margin:0 0 12px;}",
     ".dg-send dl{margin:0 0 14px;padding:12px 14px;background:var(--soft,#f5f6f8);border-radius:12px;font-size:13px;line-height:1.7;}",
     ".dg-send dl div{display:flex;gap:10px;}",
-    ".dg-send dt{flex:0 0 7em;color:var(--muted,#6b7280);}",
+    ".dg-send dt{flex:0 0 8em;color:var(--muted,#6b7280);}",
     ".dg-send dd{margin:0;color:var(--ink,#2B2723);word-break:break-all;}",
     ".dg-send .email-row{display:flex;gap:8px;}",
     ".dg-send .dg-err{font-size:12px;color:var(--accent,#EE6223);margin:6px 0 0;min-height:1em;}",
@@ -23,7 +23,7 @@
     ".dg-send .dg-policy a{color:inherit;text-decoration:underline;}",
     ".dg-send .dg-done{font-size:14px;color:var(--ink,#2B2723);margin:0;}",
     ".dg-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 6px;}",
-    "@media (max-width:520px){.dg-send .email-row{flex-direction:column;}.dg-send dt{flex-basis:6em;}}"
+    "@media (max-width:520px){.dg-send .email-row{flex-direction:column;}.dg-send dt{flex-basis:7.5em;}}"
   ].join("");
   var st = document.createElement("style");
   st.textContent = css;
@@ -146,6 +146,10 @@
     var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
     return ready.then(function () {
       var c = drawCard(opts);
+      if (/dgpreview/.test(location.search)) {
+        var img = new Image(); img.src = c.toDataURL("image/png"); img.style.cssText = "display:block;width:100%;max-width:540px;margin:20px auto;border:1px solid #ccc;";
+        document.body.appendChild(img); img.scrollIntoView(); return;
+      }
       var name = (opts.file || "result") + ".png";
       return new Promise(function (resolve) {
         c.toBlob(function (blob) {

@@ -781,7 +781,7 @@ function showGate() {
 // RESULT RENDER
 // ─────────────────────────────────────
 function renderResult(type) {
-  document.getElementById("rName").textContent = `${userName}さんの学習スタイル診断結果`;
+  document.getElementById("rName").textContent = `${userName === "あなた" ? "あなた" : userName + "さん"}の学習スタイル診断結果`;
   const badge = document.getElementById("rTypeBadge");
   badge.textContent = type.badge; badge.style.background = type.badgeBg;
   badge.style.color = type.badgeColor; badge.style.border = `1.5px solid ${type.badgeColor}44`;

@@ -863,7 +863,7 @@ function renderResultUI() {
   const showWeak2 = gapsFromBench[1].gap < 0;
 
   // Header
-  document.getElementById("rName").textContent = `${userName}さんの診断結果`;
+  document.getElementById("rName").textContent = `${userName === "あなた" ? "あなた" : userName + "さん"}の診断結果`;
   document.getElementById("rTierChip").textContent = `志望ライン：${bench.name}`;
   const badge = document.getElementById("rTypeBadge");
   badge.textContent = type.badge; badge.style.background = type.badgeBg; badge.style.color = type.badgeColor; badge.style.border = `1.5px solid ${type.badgeColor}44`;
@@ -938,7 +938,7 @@ function renderResultUI() {
     data: {
       labels: AXES,
       datasets:[
-        { label:`${userName}さん`, data: axisScores.map(s => +s.toFixed(2)),
+        { label:(userName === "あなた" ? "あなた" : userName + "さん"), data: axisScores.map(s => +s.toFixed(2)),
           backgroundColor:"rgba(229,95,58,0.12)", borderColor:"#EE6223", borderWidth:2.5,
           pointBackgroundColor: AXIS_COLORS, pointBorderColor:"#fff", pointBorderWidth:2, pointRadius:5 },
         { label:"目安ライン", data: bench.values,

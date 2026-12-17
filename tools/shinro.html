@@ -834,7 +834,7 @@ function renderPathCards(container, profile, isSecondary) {
 }
 
 function renderResult(profile, runner) {
-  document.getElementById("rName").textContent = `${userName}さんの進路発見チャート結果`;
+  document.getElementById("rName").textContent = `${userName === "あなた" ? "あなた" : userName + "さん"}の進路発見チャート結果`;
 
   const badge = document.getElementById("rTypeBadge");
   badge.textContent = profile.badge;
