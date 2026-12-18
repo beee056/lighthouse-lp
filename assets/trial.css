@@ -1,0 +1,21 @@
+/* 無料体験の案内（トップ・料金・保護者の方へで共通） */
+.lh-trial{padding:28px 16px}
+.lh-trial-in{max-width:720px;margin:0 auto;background:#fff;border:1px solid rgba(71,20,148,.28);border-radius:4px;box-shadow:0 6px 24px rgba(71,20,148,.07);padding:26px 22px 22px;text-align:center;color:#2B2723}
+.lh-trial-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;color:#f35814;background:#FDEDE4;border:1px solid rgba(243,88,20,.25);border-radius:2px;padding:3px 12px;margin:0 0 10px}
+.lh-trial h2{font-family:'Shippori Mincho B1','Zen Kaku Gothic New',serif;font-size:clamp(22px,5vw,28px);font-weight:700;color:#471494;letter-spacing:.06em;line-height:1.4;margin:0 0 16px}
+.lh-trial h2::before,.lh-trial h2::after{content:none!important;display:none!important}
+.lh-trial-facts{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 18px;padding:0;text-align:left}
+.lh-trial-facts div{display:flex;align-items:baseline;gap:14px;background:#f6f2e5;border-radius:4px;padding:11px 14px}
+.lh-trial-facts dt{flex:0 0 3em;font-size:12px;font-weight:700;color:#471494;letter-spacing:.08em;margin:0}
+.lh-trial-facts dd{margin:0;font-size:15px;font-weight:500;line-height:1.6}
+.lh-trial-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 24px;border-radius:2px;background:#06C755;color:#fff!important;font-size:16px;font-weight:700;letter-spacing:.06em;text-decoration:none;transition:transform .18s,box-shadow .18s}
+.lh-trial-btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(6,199,85,.28)}
+.lh-trial-btn svg{width:18px;height:18px;flex:0 0 auto}
+.lh-trial-note{font-size:12px;color:#7C786F;margin:10px 0 0;line-height:1.7}
+@media(min-width:720px){
+  .lh-trial{padding:44px 24px}
+  .lh-trial-in{padding:34px 40px 28px}
+  .lh-trial-facts{grid-template-columns:1fr 1fr 2fr;gap:10px}
+  .lh-trial-facts div{flex-direction:column;gap:2px}
+  .lh-trial-btn{display:inline-flex;padding:0 44px}
+}
