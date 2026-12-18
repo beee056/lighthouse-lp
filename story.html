@@ -14,12 +14,6 @@
   <title>迷走の先に、問いがあった | LIGHTHOUSE</title>
   <meta name="description" content="偏差値や常識に苦しむあなたが、少人数の教室で「自分」を取り戻すまで。LIGHTHOUSEを創った田邊勇人の原体験と、3名の合格者の物語。">
   <link rel="canonical" href="https://lp.p-quest.com/story">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="迷走の先に、問いがあった | LIGHTHOUSE">
-  <meta property="og:description" content="偏差値や常識に苦しむあなたが、少人数の教室で「自分」を取り戻すまで。田邊勇人の原体験と、3名の合格者の物語。">
-  <meta property="og:url" content="https://lp.p-quest.com/story">
-  <meta property="og:image" content="https://lp.p-quest.com/image_top_lp.jpg">
-  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/universities/icon.svg?v=20261218a" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/universities/apple-touch-icon.png?v=20261218a">
 
   <script type="application/ld+json">
@@ -207,6 +201,7 @@
       display: flex; align-items: center; gap: 16px; margin: 52px 0 36px;
     }
     .labeled-rule::before, .labeled-rule::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+    .labeled-rule { scroll-margin-top: 96px; }
     .labeled-rule span { font-size: 11px; font-weight: 700; color: var(--gray); letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
 
     hr.section-rule { border: none; border-top: 1px solid var(--line); margin: 44px 0; }
@@ -385,6 +380,7 @@
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/sub-card.css">
+<!-- lighthouse-share-meta --><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="LIGHTHOUSE"><meta property="og:title" content="迷走の先に、問いがあった | LIGHTHOUSE"><meta property="og:description" content="偏差値や常識に苦しむあなたが、少人数の教室で「自分」を取り戻すまで。田邊勇人の原体験と、3名の合格者の物語。"><meta property="og:url" content="https://lp.p-quest.com/story"><meta property="og:image" content="https://lp.p-quest.com/og-lighthouse.png?v=20261218a"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="LIGHTHOUSEの灯台マークと「あなたの経験を、大学で学ぶ理由に。」の文字"><meta name="twitter:card" content="summary_large_image"><!-- /lighthouse-share-meta -->
 </head>
 <body>
 
@@ -561,7 +557,7 @@
       </div>
 
       <!-- Case 1 -->
-      <div class="labeled-rule"><span>Case 1</span></div>
+      <div class="labeled-rule" id="case1"><span>Case 1</span></div>
 
       <div class="stat-strip">
         <div class="stat-item"><div class="stat-num">36</div><div class="stat-label">出発点の偏差値</div></div>
@@ -591,7 +587,7 @@
       </div>
 
       <!-- Case 2 -->
-      <div class="labeled-rule" style="margin-top: 64px;"><span>Case 2</span></div>
+      <div class="labeled-rule" id="case2" style="margin-top: 64px;"><span>Case 2</span></div>
 
       <div class="stat-strip">
         <div class="stat-item"><div class="stat-num">不登校</div><div class="stat-label">中学時代の経験</div></div>
@@ -618,7 +614,7 @@
       </div>
 
       <!-- Case 3 -->
-      <div class="labeled-rule" style="margin-top: 64px;"><span>Case 3</span></div>
+      <div class="labeled-rule" id="case3" style="margin-top: 64px;"><span>Case 3</span></div>
 
       <div class="stat-strip">
         <div class="stat-item"><div class="stat-num">横国</div><div class="stat-label">第一志望 不合格</div></div>
