@@ -286,13 +286,13 @@
   for(const c of screen){if(c.id===selected||c.id===comparison?.id||pinned.has(c.id))continue;const [x,y]=xy(c.lon,c.lat),id=Math.floor(x/gap)+":"+Math.floor(y/gap);if(!groups.has(id))groups.set(id,[]);groups.get(id).push(c);}
   const single=c=>{const [x,y]=xy(c.lon,c.lat),type=(c.id===(selected||comparison?.id)?"active-marker":verified.has(c.school)?"verified-marker":"pending-marker")+(pinned.has(c.id)?" manual-marker":"");
    occupied.push([(x-box.x)*scale,(y-box.y)*scale]);
-   return pinGroup(x,y,schoolName(c)+" "+(c.campus||c.address)+(pinned.has(c.id)?"・立てたピン":""),useKey=>{selectPin(c);if(useKey)$("map-place-close")?.focus({preventScroll:true});},type,1);};
+   return pinGroup(x,y,schoolName(c)+" "+(c.campus||c.address)+(pinned.has(c.id)?"・立てたピン":""),useKey=>{selectPin(c);keepInView(c);if(useKey)$("map-place-close")?.focus({preventScroll:true});},type,1);};
   for(const cs of groups.values()){
    if(cs.length===1){frag.append(single(cs[0]));continue;}
    const pts=cs.map(c=>xy(c.lon,c.lat)),x=pts.reduce((v,p)=>v+p[0],0)/pts.length,y=pts.reduce((v,p)=>v+p[1],0)/pts.length;
    occupied.push([(x-box.x)*scale,(y-box.y)*scale]);
    frag.append(pinGroup(x,y,cs.length+"キャンパスの場所を拡大",useKey=>{
-    const next=bounds(pts,.34);if(next.w<box.w*.91&&box.w>16){setBox(viewAt(x,y,Math.max(next.w,14),Math.max(next.h,14)));showPins();if(useKey)svg.focus({preventScroll:true});}
+    const next=bounds(pts,.34);if(next.w<box.w*.91&&box.w>16){glideTo(viewAt(x,y,Math.max(next.w,14),Math.max(next.h,14)));if(useKey)svg.focus({preventScroll:true});}
     else{selectPin(cs[0]);showCluster(cs);if(useKey)$("map-place-close")?.focus({preventScroll:true});}
    },"cluster-marker",cs.length));
   }
@@ -443,7 +443,25 @@
   const w=svg.getScreenCTM();if(!w)return null;return new DOMPoint(x,y).matrixTransform(w.inverse());
  }
  function zoom(rate){
-  if(!box)return;setBox(camera.zoomAt(box,rate));showPins();
+  if(!box)return;glideTo(camera.zoomAt(glideTarget||box,rate),200);
+ }
+ let glideFrame=0,glideTarget=null;
+ function stopGlide(){if(glideFrame){cancelAnimationFrame(glideFrame);glideFrame=0;}glideTarget=null;}
+ function glideTo(target,ms=260){
+  stopGlide();if(!box)return;glideTarget=target;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){setBox(target);showPins();return;}
+  const from={...box},t0=performance.now(),ease=t=>1-Math.pow(1-t,3);
+  const step=now=>{const t=Math.min(1,(now-t0)/ms),k=ease(t);
+   setBox({x:from.x+(target.x-from.x)*k,y:from.y+(target.y-from.y)*k,w:from.w+(target.w-from.w)*k,h:from.h+(target.h-from.h)*k});
+   if(t<1)glideFrame=requestAnimationFrame(step);else{glideFrame=0;glideTarget=null;showPins();}};
+  glideFrame=requestAnimationFrame(step);
+ }
+ // 選んだピンが下のカードに隠れないよう、地図の上のほうへ寄せる
+ function keepInView(p){
+  if(!box||!p)return;const [x,y]=xy(p.lon,p.lat);
+  const top=mobile()?.34:.45,inX=x>box.x+box.w*.12&&x<box.x+box.w*.88,inY=y>box.y+box.h*.1&&y<box.y+box.h*(mobile()?.45:.6);
+  if(inX&&inY)return;
+  glideTo({...box,x:x-box.w/2,y:y-box.h*top});
  }
  function wheel(e){
   if(!box||e.ctrlKey||e.metaKey||e.shiftKey||!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
@@ -589,15 +607,43 @@
       geoMessage("現在地を紫のピンで表示しました。位置は保存・送信しません。");
     },()=>{b.disabled=false;rasterLocked=false;syncLayerLock();geoMessage("現在地を取得できませんでした。出発地点のメニューから地図で選べます。");},{enableHighAccuracy:false,timeout:7000,maximumAge:0});
   };
-  svg.addEventListener("pointerdown",e=>{if(e.button!==0||!box)return;const pt=world(e.clientX,e.clientY);if(!pt)return;ignoreClick=false;pointer={id:e.pointerId,x:e.clientX,y:e.clientY,b:{...box},scale:svg.getScreenCTM().a,moved:false};});
-  svg.addEventListener("pointermove",e=>{
-    if(!pointer||pointer.id!==e.pointerId)return;const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;
-    if(!pointer.moved&&Math.hypot(dx,dy)<6)return;
-    if(!pointer.moved){pointer.moved=true;svg.setPointerCapture(e.pointerId);}
-    const b=pointer.b;setBox({...b,x:b.x-dx/pointer.scale,y:b.y-dy/pointer.scale});
+  // 指1本で移動、2本でつまんで拡大縮小、すばやく2回タップで拡大
+  const touches=new Map();let pinch=null,lastTap=null;
+  const pinchStart=()=>{const [a,b]=[...touches.values()];const mid=world((a.x+b.x)/2,(a.y+b.y)/2);pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,b:{...box},mid,scale:svg.getScreenCTM().a};pointer=null;ignoreClick=true;};
+  svg.addEventListener("pointerdown",e=>{
+   if(e.button!==0||!box)return;const pt=world(e.clientX,e.clientY);if(!pt)return;
+   touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(touches.size===2){stopGlide();pinchStart();try{svg.setPointerCapture(e.pointerId);}catch{}return;}
+   if(touches.size>2)return;
+   stopGlide();ignoreClick=false;pointer={id:e.pointerId,x:e.clientX,y:e.clientY,b:{...box},scale:svg.getScreenCTM().a,moved:false};
   });
-  svg.addEventListener("pointerup",()=>{ignoreClick=Boolean(pointer?.moved);pointer=null;if(ignoreClick)showPins();});
-  svg.addEventListener("pointercancel",()=>{ignoreClick=true;pointer=null;});
+  svg.addEventListener("pointermove",e=>{
+   if(touches.has(e.pointerId))touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(pinch&&touches.size===2){
+    const [a,b]=[...touches.values()],dist=Math.hypot(a.x-b.x,a.y-b.y)||1,f=pinch.d/dist;
+    let next=camera.zoomAt(pinch.b,f,pinch.mid.x,pinch.mid.y);
+    const r=svg.getBoundingClientRect(),cx=((a.x+b.x)/2-r.left)/r.width,cy=((a.y+b.y)/2-r.top)/r.height;
+    next={...next,x:pinch.mid.x-cx*next.w,y:pinch.mid.y-cy*next.h};
+    setBox(next);return;
+   }
+   if(!pointer||pointer.id!==e.pointerId)return;const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;
+   if(!pointer.moved&&Math.hypot(dx,dy)<6)return;
+   if(!pointer.moved){pointer.moved=true;svg.setPointerCapture(e.pointerId);}
+   const b=pointer.b;setBox({...b,x:b.x-dx/pointer.scale,y:b.y-dy/pointer.scale});
+  });
+  const release=e=>{
+   touches.delete(e.pointerId);
+   if(pinch){if(touches.size<2){pinch=null;showPins();}if(!touches.size){pointer=null;}return;}
+   const moved=Boolean(pointer?.moved);ignoreClick=moved;pointer=null;if(moved){showPins();return;}
+   if(e.type==="pointerup"&&e.pointerType!=="mouse"&&!picking){
+    const now=performance.now();
+    if(lastTap&&now-lastTap.t<320&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<28){
+     lastTap=null;const p=world(e.clientX,e.clientY);if(p&&!e.target.closest(".campus-marker")){glideTo(camera.zoomAt(box,.5,p.x,p.y));}
+    }else lastTap={t:now,x:e.clientX,y:e.clientY};
+   }
+  };
+  svg.addEventListener("pointerup",release);
+  svg.addEventListener("pointercancel",e=>{touches.delete(e.pointerId);pinch=null;ignoreClick=true;pointer=null;});
   svg.addEventListener("click",e=>{if(!picking||ignoreClick)return;const p=world(e.clientX,e.clientY);if(p){setOrigin(lonlat(p.x,p.y),"選んだ地点");if(matchMedia("(max-width:800px)").matches)setPane("results");}});
   svg.addEventListener("keydown",e=>{
     if(e.key==="Enter"&&picking){e.preventDefault();setOrigin(lonlat(box.x+box.w/2,box.y+box.h/2),"選んだ地点");return;}

@@ -1,0 +1,118 @@
+/* 受験情報ポータル：スマホでの使いやすさ（色・書体は名刺の世界のまま） */
+
+/* 見出しの書体をそろえる */
+main h1,main h2,.campus-explorer h1{font-family:"Shippori Mincho B1",serif;color:#471494;letter-spacing:.02em}
+
+/* ---- 開閉（アコーディオン）共通 ---- */
+.acc-toggle{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;cursor:pointer;font:inherit;color:inherit}
+.acc-toggle:focus-visible{outline:3px solid #8835d0;outline-offset:3px;border-radius:6px}
+.acc-toggle::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid #471494;border-bottom:2px solid #471494;transform:rotate(45deg) translate(-2px,-2px);transition:transform .18s ease}
+.acc-toggle[aria-expanded=true]::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.acc-section{border-top:1px solid #ddd5c4}
+.acc-section>h2{margin:0}
+.acc-body[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.acc-toggle::after{transition:none}}
+
+/* ---- 下に固定するバー（大学ページ） ---- */
+.mobile-bar{display:none}
+
+/* ---- 一覧の「絞り込み」ボタン ---- */
+.filter-toggle{display:none}
+.directory-search-row{display:block}
+
+/* ---- 地図の「背景地図・ピン」 ---- */
+.map-tools>summary{display:none}
+.map-tools>summary::-webkit-details-marker{display:none}
+.map-window{position:relative}
+
+/* ---- 締切：月ごとの開閉 ---- */
+.dl-month{border-top:1px solid #eee5f4}
+.dl-month>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;cursor:pointer;font-weight:700;color:#471494}
+.dl-month>summary::-webkit-details-marker{display:none}
+.dl-month>summary::after{content:"";width:9px;height:9px;border-right:2px solid #471494;border-bottom:2px solid #471494;transform:rotate(45deg) translate(-2px,-2px);transition:transform .18s ease}
+.dl-month[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.dl-month>summary small{margin-left:auto;margin-right:6px;font-weight:500;color:#664187;font-size:.86rem}
+.dl-month .dl-item:first-child{border-top:0}
+
+@media(max-width:700px){
+ /* ヘッダー：ロゴ・保存・メニューだけ */
+ .global-primary{display:none!important}
+ .global-brand{margin-right:auto}
+
+ /* ---- 一覧 ---- */
+ .directory-hero{padding:14px 0 12px}
+ .directory-hero h1{font-size:1.6rem;margin:0 0 8px}
+ .directory-hero .search-views{margin:0 0 10px}
+ .directory-hero .panel{padding:10px;margin-top:0}
+ .directory-search-row{display:flex;align-items:flex-end;gap:8px}
+ .directory-search-row>div:first-child{flex:1;min-width:0}
+ #finder .filter-grid>div:first-child>label{font-size:.82rem;margin-bottom:3px}
+ .filter-toggle{display:inline-flex;align-items:center;gap:6px;flex:none;height:47px;padding:0 12px;border:1px solid #8e62b4;border-radius:7px;background:#fffdf7;color:#471494;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
+ .filter-toggle[aria-expanded=true]{background:#e3dcee}
+ .filter-count{display:inline-grid;place-items:center;min-width:1.35em;height:1.35em;padding:0 .3em;border-radius:999px;background:#471494;color:#fff;font-size:.75rem;line-height:1}
+ #finder:not(.is-open) .filter-grid>div:nth-child(n+2),
+ #finder:not(.is-open) .kana-block,
+ #finder:not(.is-open) #advanced,
+ #finder:not(.is-open) .finder-bottom{display:none!important}
+ #finder.is-open .filter-grid{margin-top:4px}
+ .kana-filter{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .kana-filter::-webkit-scrollbar{display:none}
+ .kana-filter button{flex:none}
+ .results{padding-top:14px}
+ .results-head{display:flex!important;align-items:baseline;justify-content:space-between;gap:8px}
+ .results-head h2{font-size:1.05rem;margin:0}
+ #coverage{font-size:.8rem}
+ .directory-columns{display:none}
+
+ /* 結果カード：全体を押すと大学ページ、ボタンは保存だけ */
+ .results .card{min-height:0!important;padding:12px 12px 12px 14px;gap:2px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"info save" "adm save";align-items:center}
+ .results .card .directory-school{grid-area:info;min-width:0}
+ .results .card .directory-admissions{grid-area:adm;min-width:0;font-size:.86rem}
+ .results .card .card-actions{grid-area:save;margin:0;align-self:center}
+ .results .card .card-action,.results .card .list-map-link{display:none!important}
+ .results .card h3{font-size:1rem}
+ .results .card .subtle{font-size:.8rem}
+ .results .card .save-school{position:relative;z-index:2;min-height:44px;padding:6px 10px;font-size:.82rem;white-space:nowrap}
+ .card-list{gap:8px}
+
+ /* ---- 大学ページ ---- */
+ .detail{padding-top:12px;padding-bottom:96px}
+ .detail .back{min-height:40px;font-size:.9rem}
+ .campus-head{margin:4px 0 14px}
+ .campus-head h1{font-size:1.65rem;margin-bottom:4px}
+ .campus-jumps{display:flex;flex-wrap:nowrap!important;overflow-x:auto;gap:6px!important;margin:8px -16px 0;padding:0 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .campus-jumps::-webkit-scrollbar{display:none}
+ .campus-jumps>a,.campus-jumps>button{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid #cdbfe0;border-radius:999px;background:#fffdf7;text-decoration:none;font-size:.86rem;font-weight:700;white-space:nowrap}
+ .campus-jumps>.save-school{display:none}
+ .detail .actions:not(.campus-jumps){gap:6px}
+ .detail .record .actions a,.detail .school-guide .actions a,.detail .learning-card .actions a,.detail .fit-card .actions a{min-height:40px;padding:6px 10px;border:1px solid #cdbfe0;border-radius:8px;background:#fffdf7;text-decoration:none;font-size:.88rem}
+ .detail .section{margin-top:12px}
+ .admissions-section .record{padding:13px}
+ .acc-section>.acc-body{padding-bottom:8px}
+ .acc-section .acc-toggle{font-size:1.15rem;line-height:1.4}
+ .consult-line{display:none}
+ .mobile-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#f6f2e5f2;border-top:1px solid #ddd5c4;backdrop-filter:blur(6px)}
+ .mobile-bar>*{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:10px;font:inherit;font-size:.92rem;font-weight:700;text-decoration:none;cursor:pointer}
+ .mobile-bar .save-school{background:#fffdf7;border:1px solid #471494;color:#471494}
+ .mobile-bar .mobile-bar-line{background:#06c755;border:1px solid #06c755;color:#fff}
+
+ /* ---- カレンダー ---- */
+ .cal-wrap h1{font-size:1.65rem}
+ .cal-intro{font-size:.92rem}
+
+ /* ---- 地図 ---- */
+ .campus-explorer h1{font-size:1.6rem!important;margin:0 0 8px!important}
+ .campus-explorer .search-views{margin-bottom:8px}
+ .map-tools{border:1px solid #ddd5c4;border-radius:8px;margin:0 0 8px;background:#fffdf7}
+ .map-tools>summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 12px;cursor:pointer;font-size:.88rem;font-weight:700;color:#471494;list-style:none}
+ .map-tools>summary::after{content:"";width:8px;height:8px;border-right:2px solid #471494;border-bottom:2px solid #471494;transform:rotate(45deg)}
+ .map-tools[open]>summary::after{transform:rotate(-135deg)}
+ .map-tools[open]>.map-tools-body{padding:0 10px 10px}
+ #campus-map{height:clamp(380px,66dvh,640px)!important}
+ .map-window .map-place{position:absolute;left:8px!important;right:8px!important;bottom:8px!important;top:auto!important;width:auto!important;max-height:58%;overflow:auto;overscroll-behavior:contain;z-index:5;border-radius:14px;padding:.75rem .8rem .7rem;box-shadow:0 8px 28px #2b243340;animation:lh-sheet .2s ease-out}
+ .map-window .map-place::before{content:"";display:block;width:36px;height:4px;border-radius:2px;background:#d8cfe5;margin:-2px auto 8px}
+ .map-window .map-place .map-place-actions{gap:6px}
+}
+@keyframes lh-sheet{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.map-window .map-place{animation:none}}
+@media(min-width:701px){.map-window .map-place{left:12px;bottom:12px;right:auto;width:min(370px,calc(100% - 24px))}}
