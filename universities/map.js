@@ -458,6 +458,8 @@
  }
  // 選んだピンが下のカードに隠れないよう、地図の上のほうへ寄せる
  function keepInView(p){
+  if(mobile()){const w=svg.closest(".map-window")||svg,r=w.getBoundingClientRect(),over=r.bottom-innerHeight+8;
+   if(over>0)scrollBy({top:Math.min(over,Math.max(0,r.top-64)),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
   if(!box||!p)return;const [x,y]=xy(p.lon,p.lat);
   const top=mobile()?.34:.45,inX=x>box.x+box.w*.12&&x<box.x+box.w*.88,inY=y>box.y+box.h*.1&&y<box.y+box.h*(mobile()?.45:.6);
   if(inX&&inY)return;

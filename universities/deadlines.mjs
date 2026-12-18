@@ -25,7 +25,7 @@ if(host){
     for(const x of list){const k=x.d.getFullYear()+'-'+x.d.getMonth();if(!months.has(k))months.set(k,[]);months.get(k).push(x);}
     let first=true;
     for(const items of months.values()){
-      const box=el('details','','dl-month');if(first||location.hash==='#deadlines')box.open=true;first=false;
+      const box=el('details','','dl-month');if((first&&(items.length<=8||!matchMedia('(max-width:700px)').matches))||location.hash==='#deadlines')box.open=true;first=false;
       const sum=el('summary',(items[0].d.getMonth()+1)+'月');sum.append(el('small',items.length+'件'));box.append(sum);
       const ul=el('ul','','dl-list');let last='';
       for(const x of items){

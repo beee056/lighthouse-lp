@@ -36,6 +36,20 @@
    b.addEventListener('click',()=>set(body.hidden));
    sets.set(sec,set);
   });
+  // 公式募集要項：方式が3件以上なら、スマホでは最初の1件だけ開く
+  const recs=main.querySelectorAll('.admissions-section > article.record');
+  if(small.matches&&recs.length>2)recs.forEach((r,i)=>{
+   const h=r.querySelector(':scope > h3');if(!h)return;
+   const body=d.createElement('div');body.className='acc-body';body.id='record-'+i+'-body';
+   while(h.nextSibling)body.append(h.nextSibling);r.append(body);
+   const sub=body.querySelector(':scope > p');
+   const b=d.createElement('button');b.type='button';b.className='acc-toggle';b.setAttribute('aria-controls',body.id);
+   const t=d.createElement('span');while(h.firstChild)t.append(h.firstChild);b.append(t);h.append(b);
+   if(sub){const m=d.createElement('span');m.className='acc-sub';m.textContent=sub.textContent;t.append(m);}
+   r.classList.add('acc-record');
+   const set=open=>{b.setAttribute('aria-expanded',String(open));body.hidden=!open;r.classList.toggle('is-open',open);};
+   set(i===0);b.addEventListener('click',()=>set(body.hidden));
+  });
   const reveal=id=>{const t=id&&d.getElementById(id);const sec=t&&t.closest('.acc-section');if(sec&&sets.has(sec))sets.get(sec)(true);return t;};
   d.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)reveal(decodeURIComponent(a.getAttribute('href').slice(1)));});
   const fromHash=()=>{const t=reveal(decodeURIComponent(location.hash.slice(1)));if(t)requestAnimationFrame(()=>t.scrollIntoView());};
