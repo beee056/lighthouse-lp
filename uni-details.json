@@ -5,7 +5,7 @@
       "id": "waseda",
       "name": "早稲田大学",
       "officialUrl": "https://www.waseda.jp/inst/admission/undergraduate/application/",
-      "sourceHash": "a3276f64c0485b09d35ec0895761bb0c772635c542b712fc5938d5f20650c092",
+      "sourceHash": "72c5b4bce83cb4eb97a9ebf091893f5b57b4ade18e386647f6f87711d3c51a9e",
       "programs": [
         {
           "name": "地域探究・貢献入試",
@@ -29,7 +29,7 @@
               "value": "2026年9月25日～10月1日"
             },
             {
-              "label": "一次選考合格発表",
+              "label": "一次選考合格発表日",
               "value": "2026年11月13日"
             },
             {
@@ -37,7 +37,7 @@
               "value": "2026年11月22日"
             },
             {
-              "label": "二次選考合格発表",
+              "label": "二次選考合格発表日",
               "value": "2026年12月11日"
             }
           ],
@@ -87,15 +87,15 @@
               "value": "2026年9月1日（火）～9月8日（火）"
             },
             {
-              "label": "一次選考合格発表",
+              "label": "1次選考合格者発表日",
               "value": "2026年9月25日（金）"
             },
             {
-              "label": "二次選考実施日",
+              "label": "2次選考日",
               "value": "2026年10月10日（土）"
             },
             {
-              "label": "最終合格発表",
+              "label": "最終合格者発表日",
               "value": "2026年11月1日（日）"
             }
           ],
@@ -879,7 +879,7 @@
       "id": "gakushuin",
       "name": "学習院大学",
       "officialUrl": "https://www.univ.gakushuin.ac.jp/admissions/faculty-exam/",
-      "sourceHash": "beff72a2c28a72d80d743c503f5822943a035f8fa84fd90a504e3b125426b46f",
+      "sourceHash": "194df3b10b95ca09b083c7f9718ac4668944b8b2eb36a61ad3ec9268b6d45869",
       "programs": [
         {
           "name": "学校推薦型選抜（公募制）",
@@ -901,6 +901,10 @@
             {
               "label": "合格発表",
               "value": "令和9（2027）年度 12月12日（金）"
+            },
+            {
+              "label": "入学手続締切",
+              "value": "令和9（2027）年度 12月27日（金）"
             }
           ],
           "url": "https://www.univ.gakushuin.ac.jp/admissions/faculty-exam/recommendation-open/"
