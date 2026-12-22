@@ -50,4 +50,5 @@ jobs:
           git add uni-details.json || true
           git diff --cached --quiet && exit 0
           git commit -m "chore(data): auto-update university data"
-          git push
+          # 大学ポータルの自動反映と同時に動いても止まらないよう、最新の main に重ねてから送る
+          ok=0; for i in 1 2 3; do git pull --rebase origin main && git push && { ok=1; break; }; sleep 10; done; [ "$ok" = 1 ]
