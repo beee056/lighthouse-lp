@@ -1,0 +1,134 @@
+{
+ "universities/index.html": [
+  {
+   "find": "<div class=\"directory-search\"><span class=\"search-lens\" aria-hidden=\"true\"></span><input type=\"search\" autocomplete=\"off\" maxlength=\"60\" id=\"keyword\" class=\"field\" placeholder=\"例：早稲田 社会科学\" disabled>",
+   "replace": "<div class=\"directory-search-row\"><div class=\"directory-search\"><span class=\"search-lens\" aria-hidden=\"true\"></span><input type=\"search\" autocomplete=\"off\" maxlength=\"60\" id=\"keyword\" class=\"field\" placeholder=\"例：早稲田 社会科学\" disabled></div><button type=\"button\" class=\"filter-toggle\" id=\"filterToggle\" aria-expanded=\"false\" aria-controls=\"finder\">絞り込み<span class=\"filter-count\" id=\"filterCount\" hidden></span></button>"
+  }
+ ],
+ "universities/calendar.html": [
+  {
+   "find": "></script><link rel=",
+   "replace": "></script><script type=\"module\" src=\"/universities/deadlines.mjs?v=20261218b\"></script><link rel="
+  },
+  {
+   "find": "}</script></head><bo",
+   "replace": "}</script><!-- lighthouse-share-meta --><link rel=\"icon\" href=\"/universities/icon.svg?v=20261218a\" type=\"image/svg+xml\" sizes=\"any\"><link rel=\"apple-touch-icon\" href=\"/universities/apple-touch-icon.png?v=20261218a\"><meta property=\"og:type\" content=\"website\"><meta property=\"og:locale\" content=\"ja_JP\"><meta property=\"og:site_name\" content=\"大学を探す\"><meta property=\"og:title\" content=\"受験カレンダー｜出願から入学手続までの日程｜LIGHTHOUSE\"><meta property=\"og:description\" content=\"受ける方式を選ぶと、出願から入学手続までの日程がひとつにまとまります。\"><meta property=\"og:url\" content=\"https://lp.p-quest.com/universities/calendar\"><meta property=\"og:image\" content=\"https://lp.p-quest.com/universities/og.png?v=20261218a\"><meta property=\"og:image:type\" content=\"image/png\"><meta property=\"og:image:width\" content=\"1200\"><meta property=\"og:image:height\" content=\"630\"><meta property=\"og:image:alt\" content=\"LIGHTHOUSEの灯台マークと「大学を探す」の文字\"><meta name=\"twitter:card\" content=\"summary_large_image\"><!-- /lighthouse-share-meta -->\n</head><bo"
+  },
+  {
+   "find": "<p class=\"cal-muted\">1アカウントにつき1回。5方式まで無料。</p>\n      ",
+   "replace": ""
+  },
+  {
+   "find": " </div>\n  <noscript>",
+   "replace": " </div>\n  <section class=\"cal-deadlines\" id=\"deadlines\" aria-live=\"polite\"></section>\n  <noscript>"
+  }
+ ],
+ "universities/map.html": [
+  {
+   "find": "ties/map\">\n<link rel=",
+   "replace": "ties/map\"><link rel="
+  },
+  {
+   "find": "<script src=\"/universities/map.js?v=20261215h\" defer>",
+   "replace": "<script src=\"/universities/map.js?v=20261218b\" defer>"
+  },
+  {
+   "find": "iv></div>\n<div class",
+   "replace": "iv></div>\n<details class=\"map-tools\" open><summary>背景地図・ピン</summary><div class=\"map-tools-body\"><div class"
+  },
+  {
+   "find": "み込みます。</p>\n<div clas",
+   "replace": "み込みます。</p></div></details>\n<div clas"
+  },
+  {
+   "find": "/i></div>\n</div>\n<p ",
+   "replace": "/i></div>\n<section class=\"map-place\" id=\"map-place\" aria-label=\"選択したキャンパス\" hidden></section>\n</div>\n<p "
+  },
+  {
+   "find": "\n<section class=\"map-place\" id=\"map-place\" aria-label=\"選択したキャンパス\" hidden></section>",
+   "replace": ""
+  }
+ ],
+ "shortlist.js": [
+  {
+   "find": " let ids=read(), storeOK=true, selections=[], db, pane=document.getElementById(\"saved-list\"), status=document.getElementById(\"saved-status\");",
+   "replace": " const track=(n,p)=>{try{if(typeof window.gtag===\"function\")window.gtag(\"event\",n,p||{})}catch{}};\n const LINE_ID=\"@331bezuy\", lineUrl=text=>\"https://line.me/R/oaMessage/\"+LINE_ID+\"/?\"+encodeURIComponent(text);\n const sharedParam=new URLSearchParams(location.search).get(\"s\");\n let ids=read(), storeOK=true, selections=[], db, pane=document.getElementById(\"saved-list\"), status=document.getElementById(\"saved-status\");\n const shared=pane&&sharedParam?[...new Set(sharedParam.split(\",\").filter(valid))].slice(0,max):null, view=()=>shared||ids;"
+  },
+  {
+   "find": "\n  notify((on?\"候補から外しました\":\"候補に保存しました\")+(write()?\"\":\"。このブラウザでは一時保存のみです。\"));\n  paint();document.dispatchEvent(new CustomEvent(\"lh:shortlist-change\",{detail:ids.slice()}));if(db){selections=selections.filter(x=>ids.includes(x));render();document.querySelector(\".saved-action a\")?.focus();}\n });\n window.addEventListener(\"storage\",e=>{if(e.key===KEY){ids=read();selections=selections.filter(x=>ids.includes(x));paint();document.dispatchEvent(new CustomEvent(\"lh:shortlist-change\",{detail:ids.slice()}));if(db)render();}});\n document.addEventListener(\"lh:results\",paint);\n function render(){\n  pane.replaceChildren();status.textContent=ids.length?ids.length+\"校を保存済み。2〜3校を選ぶと比較できます。\":\"まだ保存した大学はありません。大学一覧・地図・詳細から候補を保存できます。\";\n  if(!storeOK)status.textContent+=\" このブラウザでは閉じると保存できません。\";\n  if(!ids.length)return;",
+   "replace": "track(on?\"unsave_school\":\"save_school\",{school_code:id});\n  notify((on?\"候補から外しました\":\"候補に保存しました\")+(write()?\"\":\"。このブラウザでは一時保存のみです。\"));\n  paint();document.dispatchEvent(new CustomEvent(\"lh:shortlist-change\",{detail:ids.slice()}));if(db){selections=selections.filter(x=>view().includes(x));render();document.querySelector(\".saved-action a\")?.focus();}\n });\n window.addEventListener(\"storage\",e=>{if(e.key===KEY){ids=read();selections=selections.filter(x=>view().includes(x));paint();document.dispatchEvent(new CustomEvent(\"lh:shortlist-change\",{detail:ids.slice()}));if(db)render();}});\n document.addEventListener(\"lh:results\",paint);\n document.addEventListener(\"click\",e=>{const a=e.target.closest(\"[data-line-consult]\");if(a)track(\"line_consult\",{page_path:location.pathname});});\n function render(){\n  const list=view();pane.replaceChildren();status.textContent=shared?\"共有された候補：\"+list.length+\"校。2〜3校を選ぶと比較できます。\":ids.length?ids.length+\"校を保存済み。2〜3校を選ぶと比較できます。\":\"まだ保存した大学はありません。大学一覧・地図・詳細から候補を保存できます。\";\n  if(!storeOK)status.textContent+=\" このブラウザでは閉じると保存できません。\";\n  if(shared){const bar=el(\"div\",undefined,\"saved-shared\");const all=el(\"button\",\"すべて自分の候補に保存\",\"saved-export-btn\");all.type=\"button\";all.addEventListener(\"click\",()=>{const add=list.filter(x=>!ids.includes(x));ids=[...ids,...add].slice(0,max);notify(write()?\"候補に保存しました\":\"このブラウザでは一時保存のみです。\");track(\"save_shared\",{count:add.length});paint();});bar.append(all,link(\"自分の候補を見る\",\"/universities/saved.html\"));pane.append(bar);}\n  if(!list.length)return;"
+  },
+  {
+   "find": "  for(const id of ids){",
+   "replace": "  for(const id of list){"
+  },
+  {
+   "find": "  compare();paint();",
+   "replace": "  const tools=el(\"div\",undefined,\"saved-export\");\n  const csv=el(\"button\",\"保存した大学をCSVで保存\",\"saved-export-btn\");csv.type=\"button\";csv.addEventListener(\"click\",()=>{exportCsv();track(\"export_csv\",{page_path:location.pathname});});\n  const pr=el(\"button\",\"印刷・PDF保存\",\"saved-export-btn\");pr.type=\"button\";pr.addEventListener(\"click\",()=>{track(\"print\",{page_path:location.pathname});window.print();});\n  const share=el(\"button\",navigator.share?\"共有する\":\"共有リンクをコピー\",\"saved-export-btn\");share.type=\"button\";share.addEventListener(\"click\",shareList);\n  const names=list.map(id=>db.schools.get(id)?.name).filter(Boolean);\n  const line=link(\"LINEで無料受験相談\",lineUrl(\"保存した大学について相談したいです。\\n\"+names.join(\"、\")));line.className=\"saved-export-btn saved-line\";line.target=\"_blank\";line.rel=\"noopener noreferrer\";line.dataset.lineConsult=\"\";\n  tools.append(share,line,csv,pr);pane.append(tools);\n  compare();paint();\n }\n function exportCsv(){\n  const q=v=>'\"'+String(v??\"\").replace(/\"/g,'\"\"')+'\"';\n  const rows=[[\"大学\",\"都道府県\",\"設置\",\"キャンパス・所在地\",\"確認済みの方式（\"+(db.cohort||\"\")+\"年4月入学）\",\"公式要項\",\"詳細ページ\"]];\n  for(const id of view()){\n   const s=db.schools.get(id);if(!s)continue;\n   const main=[...new Set(db.points.filter(p=>p.school===id).map(p=>p.campus||p.address).filter(Boolean))];\n   const cur=(db.bySchool.get(id)||[]).filter(r=>r.entryYear===db.cohort&&r.entryMonths.includes(4));\n   rows.push([s.name,s.prefecture,s.operator,main.join(\" / \"),[...new Set(cur.map(r=>r.scope+\" \"+r.route))].join(\" / \"),[...new Set(cur.map(r=>r.officialGuidelines).filter(Boolean))].join(\" \"),location.origin+\"/universities/\"+id+\".html\"]);\n  }\n  const url=URL.createObjectURL(new Blob([\"\\ufeff\"+rows.map(r=>r.map(q).join(\",\")).join(\"\\r\\n\")+\"\\r\\n\"],{type:\"text/csv;charset=utf-8\"}));\n  const a=document.createElement(\"a\");a.href=url;a.download=\"保存した大学.csv\";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);\n }\n async function shareList(){\n  const url=location.origin+\"/universities/saved.html?s=\"+view().join(\",\");track(\"share_shortlist\",{count:view().length});\n  if(navigator.share){try{await navigator.share({title:\"保存した大学\",url});return}catch(e){if(e&&e.name===\"AbortError\")return}}\n  try{await navigator.clipboard.writeText(url);notify(\"共有リンクをコピーしました\")}catch{window.prompt(\"このリンクを送ってください\",url)}"
+  },
+  {
+   "find": "  selections=ids.slice(0,3);",
+   "replace": "  selections=view().slice(0,3);"
+  }
+ ],
+ "site-type.css": [
+  {
+   "find": "ea,option{font-family:var(--site-font)}\n",
+   "replace": "ea,option{font-family:var(--site-font)}\n\n/* lp.p-quest.com に置くときの見た目合わせ（LIGHTHOUSE LP の色・書体） */\n:root{\n --site-font:\"Zen Kaku Gothic New\",\"Noto Sans JP\",\"Hiragino Sans\",\"Yu Gothic UI\",Meiryo,system-ui,sans-serif;\n --lh-paper:#f6f2e5;--lh-white:#fffdf7;--lh-ink:#2b2433;--lh-forest:#471494;--lh-deep:#471494;--lh-muted:#5e5668;\n --lh-line:#ddd5c4;--lh-pale:#e3dcee;--lh-rust:#f35814;--lh-sea:#ece6f3;\n --ink:#2b2433;--muted:#5e5668;--line:#ddd5c4;--ground:#f6f2e5;--paper:#fffdf7;--deep:#471494;--green:#471494;--light:#e3dcee;\n}\nbody{background:#f6f2e5}\nh1,h2,h3{font-family:\"Shippori Mincho B1\",serif;color:#471494;letter-spacing:.02em}\n:root{--lh-serif:\"Shippori Mincho B1\",serif}\n.global-head{background:#f6f2e5;color:#471494;border-bottom:1px solid #ddd5c4}\n.global-brand{display:flex;align-items:center;gap:8px;flex:none;margin-right:auto;font-family:\"Shippori Mincho B1\",serif;font-weight:700;letter-spacing:.08em;font-size:17px;text-decoration:none;color:#471494}\n.global-brand img{display:block}\n@media(max-width:620px){.global-brand span{display:none}}\n.match-form button,#match-more{background:#471494;border-color:#471494}\n.saved-export{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}\n.saved-export-btn{min-height:44px;padding:.5rem 1rem;border:1px solid #471494;border-radius:999px;background:#fffdf7;color:#471494;font:700 .92rem/1.3 var(--site-font);cursor:pointer}\n@media print{.global-head,.global-skip,.saved-export,.saved-action,.save-school,.compare-choice,.foot{display:none!important}body{background:#fff}}\n.consult-line{margin:36px 0 8px;text-align:center}\n.consult-line-btn,.saved-line{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:#f35814;border:1px solid #f35814;color:#fff!important;font-weight:700;text-decoration:none}\n.consult-line-btn:hover,.saved-line:hover{background:#d84a0c;border-color:#d84a0c}\n.saved-shared{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 18px}\n@media print{.consult-line,.saved-shared{display:none!important}}\n"
+  }
+ ],
+ "universities/calendar-page.mjs": [
+  {
+   "find": "LIMIT,KINDS,visibleDate,makePlan,toGoogle,calendarRevision}",
+   "replace": "LIMIT,KINDS,visibleDate,makePlan,toGoogle,toIcs,calendarRevision}"
+  },
+  {
+   "find": "sessionStorage.setItem('admissions-calendar-draft',JSON.stringify({picks:copy(),school:select.value}))}catch{}",
+   "replace": "localStorage.setItem('admissions-calendar-draft',JSON.stringify({picks:copy(),school:select.value}))}catch{}\n}\nfunction download(name,text,type){try{if(typeof window.gtag==='function')window.gtag('event',name.endsWith('.ics')?'export_ics':'export_csv',{page_path:location.pathname})}catch{}\n  const bom=type==='text/csv'?'\\ufeff':'';\n  const url=URL.createObjectURL(new Blob([bom+text],{type:type+';charset=utf-8'}));\n  const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();\n  setTimeout(()=>URL.revokeObjectURL(url),1000);\n}\nfunction toCsv(events){\n  const q=v=>'\"'+String(v??'').replace(/\"/g,'\"\"')+'\"';\n  const rows=[['日付','種類','大学','内容','学部・学科','メモ','公式資料']];\n  for(const e of events)rows.push([visibleDate(e.when),KINDS[e.kind],e.school,e.label,e.scopes.join('／'),e.note||'',e.source]);\n  return rows.map(r=>r.map(q).join(',')).join('\\r\\n')+'\\r\\n';"
+  },
+  {
+   "find": "    if(saved)links.append(link('Googleカレンダーに追加',toGoogle(e),true));",
+   "replace": "    if(saved||!available)links.append(link('Googleカレンダーに追加',toGoogle(e),true));"
+  },
+  {
+   "find": "sessionStorage.removeItem('admissions-calendar-draft')}",
+   "replace": "localStorage.removeItem('admissions-calendar-draft')}"
+  },
+  {
+   "find": "  progress.textContent=picks.size+' / '+LIMIT+'方式。日程の確認だけでは無料枠を使いません。';",
+   "replace": "  progress.textContent=picks.size+' / '+LIMIT+'方式';"
+  },
+  {
+   "find": "action.append(el('p','今は保存できないため、無料枠は使われません。'));return;}",
+   "replace": "\n    const out={...plan,createdAt:plan.createdAt||Date.now()};\n    action.append(button('カレンダーに取り込む（.ics）',()=>download('受験カレンダー.ics',toIcs(out),'text/calendar'),'cal-action primary'),\n      button('一覧をCSVで保存',()=>download('受験カレンダー.csv',toCsv(out.events),'text/csv'),'cal-action'),\n      button('印刷・PDF保存',()=>window.print()),\n      el('p','選んだ方式はこの端末のブラウザに残ります。.ics はGoogleカレンダーやiPhoneのカレンダーに取り込めます。'));\n    return;\n  }"
+  },
+  {
+   "find": "    const local=JSON.parse(sessionStorage.getItem('admissions-calendar-draft')||'null');",
+   "replace": "    const local=JSON.parse(localStorage.getItem('admissions-calendar-draft')||'null');"
+  }
+ ],
+ "universities/calendar.css": [
+  {
+   "find": "er:1px solid #777}}\n",
+   "replace": "er:1px solid #777}}\n.cal-deadlines{border:1px solid #e1d5eb;border-radius:14px;padding:20px;background:#fff;margin:0 0 22px;scroll-margin-top:80px}\n.cal-deadlines h2{font-size:1.24rem;line-height:1.35;margin:0 0 8px}\n.dl-list{list-style:none;margin:0;padding:0}\n.dl-item{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid #eee5f4}\n.dl-date{font-weight:700;color:#471494}\n.dl-body strong{display:block;line-height:1.5}\n.dl-meta{display:block;font-size:.89rem;color:#664187;line-height:1.6}\n.dl-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px;font-size:.9rem}\n.dl-links a{color:#471494}\n@media(max-width:730px){.cal-deadlines{padding:14px}.dl-item{grid-template-columns:minmax(0,1fr);gap:2px}.dl-date:empty{display:none}}\n@media print{.cal-deadlines{display:none}}\n"
+  }
+ ],
+ "universities/map.js": [
+  {
+   "find": "ectPin(c);if(useKey)",
+   "replace": "ectPin(c);keepInView(c);if(useKey)"
+  },
+  {
+   "find": "setBox(viewAt(x,y,Math.max(next.w,14),Math.max(next.h,14)));showPins();",
+   "replace": "glideTo(viewAt(x,y,Math.max(next.w,14),Math.max(next.h,14)));"
+  },
+  {
+   "find": "setBox(camera.zoomAt(box,rate));showPins();\n }\n function wheel(e){\n  if(!box||e.ctrlKey||e.metaKey||e.shiftKey||!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;",
+   "replace": "glideTo(camera.zoomAt(glideTarget||box,rate),200);\n }\n let glideFrame=0,glideTarget=null;\n function stopGlide(){if(glideFrame){cancelAnimationFrame(glideFrame);glideFrame=0;}glideTarget=null;}\n function glideTo(target,ms=260){\n  stopGlide();if(!box)return;glideTarget=target;\n  if(matchMedia(\"(prefers-reduced-motion: reduce)\").matches){setBox(target);showPins();return;}\n  const from={...box},t0=performance.now(),ease=t=>1-Math.pow(1-t,3);\n  const step=now=>{const t=Math.min(1,(now-t0)/ms),k=ease(t);\n   setBox({x:from.x+(target.x-from.x)*k,y:from.y+(target.y-from.y)*k,w:from.w+(target.w-from.w)*k,h:from.h+(target.h-from.h)*k});\n   if(t<1)glideFrame=requestAnimationFrame(step);else{glideFrame=0;glideTarget=null;showPins();}};\n  glideFrame=requestAnimationFrame(step);\n }\n // 選んだピンが下のカードに隠れないよう、地図の上のほうへ寄せる\n function keepInView(p){\n  if(mobile()){const w=svg.closest(\".map-window\")||svg,r=w.getBoundingClientRect(),over=r.bottom-innerHeight+8;\n   if(over>0)scrollBy({top:Math.min(over,Math.max(0,r.top-64)),behavior:matchMedia(\"(prefers-reduced-motion: reduce)\").matches?\"auto\":\"smooth\"});}\n  if(!box||!p)return;const [x,y]=xy(p.lon,p.lat);\n  const top=mobile()?.34:.45,inX=x>box.x+box.w*.12&&x<box.x+box.w*.88,inY=y>box.y+box.h*.1&&y<box.y+box.h*(mobile()?.45:.6);\n  if(inX&&inY)return;\n  glideTo({...box,x:x-box.w/2,y:y-box.h*top});\n }\n function wheel(e){\n  if(!box||e.ctrlKey||e.metaKey||e.shiftKey||!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;"
+  },
+  {
+   "find": "  svg.addEventListener(\"pointerdown\",e=>{if(e.button!==0||!box)return;const pt=world(e.clientX,e.clientY);if(!pt)return;ignoreClick=false;pointer={id:e.pointerId,x:e.clientX,y:e.clientY,b:{...box},scale:svg.getScreenCTM().a,moved:false};});\n  svg.addEventListener(\"pointermove\",e=>{\n    if(!pointer||pointer.id!==e.pointerId)return;const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;\n    if(!pointer.moved&&Math.hypot(dx,dy)<6)return;\n    if(!pointer.moved){pointer.moved=true;svg.setPointerCapture(e.pointerId);}\n    const b=pointer.b;setBox({...b,x:b.x-dx/pointer.scale,y:b.y-dy/pointer.scale});\n  });\n  svg.addEventListener(\"pointerup\",()=>{ignoreClick=Boolean(pointer?.moved);pointer=null;if(ignoreClick)showPins();});\n  svg.addEventListener(\"pointercancel\",()=>{",
+   "replace": "  // 指1本で移動、2本でつまんで拡大縮小、すばやく2回タップで拡大\n  const touches=new Map();let pinch=null,lastTap=null;\n  const pinchStart=()=>{const [a,b]=[...touches.values()];const mid=world((a.x+b.x)/2,(a.y+b.y)/2);pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,b:{...box},mid,scale:svg.getScreenCTM().a};pointer=null;ignoreClick=true;};\n  svg.addEventListener(\"pointerdown\",e=>{\n   if(e.button!==0||!box)return;const pt=world(e.clientX,e.clientY);if(!pt)return;\n   touches.set(e.pointerId,{x:e.clientX,y:e.clientY});\n   if(touches.size===2){stopGlide();pinchStart();try{svg.setPointerCapture(e.pointerId);}catch{}return;}\n   if(touches.size>2)return;\n   stopGlide();ignoreClick=false;pointer={id:e.pointerId,x:e.clientX,y:e.clientY,b:{...box},scale:svg.getScreenCTM().a,moved:false};\n  });\n  svg.addEventListener(\"pointermove\",e=>{\n   if(touches.has(e.pointerId))touches.set(e.pointerId,{x:e.clientX,y:e.clientY});\n   if(pinch&&touches.size===2){\n    const [a,b]=[...touches.values()],dist=Math.hypot(a.x-b.x,a.y-b.y)||1,f=pinch.d/dist;\n    let next=camera.zoomAt(pinch.b,f,pinch.mid.x,pinch.mid.y);\n    const r=svg.getBoundingClientRect(),cx=((a.x+b.x)/2-r.left)/r.width,cy=((a.y+b.y)/2-r.top)/r.height;\n    next={...next,x:pinch.mid.x-cx*next.w,y:pinch.mid.y-cy*next.h};\n    setBox(next);return;\n   }\n   if(!pointer||pointer.id!==e.pointerId)return;const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;\n   if(!pointer.moved&&Math.hypot(dx,dy)<6)return;\n   if(!pointer.moved){pointer.moved=true;svg.setPointerCapture(e.pointerId);}\n   const b=pointer.b;setBox({...b,x:b.x-dx/pointer.scale,y:b.y-dy/pointer.scale});\n  });\n  const release=e=>{\n   touches.delete(e.pointerId);\n   if(pinch){if(touches.size<2){pinch=null;showPins();}if(!touches.size){pointer=null;}return;}\n   const moved=Boolean(pointer?.moved);ignoreClick=moved;pointer=null;if(moved){showPins();return;}\n   if(e.type===\"pointerup\"&&e.pointerType!==\"mouse\"&&!picking){\n    const now=performance.now();\n    if(lastTap&&now-lastTap.t<320&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<28){\n     lastTap=null;const p=world(e.clientX,e.clientY);if(p&&!e.target.closest(\".campus-marker\")){glideTo(camera.zoomAt(box,.5,p.x,p.y));}\n    }else lastTap={t:now,x:e.clientX,y:e.clientY};\n   }\n  };\n  svg.addEventListener(\"pointerup\",release);\n  svg.addEventListener(\"pointercancel\",e=>{touches.delete(e.pointerId);pinch=null;"
+  }
+ ]
+}
