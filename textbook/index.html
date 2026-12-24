@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>総合型・学校推薦型選抜 実践テキスト</title>
+<meta name="description" content="志望理由書や面接の準備で手が止まった高校生のための書き込み式テキスト。15分の下書きから始めて、自分の言葉に書き直す練習ができます。">
+<link rel="canonical" href="https://lp.p-quest.com/textbook">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Lp Sans";src:url(/textbook/fonts/regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Lp Sans";src:url(/textbook/fonts/bold.woff) format("woff");font-weight:700;font-display:swap}
+/* 色の役割：地=クリーム、面=白、主役=青緑、文字=墨、差し色=赤（いちばん押してほしいボタンだけ） */
+:root{--ground:#f9f5e9;--panel:#fff;--main:#164b57;--soft:#e6eeea;--ink:#20272b;--sub:#46545a;--accent:#a42c2e;
+--gap-s:12px;--gap-m:24px;--gap-l:40px;--gap-xl:clamp(64px,8vw,112px);--side:clamp(20px,5vw,72px);color-scheme:light}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--ground);color:var(--ink);font:400 16px/1.85 "Lp Sans","Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;letter-spacing:.02em;text-spacing-trim:trim-start;overflow-wrap:anywhere;line-break:strict}
+img{display:block;width:100%;height:auto}
+.wrap{max-width:1160px;margin-inline:auto;padding-inline:var(--side)}
+section{padding-top:var(--gap-xl)}
+p,figcaption,li,dd{word-break:auto-phrase}
+h1,h2,h3{font-weight:700;color:var(--main);font-feature-settings:"palt";word-break:keep-all}
+h1 span,h2 span{display:inline-block}
+h1{font-size:clamp(31px,3.7vw,46px);line-height:1.35;letter-spacing:.03em}
+h2{font-size:clamp(25px,3vw,36px);line-height:1.45;letter-spacing:.04em}
+h3{font-size:19px;line-height:1.6;letter-spacing:.04em}
+h2+*{margin-top:var(--gap-m)}
+.lead{max-width:38em}
+.nb{white-space:nowrap}
+.small{font-size:14px;line-height:1.75;color:var(--sub)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;min-width:240px;padding:12px 28px;border-radius:8px;font-weight:700;letter-spacing:.05em;text-decoration:none;border:2px solid var(--main);color:var(--main);background:var(--panel)}
+.btn.first{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{background:var(--soft)}.btn.first:hover{background:#87201f;border-color:#87201f}
+a{color:var(--main);text-underline-offset:.25em}
+a:focus-visible{outline:3px solid var(--main);outline-offset:4px}
+
+/* 最初の画面 */
+.hero{padding:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(28px,4vw,56px);align-items:center;padding-block:clamp(32px,5vw,72px)}
+.name{font-weight:700;color:var(--ink);font-size:17px;line-height:1.6;margin-bottom:var(--gap-m)}
+.hero .lead{margin-top:var(--gap-m)}.hero .btn{margin-top:var(--gap-l)}
+.shot{background:var(--main);padding:clamp(12px,2vw,28px);border-radius:12px}
+.shot img{border-radius:3px}
+
+/* 悩みから選ぶ */
+.worry{list-style:none;padding:0;display:grid;gap:var(--gap-s)}
+.worry li{background:var(--panel);border-radius:8px;padding:18px 24px;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,3fr) minmax(0,5fr);gap:4px var(--gap-m);align-items:center}
+.worry b{font-size:17px;line-height:1.6;color:var(--ink)}
+.worry .ch{font-weight:700;color:var(--main)}
+
+/* 三つの手順 */
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap-m)}
+.steps li{background:var(--soft);border-radius:8px;padding:28px 24px;display:grid;grid-template-rows:auto auto 1fr;gap:var(--gap-s)}
+.steps .n{font-size:17px;font-weight:700;color:var(--ink);line-height:1.4}
+
+/* 直す前と直した後 */
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap-m)}
+.pair>div{border-radius:8px;padding:28px;background:var(--panel)}
+.pair>.after{background:var(--main);color:#fff}.pair>.after h3{color:#fff}
+.pair h3{margin-bottom:var(--gap-s)}
+.why{margin-top:var(--gap-m);max-width:44em}.why h3{margin-bottom:4px}
+.task{margin-bottom:var(--gap-m);max-width:44em}
+
+/* 見本 */
+.pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap-l) var(--gap-m)}
+.pages figure{display:grid;grid-template-rows:auto auto 1fr auto;gap:var(--gap-s)}
+.pages img{aspect-ratio:1342/1895;background:#fff;border-radius:3px}
+.pages a.big{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+
+/* 中身 */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap-m);padding:0}
+.facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.facts dd{font-size:clamp(32px,4vw,46px);font-weight:700;color:var(--main);line-height:1.3;letter-spacing:.01em;white-space:nowrap}
+.facts dd span{font-size:.45em;margin-left:.15em}
+.facts dt{line-height:1.6}
+.parts{margin-top:var(--gap-l)!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap-m)}
+.parts>div{background:var(--panel);border-radius:8px;padding:28px}
+.parts ul{list-style:none;padding:0;margin-top:var(--gap-s)}
+.parts li{display:grid;grid-template-columns:4em minmax(0,1fr);line-height:1.65;padding-block:5px}
+.parts li span{font-weight:700;color:var(--main)}
+
+/* 買い方 */
+.buy{background:var(--panel);border-radius:12px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--gap-l)}
+.buy dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px var(--gap-m)}
+.buy dt{font-weight:700;color:var(--main)}
+.ask h3{margin-bottom:var(--gap-s)}.ask .btn{margin-top:var(--gap-m)}.buy dl+.btn{margin-top:var(--gap-m)}
+footer{margin-top:var(--gap-xl);background:var(--main);color:#fff;padding-block:40px;line-height:1.9}
+footer a{color:#fff;display:inline-block;padding-block:8px}footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:0 var(--gap-m);margin-top:var(--gap-s)}
+
+@media(max-width:800px){
+ .hero .wrap,.pair,.steps,.parts,.buy{grid-template-columns:minmax(0,1fr)}
+ .worry li{grid-template-columns:minmax(0,1fr);padding:18px 20px}
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pages{grid-template-columns:minmax(0,1fr);gap:56px}
+ .steps li{padding:24px 20px}
+ .pair>div,.parts>div{padding:24px 20px}
+}
+@media(max-width:480px){.btn{width:100%}.buy dl{grid-template-columns:minmax(0,1fr);gap:0}.buy dd{margin-bottom:14px}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero"><div class="wrap">
+ <div>
+  <p class="name">総合型・学校推薦型選抜 <span class="nb">実践テキスト</span></p>
+  <h1><span>志望理由書で</span><span>手が止まったら</span><span>15分の下書きから</span></h1>
+  <p class="lead">総合型選抜や学校推薦型選抜を受ける高校生のための、書き込み式テキストです。仮の下書きを作り、大学の授業や資料で確かめながら、<b>自分の言葉に書き直す</b>ところまで練習します。</p>
+  <a class="btn first" href="#mihon">見本の頁を見る</a>
+ </div>
+ <div class="shot"><img src="/textbook/img/hero.webp" width="1421" height="895" alt="課題図書のレポートを書き直す頁。練習問題と最初に書いたレポートの下に、書き直した答案が並んでいる" fetchpriority="high"></div>
+</div></section>
+
+<section><div class="wrap">
+ <h2><span>いまの悩みから</span><span>開く章を選べます</span></h2>
+ <ul class="worry">
+  <li><b>学びたいことが、まだ何も決まっていない</b><span class="ch">第2章 <span class="nb">22頁から</span></span><span>自分の関心を3行で言える</span></li>
+  <li><b>気になる大学はあるが、比べ方が分からない</b><span class="ch">第3章 <span class="nb">34頁から</span></span><span>2校の授業を並べて比べられる</span></li>
+  <li><b>志望理由が浅い、と言われた</b><span class="ch">第8章 <span class="nb">92頁から</span></span><span>自分だけの理由に書き直せる</span></li>
+  <li><b>表彰も役職もなく、書ける実績がない</b><span class="ch">第9章 <span class="nb">110頁から</span></span><span>試したことを一つ書ける</span></li>
+  <li><b>一般選抜の勉強と両立できるか心配だ</b><span class="ch">第7章 <span class="nb">78頁から</span></span><span>推薦に使う時間の上限を置ける</span></li>
+ </ul>
+</div></section>
+
+<section><div class="wrap">
+ <h2><span>完璧な一文を待たずに</span><span>書いて直します</span></h2>
+ <ol class="steps">
+  <li><span class="n">1 はじめ</span><h3>15〜30分で仮の形にする</h3><p>タイマーをかけ、鳴ったら途中でも手を止めます。分からない箇所には印をつけます。</p></li>
+  <li><span class="n">2 確かめる</span><h3>そのまま提出しない</h3><p>根拠と理由、大学とのつながりを確かめます。型に当てはめただけの文章は、誰が書いても似てしまうからです。</p></li>
+  <li><span class="n">3 書き直す</span><h3>止まったら材料を増やす</h3><p>2回直して進まなければ、授業計画を2校比べたり、新書を1章読んだりします。</p></li>
+ </ol>
+</div></section>
+
+<section><div class="wrap">
+ <h2><span>直す前と後が並ぶので</span><span>どこを直すかが分かります</span></h2>
+ <p class="task">151頁の練習から抜き出しました。課題は、若者の投票率についての<span class="nb">新書（架空）</span>を読み、自分の考えを600字以内で述べることです。</p>
+ <div class="pair">
+  <div><h3>最初に書いたレポート</h3><p>選挙の統計や意識調査が分かりやすく、自分の無知を反省した。若者一人ひとりが政治に関心を持ち、SNSで選挙の大切さを呼びかけるべきだ。</p></div>
+  <div class="after"><h3>書き直した答案の一部</h3><p>この見方では、選挙の大切さを呼びかけるだけでは、投票に行く人は増えにくいと私は考える。ただし、この本は国の選挙を扱い、市町村ごとの違いは調べていない。</p></div>
+ </div>
+ <div class="why"><h3>直す手がかり</h3><p>著者は「無関心だけではない」と書いたのに、関心を持とうという話に戻っている。</p></div>
+</div></section>
+
+<section id="mihon"><div class="wrap">
+ <h2>見本の頁</h2>
+ <div class="pages">
+  <figure><img src="/textbook/img/p004.webp" width="1342" height="1895" loading="lazy" alt="4頁の紙面。三つの鉄則と紙面の読み方、今日の1回目を決める記入欄"><h3>本書を使う三つの鉄則</h3><figcaption>最初に読む頁です。今日の1回目をいつ始めるかを、その場で書き込みます。</figcaption><a class="big" href="/textbook/img/p004.webp">4頁を大きく見る</a></figure>
+  <figure><img src="/textbook/img/p093.webp" width="1342" height="1895" loading="lazy" alt="93頁の紙面。先生と生徒の会話、二つの答えの比較、志望校の授業を書き込む表"><h3>書いた理由を面接でも話せるか</h3><figcaption>二つの答えを比べてから、志望校の授業を自分で調べて書き込みます。</figcaption><a class="big" href="/textbook/img/p093.webp">93頁を大きく見る</a></figure>
+  <figure><img src="/textbook/img/p151.webp" width="1342" height="1895" loading="lazy" alt="151頁の紙面。課題図書のレポートの直す前と後、自分の本で考える記入欄"><h3>課題図書のレポートを書き直す</h3><figcaption>書き直した答案を読んだあと、自分が読んだ本で同じ順に考えます。</figcaption><a class="big" href="/textbook/img/p151.webp">151頁を大きく見る</a></figure>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2><span>入試選びから面接まで</span><span>1冊で練習できます</span></h2>
+ <dl class="facts">
+  <div><dt>全体の分量</dt><dd>252<span>頁</span></dd></div>
+  <div><dt>本編</dt><dd>14<span>章</span></dd></div>
+  <div><dt>困ったときの付録</dt><dd>5<span>種類</span></dd></div>
+  <div><dt>入試や授業の例に<span class="nb">名前が出る大学</span></dt><dd>146<span>校</span></dd></div>
+ </dl>
+ <div class="parts">
+  <div><h3>考える土台</h3><ul><li><span>第1章</span>自分に合う入試を探そう</li><li><span>第2章</span>自己分析は身近な関心から</li><li><span>第3章</span>大学を1校だけで調べない</li><li><span>第4章</span>伝わらない原因を見つけよう</li></ul></div>
+  <div><h3>目的と学問</h3><ul><li><span>第5章</span>学部名から選ぶ前に</li><li><span>第6章</span>同じ経験から八つの問いを見つける</li><li><span>第7章</span>一般選抜と推薦を両立する</li></ul></div>
+  <div><h3>実践</h3><ul><li><span>第8章</span>志望理由を自分の言葉で書く</li><li><span>第9章</span>活動報告書・調査書・ポートフォリオ</li><li><span>第10章</span>小論文は「条件」を見つける</li><li><span>第11章</span>講義の内容から「次の問い」をつくる</li><li><span>第12章</span>伝える力と議論を進める力</li><li><span>第13章</span>面接・口頭試問</li></ul></div>
+  <div><h3>意図を読むと付録</h3><ul><li><span>第14章</span>募集要項から出題意図を推理する</li><li><span>終章</span>合否の先へ自分の車輪を回す</li><li><span>付録①</span>状態と残り期間で選ぶ</li><li><span>付録②</span>3段階添削の実況中継</li><li><span>付録③</span>日常の関心から大学へ</li><li><span>付録④</span>表現と深掘り質問</li><li><span>付録⑤</span>一般選抜との両立と親子の話し合い</li></ul></div>
+ </div>
+ <p class="lead" style="margin-top:var(--gap-m)">保護者の方には、候補の条件と費用を親子で並べて決める付録⑤があります。</p>
+</div></section>
+
+<section id="kaikata"><div class="wrap">
+ <div class="buy">
+  <div><h2>価格と買い方</h2>
+   <dl>
+    <dt>書名</dt><dd>総合型・学校推薦型選抜 <span class="nb">実践テキスト</span></dd>
+    <dt>大きさ</dt><dd>B5判 252頁</dd>
+    <dt>形</dt><dd>PDF（印刷して書き込めます）</dd>
+    <dt>価格</dt><dd><span class="nb">5,500円（税込）</span></dd>
+    <dt>発売日</dt><dd><span class="nb">2026年12月25日</span></dd>
+    <dt>買える場所</dt><dd>このページのみ</dd>
+    <dt>お届け</dt><dd>お支払いの確認後、<span class="nb">24時間以内</span>にメールでお送りします。</dd>
+    <dt>返品</dt><dd>商品の性質上、お客様の都合による返品と返金はお受けしていません。ファイルが開けない場合は、送り直すか返金します。</dd>
+    <dt>発行</dt><dd><span class="nb">株式会社PIVOT&amp;QUEST</span></dd>
+   </dl>
+   <a class="btn first" href="https://buy.stripe.com/14AaEY2E09bqa0vcWte7m0c">PDFの購入手続きへ進む</a></div>
+  <div class="ask"><h3>自分に合うか迷ったら</h3><p>学年と困っていることを添えて、LIGHTHOUSEの公式LINEで質問できます。</p><a class="btn" href="https://lin.ee/brTdUGs">LINEで質問する</a></div>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap"><p><b>株式会社PIVOT&amp;QUEST</b><br>茨城県つくば市<br>総合型選抜専門オンライン塾 LIGHTHOUSE を運営しています。</p>
+<ul><li><a href="https://lp.p-quest.com/">LIGHTHOUSEのサイトを見る</a></li><li><a href="mailto:info@p-quest.com">info@p-quest.com にメールする</a></li><li><a href="/tokusho#textbook">特定商取引法に基づく表記を見る</a></li></ul></div></footer>
+</body>
+</html>
