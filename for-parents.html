@@ -799,6 +799,7 @@
       const mobileMenu = document.getElementById('mobile-menu');
       const iconOpen = document.getElementById('menu-icon-open');
       const iconClose = document.getElementById('menu-icon-close');
+      if (!menuToggle || !mobileMenu || !iconOpen || !iconClose) return;
       const setMenu = (open) => {
         mobileMenu.classList.toggle('open', open);
         iconOpen.style.display = open ? 'none' : 'block';
