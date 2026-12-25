@@ -69,6 +69,11 @@ test('あとから支払いが確定しても送る', async () => {
   assert.equal(r.result, 'sent');
 });
 
+test('100%引きで0円の注文にも送る', async () => {
+  const r = await post(order({ payment_status: 'no_payment_required' }));
+  assert.deepEqual([r.result, r.mails.length], ['sent', 2]);
+});
+
 test('メールサーバーの不調なら500を返して再送を待つ', async () => {
   const r = await post(order(), { sendError: () => ({ code: 'ETIMEDOUT' }) });
   assert.deepEqual([r.status, r.mails.length], [500, 0]);

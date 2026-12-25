@@ -4,6 +4,9 @@ const SHOP = 'info@p-quest.com';
 const TOLERANCE_SEC = 300;
 const PAID_EVENTS = new Set(['checkout.session.completed', 'checkout.session.async_payment_succeeded']);
 
+// no_payment_required は、店が発行した100%引きのコードで0円になった注文。
+const SETTLED = new Set(['paid', 'no_payment_required']);
+
 // このリポジトリは公開されているため、PDFのリンクや鍵は環境変数にだけ置く。
 const REQUIRED = [
   'STRIPE_WEBHOOK_SECRET',
@@ -81,7 +84,7 @@ export function createHandler({ env, sendMail, log = console }) {
     const session = event.data?.object;
     if (!PAID_EVENTS.has(event.type)) return reply(200, 'ignored_event');
     if (session.payment_link !== env.TEXTBOOK_PAYMENT_LINK_ID) return reply(200, 'ignored_product');
-    if (session.payment_status !== 'paid') return reply(200, 'not_paid_yet');
+    if (!SETTLED.has(session.payment_status)) return reply(200, 'not_paid_yet');
 
     let sent = false;
     if (session.customer_details?.email) {
