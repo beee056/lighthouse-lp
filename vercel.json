@@ -1,6 +1,12 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "regions": ["hnd1"],
+  "functions": {
+    "api/textbook-delivery.mjs": {
+      "maxDuration": 60
+    }
+  },
   "redirects": [
     {
       "source": "/shindan",
