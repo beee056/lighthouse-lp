@@ -5,7 +5,7 @@
       "id": "waseda",
       "name": "早稲田大学",
       "officialUrl": "https://www.waseda.jp/inst/admission/undergraduate/application/",
-      "sourceHash": "72c5b4bce83cb4eb97a9ebf091893f5b57b4ade18e386647f6f87711d3c51a9e",
+      "sourceHash": "d84bfff74613aa77a12531f73ddc8665e3a1ea0c59ef8082d2df0574b9f3d44d",
       "programs": [
         {
           "name": "地域探究・貢献入試",
@@ -44,7 +44,7 @@
           "url": "https://www.waseda.jp/fsss/sss/applicants/admission/"
         },
         {
-          "name": "AO入試（4月入学）国内選考",
+          "name": "AO入学試験（4月入学）国内選考",
           "faculties": "国際教養学部",
           "capacity": "95名",
           "schedule": [
@@ -64,14 +64,14 @@
           "url": "https://www.waseda.jp/fire/sils/applicants/admission/"
         },
         {
-          "name": "AO入試（4月入学）国外選考",
+          "name": "AO入学試験（4月入学）国外選考",
           "faculties": "国際教養学部",
           "capacity": "100名",
           "schedule": [],
           "url": "https://www.waseda.jp/fire/sils/applicants/admission/"
         },
         {
-          "name": "AO入試（9月入学）",
+          "name": "AO入学試験（9月入学）",
           "faculties": "国際教養学部",
           "capacity": "150名",
           "schedule": [],
@@ -80,7 +80,7 @@
         {
           "name": "FACT選抜",
           "faculties": "人間科学部",
-          "capacity": "若干名",
+          "capacity": "",
           "schedule": [
             {
               "label": "出願期間",
@@ -102,7 +102,7 @@
           "url": "https://www.waseda.jp/fhum/hum/applicants/admission/"
         },
         {
-          "name": "総合型選抜Ⅲ群（スポーツ自己推薦入試）",
+          "name": "総合型選抜Ⅲ群（スポーツ自己推薦入学試験）",
           "faculties": "スポーツ科学部",
           "capacity": "60名",
           "schedule": [
@@ -118,9 +118,9 @@
           "url": "https://www.waseda.jp/fsps/sps/applicants/admissions/"
         },
         {
-          "name": "総合型選抜Ⅰ群（トップアスリート入試）",
+          "name": "総合型選抜Ⅰ群（トップアスリート入学試験）",
           "faculties": "スポーツ科学部",
-          "capacity": "若干名",
+          "capacity": "",
           "schedule": [
             {
               "label": "第1回事前セミナー申込期間",
@@ -134,9 +134,9 @@
           "url": "https://www.waseda.jp/fsps/sps/applicants/admissions/"
         },
         {
-          "name": "スポーツサポート歴入試",
+          "name": "スポーツサポート歴入学試験",
           "faculties": "スポーツ科学部",
-          "capacity": "若干名",
+          "capacity": "",
           "schedule": [
             {
               "label": "出願期間",
@@ -586,7 +586,7 @@
       "id": "chuo",
       "name": "中央大学",
       "officialUrl": "https://www.chuo-u.ac.jp/connect/admission/special/guide/",
-      "sourceHash": "52a81a5f03ecc00378e86f2ca7f828098f56078ac71aa7bac624fcb5e90434f5",
+      "sourceHash": "335f234f746ecba886f879374de871d3bef7e56e012adbf564276160d2f7afd4",
       "programs": [
         {
           "name": "チャレンジ入学試験",
@@ -595,10 +595,10 @@
           "schedule": [
             {
               "label": "出願期間",
-              "value": "2026年9月1日(火)10:00～9月7日(月)"
+              "value": "2026年9月1日(火)10:00～9月7日(月)(締切日消印有効)"
             },
             {
-              "label": "1次選考(書類選考)合格発表日",
+              "label": "1次選考(書類選考)合格発表",
               "value": "2026年10月16日(金)11:00～"
             },
             {
@@ -606,7 +606,7 @@
               "value": "2026年10月24日(土)"
             },
             {
-              "label": "合格発表日",
+              "label": "最終合格発表",
               "value": "2026年11月5日(木)11:00～"
             },
             {
@@ -879,7 +879,7 @@
       "id": "gakushuin",
       "name": "学習院大学",
       "officialUrl": "https://www.univ.gakushuin.ac.jp/admissions/faculty-exam/",
-      "sourceHash": "194df3b10b95ca09b083c7f9718ac4668944b8b2eb36a61ad3ec9268b6d45869",
+      "sourceHash": "f708e7edfeb634f830bb7c7d1b61e73e0f048cf6b82803c7b815685ddae1edfe",
       "programs": [
         {
           "name": "学校推薦型選抜（公募制）",
@@ -888,7 +888,7 @@
           "schedule": [
             {
               "label": "出願期間",
-              "value": "令和9（2027）年度 11月1日（土）～11月6日（木）"
+              "value": "令和9（2027）年度 11月1日（土）～11月5日（水）"
             },
             {
               "label": "第1次選考（書類選考）",
@@ -896,15 +896,11 @@
             },
             {
               "label": "最終選考",
-              "value": "令和9（2027）年度 12月6日（土）"
+              "value": "令和9（2027）年度 11月29日（土）～12月6日（土）（学部により異なる）"
             },
             {
               "label": "合格発表",
-              "value": "令和9（2027）年度 12月12日（金）"
-            },
-            {
-              "label": "入学手続締切",
-              "value": "令和9（2027）年度 12月27日（金）"
+              "value": "令和9（2027）年度 12月5日（金）～12月17日（水）（学部により異なる）"
             }
           ],
           "url": "https://www.univ.gakushuin.ac.jp/admissions/faculty-exam/recommendation-open/"
