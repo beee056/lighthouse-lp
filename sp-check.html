@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>sp-check</title>
+<style>
+body{font:13px/1.5 monospace;margin:8px;background:#fff;color:#111}
+#frames{display:flex;gap:16px;align-items:flex-start}
+iframe{border:1px solid #999;background:#fff}
+.lab{font:12px monospace;margin:2px 0}
+pre{white-space:pre-wrap;word-break:break-all}
+</style></head><body>
+<div id="frames"></div>
+<pre id="out"></pre>
+<script type="module">
+const PAGES = ["/", "/story", "/shop", "/for-parents", "/ao-sogo-taisaku", "/shibou-riyusho", "/tokusho", "/terms", "/privacy-policy", "/textbook/", "/tools/shindan", "/tools/shinro", "/tools/learning-style", "/tools/university-portal", "/universities", "/universities/all", "/universities/map", "/universities/calendar", "/universities/learning", "/universities/match", "/universities/saved", "/universities/F113310102984", "/universities/F113310103581", "/universities/F101110100010"];
+const q = new URLSearchParams(location.search);
+const out = document.getElementById('out');
+const log = s => { out.textContent += s + '\n'; };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+let budoux = null;
+try { const m = await import('https://esm.sh/budoux@0.6.4'); budoux = m.loadDefaultJapaneseParser(); } catch (e) { log('budoux unavailable'); }
+
+const SAFARI = q.get('safari') === '1';
+async function safariMode(win) {
+  // iPhoneのSafariは word-break:auto-phrase を知らないので、その指定を捨てた状態を再現する
+  const doc = win.document;
+  const strip = t => t.replace(/word-break\s*:\s*auto-phrase\s*(!important)?\s*;?/gi, '');
+  for (const st of [...doc.querySelectorAll('style')]) st.textContent = strip(st.textContent);
+  for (const l of [...doc.querySelectorAll('link[rel~="stylesheet"]')]) {
+    try {
+      const u = new URL(l.href, doc.baseURI);
+      if (u.origin !== location.origin) continue;
+      let t = await (await fetch(u)).text();
+      t = t.replace(/url\(\s*(['"]?)(?!data:|https?:|\/\/|#)([^'")]+)\1\s*\)/g, (m, q2, path) => `url("${new URL(path, u).href}")`);
+      const st = doc.createElement('style'); st.textContent = strip(t);
+      l.after(st); l.disabled = true;
+    } catch (e) {}
+  }
+  for (const el of [...doc.querySelectorAll('[style*="auto-phrase"]')]) el.style.wordBreak = '';
+  await sleep(400);
+}
+function noBar(win){try{const st=win.document.createElement('style');st.textContent='html{scrollbar-width:none!important}::-webkit-scrollbar,*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}body{scrollbar-width:none!important}';win.document.head.appendChild(st);}catch(e){}}
+function loadFrame(src, w, h) {
+  return new Promise(res => {
+    const f = document.createElement('iframe'); f.setAttribute('inert', ''); f.setAttribute('aria-hidden', 'true');
+    f.width = w; f.height = h; f.src = src;
+    f.onload = () => res(f);
+    document.getElementById('frames').appendChild(f);
+  });
+}
+
+const PUNCT_START = /^[、。，．,.)）」』】〕〉》！？!?：:；;ー〜…・％%]/;
+const OPEN_END = /[（(「『【〔〈《]$/;
+const ALNUM = /[A-Za-z0-9]/;
+const UNIT = /^[円名件年校人分時日月位%％点歳回本社冊]/;
+const KATA = /[\u30A0-\u30FF]/;
+
+function sel(el) {
+  let s = el.tagName.toLowerCase();
+  if (el.id) s += '#' + el.id;
+  if (el.classList.length) s += '.' + [...el.classList].slice(0, 2).join('.');
+  const p = el.parentElement;
+  if (p && p.tagName !== 'BODY') {
+    let ps = p.tagName.toLowerCase();
+    if (p.classList.length) ps += '.' + p.classList[0];
+    s = ps + '>' + s;
+  }
+  return s;
+}
+
+function shown(win, el, st) {
+  if (el.checkVisibility && !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false;
+  const r = el.getBoundingClientRect();
+  if (r.width < 2 || r.height < 2) return false;
+  let p = el.parentElement;
+  while (p && p !== win.document.documentElement) {
+    const s = st(p);
+    if (s.overflow !== 'visible' || s.overflowX !== 'visible' || s.overflowY !== 'visible' || (s.clipPath && s.clipPath !== 'none')) {
+      const pr = p.getBoundingClientRect();
+      if (pr.width < 4 || pr.height < 4) return false;
+      if (pr.right <= r.left || pr.left >= r.right || pr.bottom <= r.top || pr.top >= r.bottom) return false;
+    }
+    if (s.position === 'fixed') { const pr = p.getBoundingClientRect(); if (pr.left >= win.innerWidth - 1 || pr.right <= 1) return false; }
+    p = p.parentElement;
+  }
+  return true;
+}
+function analyze(win, W) {
+  const doc = win.document, sy = win.scrollY;
+  const res = [];
+  const cs = new Map();
+  const st = el => { let s = cs.get(el); if (!s) { s = win.getComputedStyle(el); cs.set(el, s); } return s; };
+  const sw = doc.documentElement.scrollWidth;
+  if (sw > W + 1) res.push(`HSCROLL page width ${sw}px`);
+  // overflow
+  const all = [...doc.body.querySelectorAll('*')];
+  const ovf = [];
+  for (const el of all) {
+    if (['SCRIPT','STYLE','NOSCRIPT','svg','path','BR'].includes(el.tagName)) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) continue;
+    if (!(r.left < W - 1 && r.right > W + 2) && !(r.left < -2 && r.right > 1)) continue;
+    const s = st(el);
+    if (s.visibility === 'hidden' || s.position === 'fixed' && (r.top > 812 || r.bottom < 0)) continue;
+    // inside an intentional scroll container?
+    let p = el.parentElement, scrolly = false, clipped = false;
+    while (p && p !== doc.body) {
+      const ps = st(p);
+      if (/(auto|scroll)/.test(ps.overflowX)) { scrolly = true; break; }
+      if (/(hidden|clip)/.test(ps.overflowX)) { const pr = p.getBoundingClientRect(); if (pr.right <= W + 1 && pr.left >= -1) { clipped = true; } }
+      p = p.parentElement;
+    }
+    if (scrolly) continue;
+    if (!shown(win, el, st)) continue;
+    const hasText = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) || el.tagName === 'IMG';
+    if (!hasText) continue;
+    ovf.push(`OVF${clipped ? '(切れ)' : ''} y=${Math.round(r.top + sy)} L${Math.round(r.left)} R${Math.round(r.right)} ${sel(el)} "${(el.textContent || el.alt || '').trim().slice(0, 30)}"`);
+  }
+  res.push(...ovf.slice(0, 12));
+  if (ovf.length > 12) res.push(`OVF ...+${ovf.length - 12}`);
+
+  // lines
+  const blockOf = new Map();
+  const isBlock = el => { const d = st(el).display; return !(d === 'inline' || d === 'contents'); };
+  const findBlock = n => { let e = n.parentElement; while (e && !isBlock(e)) e = e.parentElement; return e; };
+  const tw = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
+    acceptNode(n) {
+      if (n.nodeType === 1) { return ['SCRIPT','STYLE','NOSCRIPT','svg','TEMPLATE','SELECT','TEXTAREA'].includes(n.tagName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  const blocks = new Map(); // block -> seq
+  let n, budget = 80000;
+  const range = doc.createRange();
+  while ((n = tw.nextNode()) && budget > 0) {
+    if (n.nodeType === 1) {
+      if (n.tagName === 'BR') { const b = findBlock(n); if (b && blocks.has(b)) blocks.get(b).push({ br: true }); }
+      continue;
+    }
+    const t = n.textContent;
+    if (!t.trim()) { const b = findBlock(n); if (b && blocks.has(b)) blocks.get(b).push({ sp: true }); continue; }
+    const b = findBlock(n); if (!b) continue;
+    const s = st(n.parentElement);
+    if (s.visibility === 'hidden') continue;
+    if (!blocks.has(b)) blocks.set(b, []);
+    const seq = blocks.get(b);
+    const fs = parseFloat(s.fontSize);
+    for (let i = 0; i < t.length; i++) {
+      const ch = t[i];
+      if (/\s/.test(ch)) { seq.push({ sp: true }); continue; }
+      budget--;
+      range.setStart(n, i); range.setEnd(n, i + 1);
+      const rs = range.getClientRects();
+      if (!rs.length) continue;
+      const r = rs[rs.length - 1];
+      if (r.width === 0) continue;
+      seq.push({ ch, top: r.top, left: r.left, h: r.height, fs });
+    }
+  }
+  const brk = [];
+  let small = 0;
+  for (const [b, seq] of blocks) {
+    const tag = b.tagName;
+    if (!shown(win, b, st)) continue;
+    const lines = []; let cur = null, gap = null;
+    for (const it of seq) {
+      if (it.sp || it.br) { if (cur) { cur.gapAfter = cur.gapAfter || (it.br ? 'br' : 'sp'); } continue; }
+      if (cur && it.top > cur.top + cur.h * 0.6) {
+        lines.push(cur); cur = null;
+      }
+      if (!cur) { cur = { text: '', top: it.top, h: it.h, left: it.left, fs: it.fs, gapBefore: lines.length ? lines[lines.length - 1].gapAfter : null }; }
+      else if (cur.gapAfter) { cur.text += ' '; cur.gapAfter = null; }
+      cur.text += it.ch; cur.fs = Math.max(cur.fs, it.fs);
+    }
+    if (cur) lines.push(cur);
+    if (!lines.length) continue;
+    const vis = lines.filter(l => l.left < W && l.left >= -2);
+    if (!vis.length) continue;
+    if (lines[0].fs < 11.5 && lines.some(l => /[^\s\d]/.test(l.text))) small++;
+    const head = /^H[1-4]$/.test(tag) || lines[0].fs >= 17;
+    const full = lines.map(l => l.text).join('');
+    let bounds = null;
+    if (head && budoux && /[\u3040-\u30FF\u4E00-\u9FFF]/.test(full)) {
+      try { bounds = new Set(); let acc = 0; for (const c of budoux.parse(full.replace(/ /g, ''))) { acc += c.length; bounds.add(acc); } } catch (e) { bounds = null; }
+    }
+    let pos = 0;
+    for (let i = 0; i < lines.length; i++) {
+      const L = lines[i], prev = lines[i - 1];
+      const y = Math.round(L.top + sy);
+      pos += L.text.replace(/ /g, '').length;
+      if (!prev) continue;
+      const pe = prev.text.slice(-8), ls = L.text.slice(0, 8);
+      const forced = L.gapBefore === 'br';
+      const ctx = `"${pe}|${ls}"`;
+      const sp = L.gapBefore === 'sp' || forced;
+      if (PUNCT_START.test(L.text)) brk.push(`BR 行頭約物 y=${y} ${sel(b)} ${ctx}`);
+      else if (OPEN_END.test(prev.text)) brk.push(`BR 行末括弧 y=${y} ${sel(b)} ${ctx}`);
+      else if (!sp && ALNUM.test(prev.text.slice(-1)) && ALNUM.test(L.text[0])) brk.push(`BR 英数分断 y=${y} ${sel(b)} ${ctx}`);
+      else if (!sp && /[0-9]$/.test(prev.text) && UNIT.test(L.text)) brk.push(`BR 数字と単位 y=${y} ${sel(b)} ${ctx}`);
+      else if (head && !sp && bounds) {
+        const p0 = pos - L.text.replace(/ /g, '').length;
+        if (!bounds.has(p0)) brk.push(`BR 見出し語中 y=${y} ${sel(b)} ${ctx}`);
+      }
+      const len = L.text.replace(/\s/g, '').length;
+      const nextForced = lines[i + 1] && lines[i + 1].gapBefore === 'br';
+      if (len <= 2 && (i === lines.length - 1 || nextForced) && !forced) brk.push(`BR 短い行(${len}字) y=${y} ${sel(b)} ${ctx}`);
+    }
+  }
+  res.push(...brk);
+  if (small) res.push(`SMALL ${small} blocks <11.5px`);
+  return res;
+}
+
+async function runCheck() {
+  const widths = (q.get('w') || '375,390').split(',').map(Number);
+  const start = +(q.get('from') || 0), cnt = +(q.get('n') || PAGES.length);
+  const list = PAGES.slice(start, start + cnt);
+  log(`START ${list.length} pages x ${widths}${SAFARI ? ' (Safari再現)' : ''}`);
+  for (const p of list) {
+    for (const W of widths) {
+      document.getElementById('frames').innerHTML = '';
+      const f = await loadFrame(p, W, 812);
+      const win = f.contentWindow; noBar(win); if (SAFARI) await safariMode(win);
+      try { await win.document.fonts.ready; } catch (e) {}
+      await sleep(+(q.get('wait') || 2200));
+      let r;
+      try { r = analyze(win, win.document.documentElement.clientWidth); if (win.document.documentElement.clientWidth !== W) r.unshift('VW ' + win.document.documentElement.clientWidth); } catch (e) { r = ['ERR ' + e.message]; }
+      log(`## ${p} @${W} (${r.length})`);
+      for (const x of r) log('  ' + x);
+    }
+  }
+  document.getElementById('frames').innerHTML = '';
+  log('DONE');
+}
+
+async function runShot() {
+  // ?shot=/path&w=375&y=1200[&mark=css][&shot2=/path&y2=..&w2=..&mark2=..]
+  const items = [];
+  for (const k of ['', '2']) { const p = q.get('shot' + k); if (p) items.push({ p, w: +(q.get('w' + k) || 375), y: +(q.get('y' + k) || 0), mark: q.get('mark' + k) }); }
+  for (const it of items) {
+    const box = document.createElement('div');
+    const lab = document.createElement('div'); lab.className = 'lab'; lab.textContent = `${it.p}  ${it.w}px`;
+    box.appendChild(lab);
+    document.getElementById('frames').appendChild(box);
+    const f = await new Promise(res => { const f = document.createElement('iframe'); f.setAttribute('inert', ''); f.setAttribute('aria-hidden', 'true'); f.width = it.w; f.height = +(q.get('h') || 740); f.src = it.p; f.onload = () => res(f); box.appendChild(f); });
+    const win = f.contentWindow; noBar(win); if (SAFARI) await safariMode(win);
+    try { await win.document.fonts.ready; } catch (e) {}
+    await sleep(1500);
+    win.scrollTo(0, Math.max(0, it.y - 120));
+    if (it.mark) { try { win.document.querySelectorAll(it.mark).forEach(e => { e.style.outline = '3px solid #e00'; e.style.outlineOffset = '1px'; }); } catch (e) {} }
+  }
+  await sleep(1200);
+  for (const f of document.querySelectorAll('iframe')) { /* nudge lazy content */ }
+  log('SHOT READY');
+}
+
+async function runStrip() {
+  // ?strip=/path&w=375&from=0&n=3&h=760
+  const p = q.get('strip'), w = +(q.get('w') || 375), h = +(q.get('h') || 760), from = +(q.get('from') || 0), n = +(q.get('n') || 3);
+  const frames = document.getElementById('frames');
+  const jobs = [];
+  for (let i = 0; i < n; i++) {
+    const box = document.createElement('div');
+    const lab = document.createElement('div'); lab.className = 'lab'; lab.textContent = `${p} ${w}px #${from + i + 1}`;
+    box.appendChild(lab); frames.appendChild(box);
+    jobs.push(new Promise(res => { const f = document.createElement('iframe'); f.setAttribute('inert', ''); f.setAttribute('aria-hidden', 'true'); f.width = w; f.height = h; f.src = p; f.onload = async () => { const win = f.contentWindow; noBar(win); if (SAFARI) await safariMode(win); try { await win.document.fonts.ready; } catch (e) {} await sleep(1200); const y = (from + i) * (h - 40); win.scrollTo(0, y); await sleep(900); win.scrollTo(0, y); lab.textContent += ` y=${y} / ${win.document.documentElement.scrollHeight}`; res(); }; box.appendChild(f); }));
+  }
+  await Promise.all(jobs); await sleep(800);
+  log('STRIP READY');
+}
+if (q.get('strip')) runStrip(); else if (q.get('shot')) runShot(); else if (q.get('run')) runCheck(); else log('add ?run=1 or ?shot=/path');
+</script>
+</body></html>
