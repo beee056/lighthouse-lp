@@ -20,7 +20,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 let budoux = null;
 try { const m = await import('https://esm.sh/budoux@0.6.4'); budoux = m.loadDefaultJapaneseParser(); } catch (e) { log('budoux unavailable'); }
 
-function noBar(win){try{const st=win.document.createElement('style');st.textContent='html{scrollbar-width:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!important}';win.document.head.appendChild(st);}catch(e){}}
+function noBar(win){try{const st=win.document.createElement('style');st.textContent='html{scrollbar-width:none!important}::-webkit-scrollbar,*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}body{scrollbar-width:none!important}';win.document.head.appendChild(st);}catch(e){}}
 function loadFrame(src, w, h) {
   return new Promise(res => {
     const f = document.createElement('iframe');
