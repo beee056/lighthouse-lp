@@ -15,33 +15,56 @@
 
   <!-- JSON-LD 構造化データ (SEO/AIO対策) -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "EducationalOrganization",
-    "name": "LIGHTHOUSE",
-    "url": "https://lp.p-quest.com/",
-    "logo": "https://lp.p-quest.com/logo.png",
-    "description": "経験や関心を、学問・研究・社会との接点へつなぎ、自分の選択を言葉にする。問いを起点にした総合型選抜（旧AO入試）専門の個別コーチング塾。",
-    "parentOrganization": {
-      "@type": "Organization",
-      "name": "株式会社PIVOT&QUEST",
-      "url": "https://p-quest.com/"
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "LIGHTHOUSE",
+  "url": "https://lp.p-quest.com/",
+  "logo": "https://lp.p-quest.com/logo.png",
+  "description": "経験や関心を、学問・研究・社会との接点へつなぎ、自分の選択を言葉にする。問いを起点にした総合型選抜（旧AO入試）専門の個別コーチング塾。",
+  "parentOrganization": {
+    "@type": "Organization",
+    "@id": "https://p-quest.com/#organization",
+    "name": "株式会社PIVOT&QUEST",
+    "url": "https://p-quest.com/"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "つくば市",
+    "addressRegion": "茨城県"
+  },
+  "founder": {
+    "@type": "Person",
+    "@id": "https://p-quest.com/#founder",
+    "name": "田邊 勇人",
+    "alternateName": "ちーず",
+    "jobTitle": "代表取締役",
+    "url": "https://p-quest.com/profile.html",
+    "worksFor": {
+      "@id": "https://p-quest.com/#organization"
     },
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "つくば市",
-      "addressRegion": "茨城県"
-    },
-    "founder": {
-      "@type": "Person",
-      "name": "田邊 勇人"
-    },
-    "offers": {
-      "@type": "Offer",
-      "name": "総合型選抜専門オンライン指導プログラム"
+    "sameAs": [
+      "https://note.com/veintiuno",
+      "https://x.com/cheese_edu",
+      "https://www.youtube.com/@cheese_edu0",
+      "https://www.instagram.com/cheese_edu0/",
+      "https://www.threads.com/@cheese_edu0"
+    ]
+  },
+  "@id": "https://lp.p-quest.com/#organization",
+  "image": "https://lp.p-quest.com/og-lighthouse.png",
+  "email": "info@p-quest.com",
+  "areaServed": "JP",
+  "hasOfferCatalog": {
+    "@id": "https://lp.p-quest.com/shop#catalog"
+  },
+  "subjectOf": [
+    {
+      "@id": "https://lp.p-quest.com/story#article"
     }
-  }
-  </script>
+  ]
+}
+</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
