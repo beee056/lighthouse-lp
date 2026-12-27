@@ -235,6 +235,20 @@ async function runShot() {
   log('SHOT READY');
 }
 
-if (q.get('shot')) runShot(); else if (q.get('run')) runCheck(); else log('add ?run=1 or ?shot=/path');
+async function runStrip() {
+  // ?strip=/path&w=375&from=0&n=3&h=760
+  const p = q.get('strip'), w = +(q.get('w') || 375), h = +(q.get('h') || 760), from = +(q.get('from') || 0), n = +(q.get('n') || 3);
+  const frames = document.getElementById('frames');
+  const jobs = [];
+  for (let i = 0; i < n; i++) {
+    const box = document.createElement('div');
+    const lab = document.createElement('div'); lab.className = 'lab'; lab.textContent = `${p} ${w}px #${from + i + 1}`;
+    box.appendChild(lab); frames.appendChild(box);
+    jobs.push(new Promise(res => { const f = document.createElement('iframe'); f.width = w; f.height = h; f.src = p; f.onload = async () => { const win = f.contentWindow; noBar(win); try { await win.document.fonts.ready; } catch (e) {} await sleep(1200); const y = (from + i) * (h - 40); win.scrollTo(0, y); await sleep(900); win.scrollTo(0, y); lab.textContent += ` y=${y} / ${win.document.documentElement.scrollHeight}`; res(); }; box.appendChild(f); }));
+  }
+  await Promise.all(jobs); await sleep(800);
+  log('STRIP READY');
+}
+if (q.get('strip')) runStrip(); else if (q.get('shot')) runShot(); else if (q.get('run')) runCheck(); else log('add ?run=1 or ?shot=/path');
 </script>
 </body></html>
