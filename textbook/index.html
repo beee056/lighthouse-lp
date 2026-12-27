@@ -99,6 +99,14 @@ footer a{color:#fff;display:inline-block;padding-block:8px}footer ul{list-style:
  .pair>div,.parts>div{padding:24px 20px}
 }
 @media(max-width:480px){.btn{width:100%}.buy dl{grid-template-columns:minmax(0,1fr);gap:0}.buy dd{margin-bottom:14px}}
+/* ===== 文節改行 (2026-12-27 スマホ表示の直し) =====
+   見出し・表・一覧・短いラベルは phrase-build/apply.py が文節の切れ目に wbr を入れ、
+   その文字のかたまりを span.pw で包んでいる。keep-all でその切れ目だけで折り返す
+   (iPhone の Safari は auto-phrase を使えないため)。入りきらない語だけ anywhere で折る。
+   JavaScript で後から作る文には効かせない (切れ目が入っていないため)。 */
+.pw{word-break:keep-all;overflow-wrap:anywhere}
+/* 本文の「22,000円」「48時間」のような数字と単位、かっこを含む短い文節は、行をまたいで分けない */
+.pw-n{white-space:nowrap}
 </style>
 <!-- seo-aio-1227 -->
 <script type="application/ld+json">
@@ -133,90 +141,90 @@ footer a{color:#fff;display:inline-block;padding-block:8px}footer ul{list-style:
 <section class="hero"><div class="wrap">
  <div>
   <p class="name">総合型・学校推薦型選抜 <span class="nb">実践テキスト</span></p>
-  <h1><span>志望理由書で</span><span>手が止まったら</span><span>15分の下書きから</span></h1>
+  <h1><span><span class="pw">志望理由書で</span></span><span><span class="pw">手が<wbr>止まったら</span></span><span><span class="pw">15分の<wbr>下書きから</span></span></h1>
   <p class="lead">総合型選抜や学校推薦型選抜を受ける高校生のための、書き込み式テキストです。仮の下書きを作り、大学の授業や資料で確かめながら、<b>自分の言葉に書き直す</b>ところまで練習します。</p>
-  <a class="btn first" href="#mihon">見本の頁を見る</a>
+  <a class="btn first" href="#mihon"><span class="pw">見本の<wbr>頁を<wbr>見る</span></a>
  </div>
  <div class="shot"><img src="/textbook/img/hero.webp" width="1421" height="895" alt="課題図書のレポートを書き直す頁。練習問題と最初に書いたレポートの下に、書き直した答案が並んでいる" fetchpriority="high"></div>
 </div></section>
 
 <section><div class="wrap">
- <h2><span>いまの悩みから</span><span>開く章を選べます</span></h2>
+ <h2><span><span class="pw">いまの<wbr>悩みから</span></span><span><span class="pw">開く<wbr>章を<wbr>選べます</span></span></h2>
  <ul class="worry">
-  <li><b>学びたいことが、まだ何も決まっていない</b><span class="ch">第2章 <span class="nb">22頁から</span></span><span>自分の関心を3行で言える</span></li>
-  <li><b>気になる大学はあるが、比べ方が分からない</b><span class="ch">第3章 <span class="nb">34頁から</span></span><span>2校の授業を並べて比べられる</span></li>
-  <li><b>志望理由が浅い、と言われた</b><span class="ch">第8章 <span class="nb">92頁から</span></span><span>自分だけの理由に書き直せる</span></li>
-  <li><b>表彰も役職もなく、書ける実績がない</b><span class="ch">第9章 <span class="nb">110頁から</span></span><span>試したことを一つ書ける</span></li>
-  <li><b>一般選抜の勉強と両立できるか心配だ</b><span class="ch">第7章 <span class="nb">78頁から</span></span><span>推薦に使う時間の上限を置ける</span></li>
+  <li><b><span class="pw">学びたいことが、<wbr>まだ<wbr>何も<wbr>決まっていない</span></b><span class="ch"><span class="pw">第2章 </span><span class="nb"><span class="pw">22頁から</span></span></span><span><span class="pw">自分の<wbr>関心を<wbr>3行で<wbr>言える</span></span></li>
+  <li><b><span class="pw">気に<wbr>なる<wbr>大学は<wbr>あるが、<wbr>比べ方が<wbr>分からない</span></b><span class="ch"><span class="pw">第3章 </span><span class="nb"><span class="pw">34頁から</span></span></span><span><span class="pw">2校の<wbr>授業を<wbr>並べて<wbr>比べられる</span></span></li>
+  <li><b><span class="pw">志望理由が<wbr>浅い、と<wbr>言われた</span></b><span class="ch"><span class="pw">第8章 </span><span class="nb"><span class="pw">92頁から</span></span></span><span><span class="pw">自分だけの<wbr>理由に<wbr>書き直せる</span></span></li>
+  <li><b><span class="pw">表彰も<wbr>役職も<wbr>なく、<wbr>書ける<wbr>実績が<wbr>ない</span></b><span class="ch"><span class="pw">第9章 </span><span class="nb"><span class="pw">110頁から</span></span></span><span><span class="pw">試した<wbr>ことを<wbr>一つ<wbr>書ける</span></span></li>
+  <li><b><span class="pw">一般選抜の<wbr>勉強と<wbr>両立できるか<wbr>心配だ</span></b><span class="ch"><span class="pw">第7章 </span><span class="nb"><span class="pw">78頁から</span></span></span><span><span class="pw">推薦に<wbr>使う<wbr>時間の<wbr>上限を<wbr>置ける</span></span></li>
  </ul>
 </div></section>
 
 <section><div class="wrap">
- <h2><span>完璧な一文を待たずに</span><span>書いて直します</span></h2>
+ <h2><span><span class="pw">完璧な<wbr>一文を<wbr>待たずに</span></span><span><span class="pw">書いて<wbr>直します</span></span></h2>
  <ol class="steps">
-  <li><span class="n">1 はじめ</span><h3>15〜30分で仮の形にする</h3><p>タイマーをかけ、鳴ったら途中でも手を止めます。分からない箇所には印をつけます。</p></li>
-  <li><span class="n">2 確かめる</span><h3>そのまま提出しない</h3><p>根拠と理由、大学とのつながりを確かめます。型に当てはめただけの文章は、誰が書いても似てしまうからです。</p></li>
-  <li><span class="n">3 書き直す</span><h3>止まったら材料を増やす</h3><p>2回直して進まなければ、授業計画を2校比べたり、新書を1章読んだりします。</p></li>
+  <li><span class="n"><span class="pw">1 はじめ</span></span><h3><span class="pw">15〜30分で<wbr>仮の<wbr>形に<wbr>する</span></h3><p><span class="pw">タイマーを<wbr>かけ、<wbr>鳴ったら<wbr>途中でも<wbr>手を<wbr>止めます。<wbr>分からない<wbr>箇所には<wbr>印を<wbr>つけます。</span></p></li>
+  <li><span class="n"><span class="pw">2 確かめる</span></span><h3><span class="pw">そのまま<wbr>提出しない</span></h3><p><span class="pw">根拠と<wbr>理由、<wbr>大学との<wbr>つながりを<wbr>確かめます。<wbr>型に<wbr>当てはめただけの<wbr>文章は、<wbr>誰が<wbr>書いても<wbr>似てしまうからです。</span></p></li>
+  <li><span class="n"><span class="pw">3 書き直す</span></span><h3><span class="pw">止まったら<wbr>材料を<wbr>増やす</span></h3><p><span class="pw"><span class="pw-n">2回</span>直して<wbr>進まなければ、<wbr>授業計画を<wbr><span class="pw-n">2校</span><wbr>比べたり、<wbr>新書を<wbr>1章読んだりします。</span></p></li>
  </ol>
 </div></section>
 
 <section><div class="wrap">
- <h2><span>直す前と後が並ぶので</span><span>どこを直すかが分かります</span></h2>
+ <h2><span><span class="pw">直す前と<wbr>後が<wbr>並ぶので</span></span><span><span class="pw">どこを<wbr>直すかが<wbr>分かります</span></span></h2>
  <p class="task">151頁の練習から抜き出しました。課題は、若者の投票率についての<span class="nb">新書（架空）</span>を読み、自分の考えを600字以内で述べることです。</p>
  <div class="pair">
-  <div><h3>最初に書いたレポート</h3><p>選挙の統計や意識調査が分かりやすく、自分の無知を反省した。若者一人ひとりが政治に関心を持ち、SNSで選挙の大切さを呼びかけるべきだ。</p></div>
-  <div class="after"><h3>書き直した答案の一部</h3><p>この見方では、選挙の大切さを呼びかけるだけでは、投票に行く人は増えにくいと私は考える。ただし、この本は国の選挙を扱い、市町村ごとの違いは調べていない。</p></div>
+  <div><h3><span class="pw">最初に<wbr>書いた<wbr>レポート</span></h3><p>選挙の統計や意識調査が分かりやすく、自分の無知を反省した。若者一人ひとりが政治に関心を持ち、SNSで選挙の大切さを呼びかけるべきだ。</p></div>
+  <div class="after"><h3><span class="pw">書き直した<wbr>答案の<wbr>一部</span></h3><p>この見方では、選挙の大切さを呼びかけるだけでは、投票に行く人は増えにくいと私は考える。ただし、この本は国の選挙を扱い、市町村ごとの違いは調べていない。</p></div>
  </div>
- <div class="why"><h3>直す手がかり</h3><p>著者は「無関心だけではない」と書いたのに、関心を持とうという話に戻っている。</p></div>
+ <div class="why"><h3><span class="pw">直す手が<wbr>かり</span></h3><p>著者は「無関心だけではない」と書いたのに、関心を持とうという話に戻っている。</p></div>
 </div></section>
 
 <section id="mihon"><div class="wrap">
- <h2>見本の頁</h2>
+ <h2><span class="pw">見本の頁</span></h2>
  <div class="pages">
-  <figure><img src="/textbook/img/p004.webp" width="1342" height="1895" loading="lazy" alt="4頁の紙面。三つの鉄則と紙面の読み方、今日の1回目を決める記入欄"><h3>本書を使う三つの鉄則</h3><figcaption>最初に読む頁です。今日の1回目をいつ始めるかを、その場で書き込みます。</figcaption><a class="big" href="/textbook/img/p004.webp">4頁を大きく見る</a></figure>
-  <figure><img src="/textbook/img/p093.webp" width="1342" height="1895" loading="lazy" alt="93頁の紙面。先生と生徒の会話、二つの答えの比較、志望校の授業を書き込む表"><h3>書いた理由を面接でも話せるか</h3><figcaption>二つの答えを比べてから、志望校の授業を自分で調べて書き込みます。</figcaption><a class="big" href="/textbook/img/p093.webp">93頁を大きく見る</a></figure>
-  <figure><img src="/textbook/img/p151.webp" width="1342" height="1895" loading="lazy" alt="151頁の紙面。課題図書のレポートの直す前と後、自分の本で考える記入欄"><h3>課題図書のレポートを書き直す</h3><figcaption>書き直した答案を読んだあと、自分が読んだ本で同じ順に考えます。</figcaption><a class="big" href="/textbook/img/p151.webp">151頁を大きく見る</a></figure>
+  <figure><img src="/textbook/img/p004.webp" width="1342" height="1895" loading="lazy" alt="4頁の紙面。三つの鉄則と紙面の読み方、今日の1回目を決める記入欄"><h3><span class="pw">本書を<wbr>使う<wbr>三つの<wbr>鉄則</span></h3><figcaption><span class="pw">最初に<wbr>読む頁です。<wbr>今日の<wbr>1回目を<wbr>いつ<wbr>始めるかを、<wbr>その<wbr>場で<wbr>書き込みます。</span></figcaption><a class="big" href="/textbook/img/p004.webp">4頁を大きく見る</a></figure>
+  <figure><img src="/textbook/img/p093.webp" width="1342" height="1895" loading="lazy" alt="93頁の紙面。先生と生徒の会話、二つの答えの比較、志望校の授業を書き込む表"><h3><span class="pw">書いた<wbr>理由を<wbr>面接でも<wbr>話せるか</span></h3><figcaption><span class="pw">二つの<wbr>答えを<wbr>比べてから、<wbr>志望校の<wbr>授業を<wbr>自分で<wbr>調べて<wbr>書き込みます。</span></figcaption><a class="big" href="/textbook/img/p093.webp">93頁を大きく見る</a></figure>
+  <figure><img src="/textbook/img/p151.webp" width="1342" height="1895" loading="lazy" alt="151頁の紙面。課題図書のレポートの直す前と後、自分の本で考える記入欄"><h3><span class="pw">課題図書の<wbr>レポートを<wbr>書き直す</span></h3><figcaption><span class="pw">書き直した<wbr>答案を<wbr>読んだ<wbr>あと、<wbr>自分が<wbr>読んだ<wbr>本で<wbr>同じ順に<wbr>考えます。</span></figcaption><a class="big" href="/textbook/img/p151.webp">151頁を大きく見る</a></figure>
  </div>
 </div></section>
 
 <section><div class="wrap">
- <h2><span>入試選びから面接まで</span><span>1冊で練習できます</span></h2>
+ <h2><span><span class="pw">入試選びから<wbr>面接まで</span></span><span><span class="pw">1冊で<wbr>練習できます</span></span></h2>
  <dl class="facts">
-  <div><dt>全体の分量</dt><dd>252<span>頁</span></dd></div>
-  <div><dt>本編</dt><dd>14<span>章</span></dd></div>
-  <div><dt>困ったときの付録</dt><dd>5<span>種類</span></dd></div>
-  <div><dt>入試や授業の例に<span class="nb">名前が出る大学</span></dt><dd>146<span>校</span></dd></div>
+  <div><dt><span class="pw">全体の<wbr>分量</span></dt><dd>252<span><span class="pw">頁</span></span></dd></div>
+  <div><dt><span class="pw">本編</span></dt><dd>14<span><span class="pw">章</span></span></dd></div>
+  <div><dt><span class="pw">困った<wbr>ときの<wbr>付録</span></dt><dd>5<span><span class="pw">種類</span></span></dd></div>
+  <div><dt><span class="pw">入試や<wbr>授業の<wbr>例に</span><span class="nb"><span class="pw">名前が<wbr>出る<wbr>大学</span></span></dt><dd>146<span><span class="pw">校</span></span></dd></div>
  </dl>
  <div class="parts">
-  <div><h3>考える土台</h3><ul><li><span>第1章</span>自分に合う入試を探そう</li><li><span>第2章</span>自己分析は身近な関心から</li><li><span>第3章</span>大学を1校だけで調べない</li><li><span>第4章</span>伝わらない原因を見つけよう</li></ul></div>
-  <div><h3>目的と学問</h3><ul><li><span>第5章</span>学部名から選ぶ前に</li><li><span>第6章</span>同じ経験から八つの問いを見つける</li><li><span>第7章</span>一般選抜と推薦を両立する</li></ul></div>
-  <div><h3>実践</h3><ul><li><span>第8章</span>志望理由を自分の言葉で書く</li><li><span>第9章</span>活動報告書・調査書・ポートフォリオ</li><li><span>第10章</span>小論文は「条件」を見つける</li><li><span>第11章</span>講義の内容から「次の問い」をつくる</li><li><span>第12章</span>伝える力と議論を進める力</li><li><span>第13章</span>面接・口頭試問</li></ul></div>
-  <div><h3>意図を読むと付録</h3><ul><li><span>第14章</span>募集要項から出題意図を推理する</li><li><span>終章</span>合否の先へ自分の車輪を回す</li><li><span>付録①</span>状態と残り期間で選ぶ</li><li><span>付録②</span>3段階添削の実況中継</li><li><span>付録③</span>日常の関心から大学へ</li><li><span>付録④</span>表現と深掘り質問</li><li><span>付録⑤</span>一般選抜との両立と親子の話し合い</li></ul></div>
+  <div><h3><span class="pw">考える<wbr>土台</span></h3><ul><li><span><span class="pw">第1章</span></span><span class="pw">自分に<wbr>合う<wbr>入試を<wbr>探そう</span></li><li><span><span class="pw">第2章</span></span><span class="pw">自己分析は<wbr>身近な<wbr>関心から</span></li><li><span><span class="pw">第3章</span></span><span class="pw">大学を<wbr>1校だけで<wbr>調べない</span></li><li><span><span class="pw">第4章</span></span><span class="pw">伝わらない<wbr>原因を<wbr>見つけよう</span></li></ul></div>
+  <div><h3><span class="pw">目的と<wbr>学問</span></h3><ul><li><span><span class="pw">第5章</span></span><span class="pw">学部名から<wbr>選ぶ前に</span></li><li><span><span class="pw">第6章</span></span><span class="pw">同じ<wbr>経験から<wbr>八つの<wbr>問いを<wbr>見つける</span></li><li><span><span class="pw">第7章</span></span><span class="pw">一般選抜と<wbr>推薦を<wbr>両立する</span></li></ul></div>
+  <div><h3><span class="pw">実践</span></h3><ul><li><span><span class="pw">第8章</span></span><span class="pw">志望理由を<wbr>自分の<wbr>言葉で<wbr>書く</span></li><li><span><span class="pw">第9章</span></span><span class="pw">活動報告書・調査書・ポートフォリオ</span></li><li><span><span class="pw">第10章</span></span><span class="pw">小論文は<wbr><span class="pw-n">「条件」を</span><wbr>見つける</span></li><li><span><span class="pw">第11章</span></span><span class="pw">講義の<wbr>内容から<wbr>「次の<wbr><span class="pw-n">問い」を</span><wbr>つくる</span></li><li><span><span class="pw">第12章</span></span><span class="pw">伝える<wbr>力と<wbr>議論を<wbr>進める力</span></li><li><span><span class="pw">第13章</span></span><span class="pw">面接・口頭試問</span></li></ul></div>
+  <div><h3><span class="pw">意図を<wbr>読むと<wbr>付録</span></h3><ul><li><span><span class="pw">第14章</span></span><span class="pw">募集要項から<wbr>出題意図を<wbr>推理する</span></li><li><span><span class="pw">終章</span></span><span class="pw">合否の<wbr>先へ<wbr>自分の<wbr>車輪を<wbr>回す</span></li><li><span><span class="pw">付録①</span></span><span class="pw">状態と<wbr>残り<wbr>期間で<wbr>選ぶ</span></li><li><span><span class="pw">付録②</span></span><span class="pw">3段階添削の<wbr>実況中継</span></li><li><span><span class="pw">付録③</span></span><span class="pw">日常の<wbr>関心から<wbr>大学へ</span></li><li><span><span class="pw">付録④</span></span><span class="pw">表現と<wbr>深掘り質問</span></li><li><span><span class="pw">付録⑤</span></span><span class="pw">一般選抜との<wbr>両立と<wbr>親子の<wbr>話し合い</span></li></ul></div>
  </div>
  <p class="lead" style="margin-top:var(--gap-m)">保護者の方には、候補の条件と費用を親子で並べて決める付録⑤があります。</p>
 </div></section>
 
 <section id="kaikata"><div class="wrap">
  <div class="buy">
-  <div><h2>価格と買い方</h2>
+  <div><h2><span class="pw">価格と<wbr>買い方</span></h2>
    <dl>
-    <dt>書名</dt><dd>総合型・学校推薦型選抜 <span class="nb">実践テキスト</span></dd>
-    <dt>大きさ</dt><dd>B5判 252頁</dd>
-    <dt>形</dt><dd>PDF（印刷して書き込めます）</dd>
-    <dt>価格</dt><dd><span class="nb">5,500円（税込）</span></dd>
-    <dt>無料特典</dt><dd>LIGHTHOUSEの大学入試の月額コースにお申し込みの方には、この教材を<span class="nb">0円で</span>差し上げます。<a href="/shop">コースの内容と料金を見る</a></dd>
-    <dt>発売日</dt><dd><span class="nb">2026年12月25日</span></dd>
-    <dt>買える場所</dt><dd>このページのみ</dd>
-    <dt>お届け</dt><dd>お支払いの確認後、<span class="nb">24時間以内</span>にメールでお送りします。</dd>
-    <dt>返品</dt><dd>商品の性質上、お客様の都合による返品と返金はお受けしていません。ファイルが開けない場合は、送り直すか返金します。</dd>
-    <dt>発行</dt><dd><span class="nb">株式会社PIVOT&amp;QUEST</span></dd>
+    <dt><span class="pw">書名</span></dt><dd><span class="pw">総合型・学校推薦型選抜 </span><span class="nb"><span class="pw">実践テキスト</span></span></dd>
+    <dt><span class="pw">大きさ</span></dt><dd><span class="pw">B5判 252頁</span></dd>
+    <dt><span class="pw">形</span></dt><dd><span class="pw">PDF<wbr>（印刷して<wbr>書き込めます）</span></dd>
+    <dt><span class="pw">価格</span></dt><dd><span class="nb"><span class="pw"><span class="pw-n">5,500円</span><wbr>（税込）</span></span></dd>
+    <dt><span class="pw">無料特典</span></dt><dd><span class="pw">LIGHTHOUSEの<wbr>大学入試の<wbr>月額コースに<wbr>お申し込みの<wbr>方には、<wbr>この<wbr>教材を</span><span class="nb"><span class="pw"><span class="pw-n">0円</span>で</span></span><span class="pw">差し上げます。</span><a href="/shop"><span class="pw">コースの<wbr>内容と<wbr>料金を<wbr>見る</span></a></dd>
+    <dt><span class="pw">発売日</span></dt><dd><span class="nb"><span class="pw"><span class="pw-n">2026年</span><span class="pw-n">12月</span><span class="pw-n">25日</span></span></span></dd>
+    <dt><span class="pw">買える<wbr>場所</span></dt><dd><span class="pw">この<wbr>ページのみ</span></dd>
+    <dt><span class="pw">お届け</span></dt><dd><span class="pw">お支払いの<wbr>確認後、</span><span class="nb"><span class="pw"><span class="pw-n">24時間</span>以内</span></span><span class="pw">に<wbr>メールで<wbr>お送りします。</span></dd>
+    <dt><span class="pw">返品</span></dt><dd><span class="pw">商品の<wbr>性質上、<wbr>お客様の<wbr>都合に<wbr>よる<wbr>返品と<wbr>返金は<wbr>お受けしていません。<wbr>ファイルが<wbr>開けない<wbr>場合は、<wbr>送り直すか<wbr>返金します。</span></dd>
+    <dt><span class="pw">発行</span></dt><dd><span class="nb"><span class="pw">株式会社PIVOT&amp;QUEST</span></span></dd>
    </dl>
-   <a class="btn first" href="https://buy.stripe.com/14AaEY2E09bqa0vcWte7m0c">PDFの購入手続きへ進む</a></div>
-  <div class="ask"><h3>自分に合うか迷ったら</h3><p>学年と困っていることを添えて、LIGHTHOUSEの公式LINEで質問できます。</p><a class="btn" href="https://lin.ee/brTdUGs">LINEで質問する</a></div>
+   <a class="btn first" href="https://buy.stripe.com/14AaEY2E09bqa0vcWte7m0c"><span class="pw">PDFの<wbr>購入手続きへ<wbr>進む</span></a></div>
+  <div class="ask"><h3><span class="pw">自分に<wbr>合うか<wbr>迷ったら</span></h3><p>学年と困っていることを添えて、LIGHTHOUSEの公式LINEで質問できます。</p><a class="btn" href="https://lin.ee/brTdUGs"><span class="pw">LINEで<wbr>質問する</span></a></div>
  </div>
 </div></section>
 </main>
 <footer><div class="wrap"><p><b>株式会社PIVOT&amp;QUEST</b><br>茨城県つくば市<br>総合型選抜専門オンライン塾 LIGHTHOUSE を運営しています。</p>
-<ul><li><a href="https://lp.p-quest.com/">LIGHTHOUSEのサイトを見る</a></li><li><a href="mailto:info@p-quest.com">info@p-quest.com にメールする</a></li><li><a href="/tokusho#textbook">特定商取引法に基づく表記を見る</a></li></ul></div></footer>
+<ul><li><a href="https://lp.p-quest.com/"><span class="pw">LIGHTHOUSEの<wbr>サイトを<wbr>見る</span></a></li><li><a href="mailto:info@p-quest.com"><span class="pw">info@p-quest.com に<wbr>メールする</span></a></li><li><a href="/tokusho#textbook"><span class="pw">特定商取引法に<wbr>基づく<wbr>表記を<wbr>見る</span></a></li></ul></div></footer>
 </body>
 </html>
