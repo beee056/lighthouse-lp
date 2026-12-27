@@ -23,7 +23,7 @@ try { const m = await import('https://esm.sh/budoux@0.6.4'); budoux = m.loadDefa
 function noBar(win){try{const st=win.document.createElement('style');st.textContent='html{scrollbar-width:none!important}::-webkit-scrollbar,*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}body{scrollbar-width:none!important}';win.document.head.appendChild(st);}catch(e){}}
 function loadFrame(src, w, h) {
   return new Promise(res => {
-    const f = document.createElement('iframe');
+    const f = document.createElement('iframe'); f.setAttribute('inert', ''); f.setAttribute('aria-hidden', 'true');
     f.width = w; f.height = h; f.src = src;
     f.onload = () => res(f);
     document.getElementById('frames').appendChild(f);
@@ -223,7 +223,7 @@ async function runShot() {
     const lab = document.createElement('div'); lab.className = 'lab'; lab.textContent = `${it.p}  ${it.w}px`;
     box.appendChild(lab);
     document.getElementById('frames').appendChild(box);
-    const f = await new Promise(res => { const f = document.createElement('iframe'); f.width = it.w; f.height = +(q.get('h') || 740); f.src = it.p; f.onload = () => res(f); box.appendChild(f); });
+    const f = await new Promise(res => { const f = document.createElement('iframe'); f.setAttribute('inert', ''); f.setAttribute('aria-hidden', 'true'); f.width = it.w; f.height = +(q.get('h') || 740); f.src = it.p; f.onload = () => res(f); box.appendChild(f); });
     const win = f.contentWindow; noBar(win);
     try { await win.document.fonts.ready; } catch (e) {}
     await sleep(1500);
@@ -244,7 +244,7 @@ async function runStrip() {
     const box = document.createElement('div');
     const lab = document.createElement('div'); lab.className = 'lab'; lab.textContent = `${p} ${w}px #${from + i + 1}`;
     box.appendChild(lab); frames.appendChild(box);
-    jobs.push(new Promise(res => { const f = document.createElement('iframe'); f.width = w; f.height = h; f.src = p; f.onload = async () => { const win = f.contentWindow; noBar(win); try { await win.document.fonts.ready; } catch (e) {} await sleep(1200); const y = (from + i) * (h - 40); win.scrollTo(0, y); await sleep(900); win.scrollTo(0, y); lab.textContent += ` y=${y} / ${win.document.documentElement.scrollHeight}`; res(); }; box.appendChild(f); }));
+    jobs.push(new Promise(res => { const f = document.createElement('iframe'); f.setAttribute('inert', ''); f.setAttribute('aria-hidden', 'true'); f.width = w; f.height = h; f.src = p; f.onload = async () => { const win = f.contentWindow; noBar(win); try { await win.document.fonts.ready; } catch (e) {} await sleep(1200); const y = (from + i) * (h - 40); win.scrollTo(0, y); await sleep(900); win.scrollTo(0, y); lab.textContent += ` y=${y} / ${win.document.documentElement.scrollHeight}`; res(); }; box.appendChild(f); }));
   }
   await Promise.all(jobs); await sleep(800);
   log('STRIP READY');
