@@ -49,6 +49,23 @@ function sel(el) {
   return s;
 }
 
+function shown(win, el, st) {
+  if (el.checkVisibility && !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false;
+  const r = el.getBoundingClientRect();
+  if (r.width < 2 || r.height < 2) return false;
+  let p = el.parentElement;
+  while (p && p !== win.document.documentElement) {
+    const s = st(p);
+    if (s.overflow !== 'visible' || s.overflowX !== 'visible' || s.overflowY !== 'visible' || (s.clipPath && s.clipPath !== 'none')) {
+      const pr = p.getBoundingClientRect();
+      if (pr.width < 4 || pr.height < 4) return false;
+      if (pr.right <= r.left || pr.left >= r.right || pr.bottom <= r.top || pr.top >= r.bottom) return false;
+    }
+    if (s.position === 'fixed') { const pr = p.getBoundingClientRect(); if (pr.left >= win.innerWidth - 1 || pr.right <= 1) return false; }
+    p = p.parentElement;
+  }
+  return true;
+}
 function analyze(win, W) {
   const doc = win.document, sy = win.scrollY;
   const res = [];
@@ -75,6 +92,7 @@ function analyze(win, W) {
       p = p.parentElement;
     }
     if (scrolly) continue;
+    if (!shown(win, el, st)) continue;
     const hasText = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) || el.tagName === 'IMG';
     if (!hasText) continue;
     ovf.push(`OVF${clipped ? '(切れ)' : ''} y=${Math.round(r.top + sy)} L${Math.round(r.left)} R${Math.round(r.right)} ${sel(el)} "${(el.textContent || el.alt || '').trim().slice(0, 30)}"`);
@@ -124,6 +142,7 @@ function analyze(win, W) {
   let small = 0;
   for (const [b, seq] of blocks) {
     const tag = b.tagName;
+    if (!shown(win, b, st)) continue;
     const lines = []; let cur = null, gap = null;
     for (const it of seq) {
       if (it.sp || it.br) { if (cur) { cur.gapAfter = cur.gapAfter || (it.br ? 'br' : 'sp'); } continue; }
