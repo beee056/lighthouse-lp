@@ -20,6 +20,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 let budoux = null;
 try { const m = await import('https://esm.sh/budoux@0.6.4'); budoux = m.loadDefaultJapaneseParser(); } catch (e) { log('budoux unavailable'); }
 
+function noBar(win){try{const st=win.document.createElement('style');st.textContent='html{scrollbar-width:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!important}';win.document.head.appendChild(st);}catch(e){}}
 function loadFrame(src, w, h) {
   return new Promise(res => {
     const f = document.createElement('iframe');
@@ -181,11 +182,11 @@ async function runCheck() {
     for (const W of widths) {
       document.getElementById('frames').innerHTML = '';
       const f = await loadFrame(p, W, 812);
-      const win = f.contentWindow;
+      const win = f.contentWindow; noBar(win);
       try { await win.document.fonts.ready; } catch (e) {}
       await sleep(+(q.get('wait') || 2200));
       let r;
-      try { r = analyze(win, W); } catch (e) { r = ['ERR ' + e.message]; }
+      try { r = analyze(win, win.document.documentElement.clientWidth); if (win.document.documentElement.clientWidth !== W) r.unshift('VW ' + win.document.documentElement.clientWidth); } catch (e) { r = ['ERR ' + e.message]; }
       log(`## ${p} @${W} (${r.length})`);
       for (const x of r) log('  ' + x);
     }
@@ -204,7 +205,7 @@ async function runShot() {
     box.appendChild(lab);
     document.getElementById('frames').appendChild(box);
     const f = await new Promise(res => { const f = document.createElement('iframe'); f.width = it.w; f.height = +(q.get('h') || 740); f.src = it.p; f.onload = () => res(f); box.appendChild(f); });
-    const win = f.contentWindow;
+    const win = f.contentWindow; noBar(win);
     try { await win.document.fonts.ready; } catch (e) {}
     await sleep(1500);
     win.scrollTo(0, Math.max(0, it.y - 120));
