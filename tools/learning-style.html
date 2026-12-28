@@ -17,6 +17,10 @@
     "@context": "https://schema.org",
     "@type": "Quiz",
     "name": "学習スタイル診断 — 自分の「学び方」を知る",
+    "url": "https://lp.p-quest.com/tools/learning-style",
+    "inLanguage": "ja",
+    "isAccessibleForFree": true,
+    "provider": { "@id": "https://lp.p-quest.com/#organization" },
     "description": "12の質問から学習効率・コミュニケーション・問題解決の3軸で、あなただけの学び方のタイプを分析・診断する無料ツール。",
     "learningResourceType": "Self-Assessment",
     "educationalUse": "Assessment",
@@ -31,7 +35,7 @@
     ]
   }
   </script>
-  <title>学習スタイル診断 — 自分の「学び方」を知る | LIGHTHOUSE</title>
+  <title>学習スタイル診断（無料・12問）— 自分の「学び方」を知る | LIGHTHOUSE</title>
   <link rel="canonical" href="https://lp.p-quest.com/tools/learning-style">
   <meta name="description" content="12問に答えるだけ。学習効率・コミュニケーション・問題解決の3軸で、あなたの学習スタイルタイプを診断。総合型選抜の自己分析にも直結します。LIGHTHOUSE">
   <link rel="icon" href="/universities/icon.svg?v=20261218a" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/universities/apple-touch-icon.png?v=20261218a">
@@ -87,6 +91,14 @@
     .axis-prev-icon { font-size: 24px; margin-bottom: 6px; }
     .axis-prev-name { font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 3px; }
     .axis-prev-desc { font-size: 11px; color: var(--muted); line-height: 1.4; }
+    .type-catalog { margin-top: 36px; }
+    .type-catalog h2 { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+    .type-catalog h3 { font-size: 14px; font-weight: 800; color: var(--navy); margin: 26px 0 10px; }
+    .type-list { list-style: none; border-top: 1px solid var(--line); }
+    .type-list li { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; padding: 12px 2px; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.7; }
+    .type-list b { font-weight: 800; color: var(--ink); }
+    .type-list span { color: var(--muted); }
+    @media (max-width: 560px) { .type-list li { grid-template-columns: 1fr; gap: 2px; } }
     .name-block { background: var(--soft); border: 1px solid var(--line); border-radius: 18px; padding: 20px; margin-bottom: 20px; }
     .name-block label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 8px; }
     .name-block .sub { font-weight: 400; color: var(--muted); font-size: 12px; margin-left: 6px; }
@@ -297,7 +309,7 @@
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Jost:wght@300;400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/tools-card.css">
-<!-- lighthouse-share-meta --><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="LIGHTHOUSE"><meta property="og:title" content="学習スタイル診断 — 自分の「学び方」を知る | LIGHTHOUSE"><meta property="og:description" content="12問に答えるだけ。学習効率・コミュニケーション・問題解決の3軸で、あなたの学習スタイルタイプを診断。総合型選抜の自己分析にも直結します。LIGHTHOUSE"><meta property="og:url" content="https://lp.p-quest.com/tools/learning-style"><meta property="og:image" content="https://lp.p-quest.com/og-lighthouse.png?v=20261218a"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="LIGHTHOUSEの灯台マークと「あなたの経験を、大学で学ぶ理由に。」の文字"><meta name="twitter:card" content="summary_large_image"><!-- /lighthouse-share-meta -->
+<!-- lighthouse-share-meta --><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="LIGHTHOUSE"><meta property="og:title" content="学習スタイル診断（無料・12問）— 自分の「学び方」を知る | LIGHTHOUSE"><meta property="og:description" content="12問に答えるだけ。学習効率・コミュニケーション・問題解決の3軸で、あなたの学習スタイルタイプを診断。総合型選抜の自己分析にも直結します。LIGHTHOUSE"><meta property="og:url" content="https://lp.p-quest.com/tools/learning-style"><meta property="og:image" content="https://lp.p-quest.com/og-lighthouse.png?v=20261218a"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="LIGHTHOUSEの灯台マークと「あなたの経験を、大学で学ぶ理由に。」の文字"><meta name="twitter:card" content="summary_large_image"><!-- /lighthouse-share-meta -->
 <!-- seo-aio-1227 -->
 <script type="application/ld+json">
 {
@@ -375,6 +387,13 @@
             <button class="btn btn-primary btn-full btn-lg" onclick="startQuiz()"><span class="pw">診断スタート →</span></button>
             <p class="hint" style="text-align:center;margin-top:12px;">登録なしで結果を確認できます。回答は、結果画面で送信ボタンを押したときだけ送られます。</p>
           </div>
+
+          <section class="type-catalog" aria-labelledby="typeCatalogTitle">
+            <h2 id="typeCatalogTitle"><span class="pw">3軸スコア＋タイプ診断</span></h2>
+            <ul class="type-list"><li><b><span class="pw">統合型実行者</span></b><span><span class="pw">どんな<wbr>環境でも<wbr>力を<wbr>発揮できる、<wbr>統合型の<wbr>オールラウンダー。</span></span></li><li><b><span class="pw">体系化型対話者</span></b><span><span class="pw">構造と<wbr>協働を<wbr>得意と<wbr>する、<wbr>体系化型の<wbr>対話者。</span></span></li><li><b><span class="pw">探求型革新者</span></b><span><span class="pw">一人で<wbr>深く<wbr>掘り下げ、<wbr>独自の<wbr>視点を<wbr>持つ<wbr>探求型の<wbr>革新者。</span></span></li><li><b><span class="pw">精密型実行者</span></b><span><span class="pw">規律と<wbr>継続力を<wbr>持つ、<wbr>精密型の<wbr>実行者。</span></span></li><li><b><span class="pw">触媒型発想者</span></b><span><span class="pw">人との<wbr>交わりから<wbr>閃きが<wbr>生まれる、<wbr>触媒型の<wbr>発想者。</span></span></li><li><b><span class="pw">共感型学習者</span></b><span><span class="pw">人との<wbr>関係性の<wbr>中で<wbr>育つ、<wbr>共感型の<wbr>学習者。</span></span></li><li><b><span class="pw">独自型実験者</span></b><span><span class="pw">独自の<wbr>視点と<wbr>方法を<wbr>持つ、<wbr>孤独な<wbr>実験者。</span></span></li><li><b><span class="pw">探索中タイプ</span></b><span><span class="pw">自分の<wbr>方法を<wbr>探している<wbr>段階。<wbr>でも、<wbr>それ自体が<wbr>最大の<wbr>武器に<wbr>なる。</span></span></li></ul>
+            <h3><span class="pw">学習インプットタイプ<wbr>（VAK）</span></h3>
+            <ul class="type-list"><li><b><span class="pw">ビジュアル型</span></b><span><span class="pw">図・表・カラーペン・マインドマップなど、<wbr>目で<wbr>見て<wbr>整理する<wbr>学習が<wbr>最も<wbr>定着します。<wbr>ノートは<wbr>できるだけ<wbr>視覚的に<wbr>作り込み、<wbr>情報を<wbr><span class="pw-n">「絵」と</span><wbr>して<wbr>記憶する<wbr>習慣を<wbr>つけましょう。</span></span></li><li><b><span class="pw">オーディオ型</span></b><span><span class="pw">音声・授業・会話を<wbr>通じて<wbr>学ぶのが<wbr>得意です。<wbr>授業を<wbr>録音して<wbr>聴き直す、<wbr>声に<wbr>出して<wbr>読む、<wbr>友人に<wbr>説明すると<wbr>いった<wbr>方法が<wbr>効果的です。</span></span></li><li><b><span class="pw">キネステティック型</span></b><span><span class="pw">手を<wbr>動かして<wbr>体験・<wbr>実践しながら<wbr>学ぶのが<wbr>最も<wbr>定着します。<wbr>実験・実習・実際に<wbr>書いて<wbr>作るなど、<wbr>体を<wbr>使った<wbr>学習を<wbr>積極的に<wbr>取り入れましょう。</span></span></li><li><b><span class="pw">リーディング型</span></b><span><span class="pw">文章を<wbr>読んだり<wbr>ノートに<wbr>書いて<wbr>整理するのが<wbr>得意です。<wbr>テキストを<wbr>徹底的に<wbr>読み込み、<wbr>自分の<wbr>言葉で<wbr>まとめ直すことが<wbr>最大の<wbr>学習効果を<wbr>生みます。</span></span></li></ul>
+          </section>
         </div>
 
         <!-- ════════ QUIZ ════════ -->
