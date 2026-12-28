@@ -16,7 +16,7 @@
 ## 診断
 - [対策の準備度診断 — 総合型選抜 準備度チャート | LIGHTHOUSE](https://lp.p-quest.com/tools/shindan): 10の質問に答えるだけ。志望ライン別の参考目安との比較レーダーチャートで現状を可視化。PDF保存対応。LIGHTHOUSE（ライトハウス）
 - [進路発見チャート — あなたに向いている学部・進路を探す | LIGHTHOUSE](https://lp.p-quest.com/tools/shinro): 8つの質問に答えるだけ。興味・強み・価値観から、あなたに向いている大学学部・進路タイプを診断します。LIGHTHOUSE（ライトハウス）
-- [学習スタイル診断 — 自分の「学び方」を知る | LIGHTHOUSE](https://lp.p-quest.com/tools/learning-style): 13問に答えるだけ。学習効率・コミュニケーション・問題解決の3軸で、あなたの学習スタイルタイプを診断。総合型選抜の自己分析にも直結します。LIGHTHOUSE
+- [学習スタイル診断 — 自分の「学び方」を知る | LIGHTHOUSE](https://lp.p-quest.com/tools/learning-style): 13問に答えるだけ。6つの観点から、学習効率・コミュニケーション・問題解決の3つの力と学習タイプを診断。総合型選抜の自己分析にも直結します。LIGHTHOUSE
 
 ## 受験情報ポータル
 - [大学を探す｜入試方式・公式要項・キャンパス地図｜LIGHTHOUSE](https://lp.p-quest.com/universities): 条件や地域から大学を絞り、入試方式・学び・進路を比べられます。
