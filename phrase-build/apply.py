@@ -10,7 +10,7 @@ from phrase_wrap import DEFAULT_TAGS, bind_numbers, wrap_html  # noqa: E402
 ROOT = os.path.dirname(HERE)
 TAGS = set(DEFAULT_TAGS) | {"dd", "td", "li"}
 CLASSES = ("faq-q", "compare-badge", "contact-val", "info-text", "btn", "dark-quote",
-           "tagline", "badge", "chip")
+           "tagline", "badge", "chip", "hero-description")
 
 
 def pages():
