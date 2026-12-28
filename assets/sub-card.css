@@ -38,7 +38,7 @@ p,li,dd,blockquote{text-wrap:pretty}
 /* ── フッター(コーポレートサイトと同じ紫) ── */
 .lh-footer{background:var(--pur);color:var(--cream);padding:34px 28px 24px}
 .lh-footer a{text-decoration:none}
-.lh-footer .lh-footer-brand{display:block;text-align:center;font-family:var(--min);font-weight:600;color:var(--cream);font-size:17px;letter-spacing:.1em;margin-bottom:32px}
+.lh-footer .lh-footer-brand{display:block;text-align:center;font-family:var(--min);font-weight:600;color:var(--cream);font-size:16px;letter-spacing:.1em;margin-bottom:32px}
 .lh-footer .lh-footer-links{display:grid;grid-template-columns:1fr 1fr;gap:28px 17px}
 .lh-footer .lh-footer-links h2:not(#_){font-family:var(--goth)!important;color:var(--cream);font-size:11px;font-weight:700;margin:0 0 12px;letter-spacing:0;text-align:left;line-height:1.5}
 .lh-footer .lh-footer-links a{display:block;color:rgba(246,242,229,.72);font-size:11px;line-height:1.7;padding:7px 0}
