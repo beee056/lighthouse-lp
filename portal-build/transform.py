@@ -16,6 +16,8 @@ BRAND='<a class="global-brand" href="/" aria-label="LIGHTHOUSE トップ"><img s
 CAL_LI='<li><a href="/universities/calendar.html">受験カレンダー</a></li>'
 DEADLINE_LI='<li><a href="/universities/calendar.html#deadlines">今月・来月の締切</a></li>'
 
+OPERATOR='<br>運営：<a href="https://p-quest.com/">株式会社PIVOT&amp;QUEST</a></div></footer>'
+
 class Fail(Exception): pass
 
 def once(text,old,new,what):
@@ -77,6 +79,8 @@ def common(text):
     text=re.sub(r'<meta property="og:image:alt" content="[^"]*">',f'<meta property="og:image:alt" content="{OG_ALT}">',text,count=1)
     text=once(text,'<div class="global-frame">','<div class="global-frame">'+BRAND,'global-frame')
     text=once(text,CAL_LI,CAL_LI+DEADLINE_LI,'calendar menu item')
+    # 運営会社へのリンク (2026-12-28 SEO: p-quest.com への入口を増やす)
+    text=once(text,'</div></footer>',OPERATOR,'footer end')
     return text
 
 def move_admissions(text):
