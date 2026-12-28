@@ -36,3 +36,16 @@
 .lh-step .lh-trial-note{text-align:center}
 .lh-step-link{display:inline-block;font-size:15px;font-weight:700;color:#471494;border-bottom:1px solid #f35814;text-decoration:none;padding-bottom:2px}
 @media(min-width:720px){.lh-step{padding:26px 28px 22px}.lh-step-points{grid-template-columns:repeat(3,1fr)}.lh-step .lh-trial-btn{width:auto}.lh-step .lh-trial-note{text-align:left}}
+
+/* 1段目は無料相談か無料体験のどちらか1回 (2026-12-29 YUTO決定) */
+.lh-step-choices{display:grid;gap:14px}
+.lh-choice{background:#fff;border-radius:4px;box-shadow:0 0 0 1px rgba(71,20,148,.14);padding:18px 16px 14px}
+.lh-choice h4{font-family:'Shippori Mincho B1','Zen Kaku Gothic New',serif;font-size:18px;font-weight:700;color:#471494;margin:0 0 10px}
+.lh-choice>p{font-size:14px;line-height:1.85;color:#4a4540;margin:0 0 12px}
+.lh-choice .lh-step-points{grid-template-columns:1fr}
+.lh-choice .lh-step-points li{background:#fbf8ef}
+.lh-choice .lh-trial-facts{grid-template-columns:1fr}
+.lh-choice .lh-trial-facts div{flex-direction:row;gap:14px}
+.lh-choice .lh-trial-btn{width:100%;padding:0 16px;font-size:15px}
+.lh-choice .lh-trial-note{text-align:center}
+@media(min-width:720px){.lh-step-choices{grid-template-columns:1fr 1fr;align-items:start}.lh-choice .lh-trial-btn{display:flex}}
