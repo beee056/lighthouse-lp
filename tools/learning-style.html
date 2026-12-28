@@ -803,8 +803,11 @@ function calcScores() {
   scoreA = scoreB = scoreC = 0;
   QUESTIONS.forEach((q, i) => {
     if (answers[i] === null) return;
+    // 1問目(時間帯)と2問目(学び方=VAK)は良し悪しがないので点数に入れない。
+    // 学習効率は3・4問目の2問を2倍して、ほかの軸と同じ16点満点にそろえる。
+    if (q.axis === "A" && (i === 0 || i === 1)) return;
     const s = q.opts[answers[i]].s;
-    if (q.axis === "A") scoreA += s;
+    if (q.axis === "A") scoreA += s * 2;
     else if (q.axis === "B") scoreB += s;
     else scoreC += s;
   });
