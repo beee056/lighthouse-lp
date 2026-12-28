@@ -167,6 +167,8 @@
 
     /* Axis bars */
     .axis-bars-card { background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); padding: 24px; margin-bottom: 20px; }
+    .radar-wrap { max-width: 360px; margin: 0 auto 18px; }
+    .radar-wrap svg { display: block; width: 100%; height: auto; overflow: visible; }
     .axis-bars-title { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 16px; }
     .axis-bar-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
     .axis-bar-row:last-child { margin-bottom: 0; }
@@ -429,6 +431,7 @@
           <!-- Axis score bars -->
           <div class="axis-bars-card">
             <div class="axis-bars-title">3軸スコア</div>
+            <div class="radar-wrap"><svg id="radar" viewBox="0 0 340 250" role="img" aria-label="3軸スコアのグラフ"></svg></div>
             <div class="axis-bar-row">
               <span class="axis-bar-label">学習効率</span>
               <div class="axis-bar-bg"><div class="axis-bar-fill" id="barA" style="width:0%;background:#EE6223;"></div></div>
@@ -830,6 +833,35 @@ function showGate() {
 }
 
 // ─────────────────────────────────────
+// RADAR (3軸スコアの三角グラフ)
+// ─────────────────────────────────────
+function drawRadar(items) {
+  const svg = document.getElementById("radar");
+  if (!svg) return;
+  const cx = 170, cy = 136, R = 90, MAX = 16;
+  const ang = i => (-90 + i * 360 / items.length) * Math.PI / 180;
+  const pt = (i, v) => [cx + Math.cos(ang(i)) * R * v / MAX, cy + Math.sin(ang(i)) * R * v / MAX];
+  const poly = vals => vals.map((v, i) => pt(i, v).map(n => n.toFixed(1)).join(",")).join(" ");
+  let h = "";
+  [4, 8, 12, 16].forEach(g => {
+    h += `<polygon points="${poly(items.map(() => g))}" fill="${g === 16 ? "#FBF8EF" : "none"}" stroke="#E5DFCB" stroke-width="1"/>`;
+  });
+  items.forEach((_, i) => { const [x, y] = pt(i, MAX); h += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#E5DFCB" stroke-width="1"/>`; });
+  h += `<polygon points="${poly(items.map(() => HIGH_LINE))}" fill="none" stroke="#C9A84C" stroke-width="1" stroke-dasharray="4 3"/>`;
+  h += `<polygon points="${poly(items.map(it => it[1]))}" fill="rgba(77,34,127,0.16)" stroke="#4D227F" stroke-width="2" stroke-linejoin="round"/>`;
+  items.forEach((it, i) => {
+    const [x, y] = pt(i, it[1]);
+    h += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${it[2]}" stroke="#fff" stroke-width="1.5"/>`;
+    const [lx, ly] = pt(i, MAX + 3.2);
+    const anchor = "middle";
+    const dy = i === 0 ? -6 : 14;
+    h += `<text x="${lx.toFixed(1)}" y="${(ly + dy).toFixed(1)}" text-anchor="${anchor}" font-size="12" font-weight="700" fill="#2B2723">${it[0]}</text>`;
+    h += `<text x="${lx.toFixed(1)}" y="${(ly + dy + 15).toFixed(1)}" text-anchor="${anchor}" font-size="12" fill="${it[2]}">${it[1]} / 16</text>`;
+  });
+  svg.innerHTML = h;
+}
+
+// ─────────────────────────────────────
 // RESULT RENDER
 // ─────────────────────────────────────
 function renderResult(type) {
@@ -853,6 +885,7 @@ function renderResult(type) {
     else { el.textContent = "低"; el.className = "axis-level lo"; }
   }
   levelEl("levelA", scoreA); levelEl("levelB", scoreB); levelEl("levelC", scoreC);
+  drawRadar([["学習効率", scoreA, "#EE6223"], ["コミュニケーション", scoreB, "#4D227F"], ["問題解決", scoreC, "#7c3aed"]]);
 
   // VAK type detection (Q[1] = index 1, answer 0-3 maps to visual/audio/kinesthetic/reading)
   const vakType = VAK_TYPES[answers[1]] ?? VAK_TYPES[0];
