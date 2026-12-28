@@ -363,7 +363,7 @@
             <p class="lead">学習効率・コミュニケーション・問題解決の3軸で、あなたの学習スタイルタイプを診断します。総合型選抜の自己分析にも直結します。</p>
             <div class="intro-meta">
               <span>13問・約5分</span>
-              <span>3軸スコア＋タイプ診断</span>
+              <span>6つの観点と学習タイプ</span>
               <span>総合型選抜の自己PRに活用できる</span>
             </div>
           </div>
@@ -393,7 +393,7 @@
           </div>
 
           <section class="type-catalog" aria-labelledby="typeCatalogTitle">
-            <h2 id="typeCatalogTitle"><span class="pw">3軸スコア＋タイプ診断</span></h2>
+            <h2 id="typeCatalogTitle"><span class="pw">6つの観点と学習タイプ</span></h2>
             <ul class="type-list"><li><b><span class="pw">統合型実行者</span></b><span><span class="pw">どんな<wbr>環境でも<wbr>力を<wbr>発揮できる、<wbr>統合型の<wbr>オールラウンダー。</span></span></li><li><b><span class="pw">体系化型対話者</span></b><span><span class="pw">構造と<wbr>協働を<wbr>得意と<wbr>する、<wbr>体系化型の<wbr>対話者。</span></span></li><li><b><span class="pw">探求型革新者</span></b><span><span class="pw">一人で<wbr>深く<wbr>掘り下げ、<wbr>独自の<wbr>視点を<wbr>持つ<wbr>探求型の<wbr>革新者。</span></span></li><li><b><span class="pw">精密型実行者</span></b><span><span class="pw">規律と<wbr>継続力を<wbr>持つ、<wbr>精密型の<wbr>実行者。</span></span></li><li><b><span class="pw">触媒型発想者</span></b><span><span class="pw">人との<wbr>交わりから<wbr>閃きが<wbr>生まれる、<wbr>触媒型の<wbr>発想者。</span></span></li><li><b><span class="pw">共感型学習者</span></b><span><span class="pw">人との<wbr>関係性の<wbr>中で<wbr>育つ、<wbr>共感型の<wbr>学習者。</span></span></li><li><b><span class="pw">独自型実験者</span></b><span><span class="pw">独自の<wbr>視点と<wbr>方法を<wbr>持つ、<wbr>孤独な<wbr>実験者。</span></span></li><li><b><span class="pw">探索中タイプ</span></b><span><span class="pw">自分の<wbr>方法を<wbr>探している<wbr>段階。<wbr>でも、<wbr>それ自体が<wbr>最大の<wbr>武器に<wbr>なる。</span></span></li></ul>
             <h3><span class="pw">学習インプットタイプ<wbr>（VAK）</span></h3>
             <ul class="type-list"><li><b><span class="pw">ビジュアル型</span></b><span><span class="pw">図・表・カラーペン・マインドマップなど、<wbr>目で<wbr>見て<wbr>整理する<wbr>学習が<wbr>最も<wbr>定着します。<wbr>ノートは<wbr>できるだけ<wbr>視覚的に<wbr>作り込み、<wbr>情報を<wbr><span class="pw-n">「絵」と</span><wbr>して<wbr>記憶する<wbr>習慣を<wbr>つけましょう。</span></span></li><li><b><span class="pw">オーディオ型</span></b><span><span class="pw">音声・授業・会話を<wbr>通じて<wbr>学ぶのが<wbr>得意です。<wbr>授業を<wbr>録音して<wbr>聴き直す、<wbr>声に<wbr>出して<wbr>読む、<wbr>友人に<wbr>説明すると<wbr>いった<wbr>方法が<wbr>効果的です。</span></span></li><li><b><span class="pw">キネステティック型</span></b><span><span class="pw">手を<wbr>動かして<wbr>体験・<wbr>実践しながら<wbr>学ぶのが<wbr>最も<wbr>定着します。<wbr>実験・実習・実際に<wbr>書いて<wbr>作るなど、<wbr>体を<wbr>使った<wbr>学習を<wbr>積極的に<wbr>取り入れましょう。</span></span></li><li><b><span class="pw">リーディング型</span></b><span><span class="pw">文章を<wbr>読んだり<wbr>ノートに<wbr>書いて<wbr>整理するのが<wbr>得意です。<wbr>テキストを<wbr>徹底的に<wbr>読み込み、<wbr>自分の<wbr>言葉で<wbr>まとめ直すことが<wbr>最大の<wbr>学習効果を<wbr>生みます。</span></span></li></ul>
@@ -432,7 +432,7 @@
 
           <!-- Axis score bars -->
           <div class="axis-bars-card">
-            <div class="axis-bars-title">3軸スコア</div>
+            <div class="axis-bars-title">3つの力</div>
             <div class="radar-wrap"><svg id="radar" viewBox="0 0 340 280" role="img" aria-label="6つの観点のグラフ"></svg></div>
             <div class="axis-bar-row">
               <span class="axis-bar-label">学習効率</span>
@@ -543,14 +543,14 @@ function notifyAdmin(name, email, result, score) {
 // ─────────────────────────────────────
 const QUESTIONS = [
   // ── Axis A: 学習効率（時間帯・学習方法・集中力・振り返り）──
-  // 【仮】集中を保つ工夫を聞く問い。文と選択肢はYUTOさんが決める（点は4→1の順）
-  { axis: "A", label: "学習効率", draft: true,
-    text: "【仮】集中を保つための工夫についての問い（文はこれから決めます）",
+  // 集中する力（1問目）。選択肢は上から4・3・2・1点
+  { axis: "A", label: "学習効率",
+    text: "集中が切れそうになったとき、どうしていますか？",
     opts: [
-      { t: "【仮】選択肢A（いちばん点が高い）", s: 4 },
-      { t: "【仮】選択肢B", s: 3 },
-      { t: "【仮】選択肢C", s: 2 },
-      { t: "【仮】選択肢D（いちばん点が低い）", s: 1 },
+      { t: "休む時間やタイミングを決めて、区切りながら続ける", s: 4 },
+      { t: "場所や教材を変えて、気分を切り替える", s: 3 },
+      { t: "少し休んでから、なんとなく戻る", s: 2 },
+      { t: "スマホなどを触って、そのまま戻れないことが多い", s: 1 },
     ]
   },
   { axis: "A", label: "学習効率",
@@ -645,14 +645,14 @@ const QUESTIONS = [
       { t: "計画が崩れると立て直せず、そのままになることが多い", s: 1 },
     ]
   },
-  // 【仮】うまくいかないときに続けられるかを聞く問い。文と選択肢はYUTOさんが決める（点は4→1の順）
-  { axis: "C", label: "問題解決", draft: true,
-    text: "【仮】うまくいかないときに続けられるかについての問い（文はこれから決めます）",
+  // やり切る力（12問目）。選択肢は上から4・3・2・1点
+  { axis: "C", label: "問題解決",
+    text: "勉強や課題がうまくいかないとき、どうしますか？",
     opts: [
-      { t: "【仮】選択肢A（いちばん点が高い）", s: 4 },
-      { t: "【仮】選択肢B", s: 3 },
-      { t: "【仮】選択肢C", s: 2 },
-      { t: "【仮】選択肢D（いちばん点が低い）", s: 1 },
+      { t: "やり方を変えて、もう一度やってみる", s: 4 },
+      { t: "できるところまで進めて、あとで見直す", s: 3 },
+      { t: "いったん置いて、気が向いたら戻る", s: 2 },
+      { t: "そこでやめてしまうことが多い", s: 1 },
     ]
   },
   { axis: "A", label: "学習効率",
@@ -815,7 +815,7 @@ function prevQ() { if (currentQ > 0) { currentQ--; renderQ(); } }
 // ─────────────────────────────────────
 // SCORE CALCULATION
 // ─────────────────────────────────────
-// 6つの観点（グラフの角）。どの問い（番号は0から）が入るか。名前は仮。
+// 6つの観点（グラフの角）。どの問い（番号は0から）が入るか。
 // 3つの力へのまとめ: 学習効率=集中+振り返り / コミュニケーション=伝える+頼る・協力 / 問題解決=計画+やり切る
 const FACETS = [
   { name: "集中する力",       power: "A", qs: [0, 2] },
@@ -960,7 +960,7 @@ function renderResult(type) {
   const scoreDetail = `A:${scoreA} B:${scoreB} C:${scoreC} (${typeKey})`;
   Diag.renderSendCard(document.getElementById("sendCard"), {
     name: userName === "あなた" ? "" : userName,
-    items: [["タイプ", type.badge], ["3軸スコア", `学習効率 ${scoreA}、コミュニケーション ${scoreB}、問題解決 ${scoreC}（各16点満点）`], ["インプットタイプ", vakType.name]],
+    items: [["タイプ", type.badge], ["3つの力", `学習効率 ${scoreA}、コミュニケーション ${scoreB}、問題解決 ${scoreC}（各16点満点）`], ["インプットタイプ", vakType.name]],
     onSend: email => notifyAdmin(userName, email, type.badge, scoreDetail)
   });
 
