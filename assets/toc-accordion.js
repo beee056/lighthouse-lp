@@ -13,7 +13,7 @@
       n++; var id='sec-'+n, bid='sec-'+n+'-body';
       var wrap=document.createElement('div'); wrap.className='lh-acc-body'; wrap.id=bid;
       parent.insertBefore(wrap,body[0]); body.forEach(function(x){wrap.appendChild(x);});
-      var title=h2.textContent.replace(/\s+/g,'');
+      var title=h2.getAttribute('data-toc')||h2.textContent.replace(/\s+/g,''); // 目次は句読点・です/ますなし(2026-12-29 YUTO)
       head.id=head.id||id; head.classList.add('lh-acc-head');
       head.setAttribute('role','button'); head.setAttribute('tabindex','0');
       head.setAttribute('aria-controls',bid);
