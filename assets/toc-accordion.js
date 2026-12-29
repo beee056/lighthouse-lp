@@ -13,12 +13,13 @@
       n++; var id='sec-'+n, bid='sec-'+n+'-body';
       var wrap=document.createElement('div'); wrap.className='lh-acc-body'; wrap.id=bid;
       parent.insertBefore(wrap,body[0]); body.forEach(function(x){wrap.appendChild(x);});
+      var title=h2.textContent.replace(/\s+/g,'');
       head.id=head.id||id; head.classList.add('lh-acc-head');
       head.setAttribute('role','button'); head.setAttribute('tabindex','0');
       head.setAttribute('aria-controls',bid);
       var ico=document.createElement('span'); ico.className='lh-acc-ico'; ico.setAttribute('aria-hidden','true'); head.appendChild(ico);
       var more=document.createElement('span'); more.className='lh-acc-more'; more.textContent='タップして読む'; head.appendChild(more);
-      var it={sec:sec,head:head,body:wrap,title:h2.textContent.replace(/\s+/g,'')};
+      var it={sec:sec,head:head,body:wrap,title:title};
       items.push(it); set(it,false);
       head.addEventListener('click',function(e){ if(e.target.closest('a')) return; set(it,head.getAttribute('aria-expanded')!=='true'); });
       head.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault(); head.click();} });
