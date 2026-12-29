@@ -1,0 +1,21 @@
+/* 目次と見出しごとの開閉 (2026-12-29 YUTO依頼: CTAまで遠い) */
+.lh-toc{max-width:720px;margin:0 auto;padding:22px 18px 6px}
+.lh-toc-in{background:#fff;border:1px solid rgba(71,20,148,.18);border-radius:4px;padding:16px 16px 10px}
+.lh-toc-title{font-family:'Shippori Mincho B1','Zen Kaku Gothic New',serif;font-size:16px;font-weight:700;color:#471494;letter-spacing:.08em;margin:0 0 8px}
+.lh-toc ol{list-style:none;margin:0;padding:0;counter-reset:toc}
+.lh-toc li{counter-increment:toc;border-top:1px solid rgba(71,20,148,.1)}
+.lh-toc a{display:flex;gap:12px;align-items:baseline;padding:11px 2px;font-size:15px;font-weight:500;color:#2B2723;text-decoration:none;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.lh-toc a::before{content:counter(toc,decimal-leading-zero);font-family:'Jost',sans-serif;font-size:13px;color:#f35814;flex:0 0 auto}
+.lh-toc a::after{content:"›";margin-left:auto;color:#471494;flex:0 0 auto}
+.lh-toc-cta{display:flex;justify-content:center;align-items:center;gap:8px;margin:12px 0 6px;min-height:50px;border-radius:2px;background:#06C755;color:#fff!important;font-weight:700;font-size:15px;text-decoration:none}
+.lh-acc-head{position:relative;cursor:pointer;padding-right:52px!important;scroll-margin-top:72px}
+.lh-acc-head:focus-visible{outline:2px solid #f35814;outline-offset:4px}
+.lh-acc-ico{position:absolute;right:0;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:50%;border:1px solid rgba(71,20,148,.35);background:#fff}
+.lh-acc-ico::before,.lh-acc-ico::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;background:#471494;transition:transform .2s}
+.lh-acc-ico::after{transform:rotate(90deg)}
+.lh-acc-open>.lh-acc-ico::after,.lh-acc-head[aria-expanded="true"] .lh-acc-ico::after{transform:rotate(0)}
+.lh-acc-more{display:block;margin-top:10px;font-family:'Zen Kaku Gothic New',sans-serif;font-size:13px;font-weight:700;letter-spacing:.06em;color:#f35814}
+.lh-acc-head[aria-expanded="true"] .lh-acc-more{display:none}
+.lh-acc-body[hidden]{display:none!important}
+section.lh-acc-closed{padding-top:30px!important;padding-bottom:30px!important}
+@media(min-width:720px){.lh-toc{padding:32px 24px 8px}.lh-toc-in{padding:20px 24px 12px}}

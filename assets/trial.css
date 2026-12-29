@@ -57,3 +57,16 @@
 .lh-step-tools a::after{content:"→";color:#f35814;font-weight:400;margin-left:auto}
 .lh-step-tool-meta{font-size:12px;font-weight:400;color:#7C786F;white-space:nowrap}
 @media(min-width:720px){.lh-step-tools{grid-template-columns:repeat(3,1fr)}}
+
+/* スマホで枠の中が狭くなり、ボタンの文字が言葉の途中で折れていた (2026-12-29 YUTO指摘) */
+@media(max-width:719px){
+  .lh-steps.lh-trial{padding-left:10px;padding-right:10px}
+  .lh-steps .lh-trial-in{padding:24px 12px 18px}
+  .lh-step{padding:22px 12px 14px}
+  .lh-choice{padding:16px 12px 12px}
+  .lh-trial-btn{letter-spacing:.02em}
+  .lh-choice .lh-trial-btn{padding:10px 12px;font-size:15px;line-height:1.5}
+}
+.lh-trial-btn .pw{word-break:keep-all;overflow-wrap:anywhere;text-align:center}
+.lh-steps .pw{word-break:keep-all;overflow-wrap:anywhere}
+.lh-steps .pw-n{white-space:nowrap}
