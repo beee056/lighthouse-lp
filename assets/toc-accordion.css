@@ -19,3 +19,5 @@
 .lh-acc-body[hidden]{display:none!important}
 section.lh-acc-closed{padding-top:30px!important;padding-bottom:30px!important}
 @media(min-width:720px){.lh-toc{padding:32px 24px 8px}.lh-toc-in{padding:20px 24px 12px}}
+.chapter-header.lh-acc-head[aria-expanded="false"]{padding-top:8px!important;padding-bottom:8px!important}
+section.lh-acc-closed .chapter-header.lh-acc-head[aria-expanded="false"]+.lh-acc-body[hidden]+*{margin-top:0}
