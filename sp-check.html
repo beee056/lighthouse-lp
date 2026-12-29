@@ -1,7 +1,0 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>sp-check</title>
-<style>body{margin:0;background:#ddd;font:12px sans-serif}.row{display:flex;gap:16px;padding:12px;align-items:flex-start}iframe{border:0;background:#fff;height:1800px}p{margin:4px 0}</style></head><body>
-<div class="row" id="r"></div>
-<script>
-var q=new URLSearchParams(location.search),page=q.get('p')||'shop.html',hash=q.get('h')||'',ws=(q.get('w')||'375,393').split(',');
-ws.forEach(function(w){var d=document.createElement('div');d.innerHTML='<p>'+w+'px</p><iframe style="width:'+w+'px" src="'+page+(hash?'#'+hash:'')+'"></iframe>';document.getElementById('r').appendChild(d);});
-</script></body></html>
